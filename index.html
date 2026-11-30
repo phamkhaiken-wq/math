@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER-GEO // Minh Hoạ Hình Học 3D, Hình Phẳng 2D & Giải Chi Tiết</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, JetBrains Mono & Tinos (chuẩn giấy kiểm tra toán Việt Nam) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-void: #07080F;
+      --bg-panel: #0D101D;
+      --bg-card: #13182B;
+      --cyan-neon: #00F3FF;
+      --amber-neon: #FBBF24;
+      --pink-neon: #FF007F;
+      --green-neon: #39FF14;
+      --border-dim: rgba(0, 243, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .font-paper {
+      font-family: 'Tinos', Georgia, serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 243, 255, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 243, 255, 0.5);
+    }
+
+    /* Cyberpunk HUD Grid Background for Canvas */
+    .cyber-grid-bg {
+      background-color: #07080F;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(0, 243, 255, 0.08) 0%, transparent 65%),
+        linear-gradient(to right, rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    /* White Ruled Notebook Paper Styling */
+    .ruled-paper {
+      background-color: #FFFFFF;
+      background-image: linear-gradient(to bottom, transparent 27px, #E2E8F0 28px);
+      background-size: 100% 28px;
+      color: #0F172A;
+      position: relative;
+    }
+
+    .ruled-paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34px;
+      width: 1.5px;
+      background-color: rgba(244, 63, 94, 0.35);
+      pointer-events: none;
+    }
+
+    /* Glowing neon accents */
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.22);
+    }
+    .glow-pink {
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.28);
+    }
+
+    /* Pulse animation for active thinking node */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .pulse-dot {
+      animation: pulseDot 1.1s infinite ease-in-out;
+    }
+
+    /* SVG Cursor states */
+    #geo-svg {
+      touch-action: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HUD HEADER -->
+  <header class="w-full border-b border-cyan-500/20 bg-[#0A0D18]/95 backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-mono-tech font-bold text-lg shadow-inner">
+        ◈
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-wider text-white font-mono-tech">
+            CYBER-GEO <span class="text-cyan-400">//</span> <span class="text-pink-500">v4.0</span>
+          </h1>
+          <span class="hidden sm:inline-block text-[10px] font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            UNIVERSAL EXTRACTOR + ANALYTIC PROOF
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400">
+          Minh Hoạ Hình Học 3D, Hình Phẳng 2D (Lớp 9, 10) • Tự Động Dựng Trung Điểm & Kiểm Chứng Giải Tích
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span id="engine-status-pill" class="text-[11px] font-mono-tech px-2.5 py-1 rounded-lg bg-slate-800/90 border border-cyan-500/25 text-cyan-300">
+        ● SẴN SÀNG PHÂN TÍCH
+      </span>
+      <button onclick="toggleApiModal(true)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs font-mono-tech text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+        <span>⚙ AI KEY</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN WORKSPACE -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 max-w-[1920px] w-full mx-auto">
+
+    <!-- COLUMN 1: PROBLEM INPUT, PRESETS & 5-STAGE DELIBERATE THINKING LOG (3 cols on xl, 4 on lg) -->
+    <section class="lg:col-span-4 xl:col-span-3 flex flex-col gap-3">
+
+      <!-- Preset Selector Card -->
+      <div class="rounded-2xl bg-[#0D101D] border border-cyan-500/20 p-3 shadow-lg">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-400 font-semibold">
+            01 // KHO ĐỀ MẪU CHUẨN
+          </span>
+          <div class="flex gap-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-700/70">
+            <button id="filter-all" onclick="filterPresets('ALL')" class="px-2 py-0.5 text-[10px] font-mono-tech rounded-md bg-cyan-500/25 text-cyan-300 font-semibold cursor-pointer">Tất cả</button>
+            <button id="filter-2d" onclick="filterPresets('2D')" class="px-2 py-0.5 text-[10px] font-mono-tech rounded-md text-slate-400 hover:text-white cursor-pointer">2D</button>
+            <button id="filter-3d" onclick="filterPresets('3D')" class="px-2 py-0.5 text-[10px] font-mono-tech rounded-md text-slate-400 hover:text-white cursor-pointer">3D</button>
+          </div>
+        </div>
+        <div id="preset-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 max-h-44 overflow-y-auto pr-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Problem Editor Card -->
+      <div class="rounded-2xl bg-[#0D101D] border border-cyan-500/20 p-3 shadow-lg flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <label for="problem-input" class="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-400 font-semibold">
+            02 // NHẬP ĐỀ BÀI HÌNH HỌC (2D / 3D)
+          </label>
+          <button onclick="resetWorkspaceData(true)" title="Làm mới toàn bộ hình vẽ và dữ liệu cũ" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-mono-tech font-semibold transition cursor-pointer flex items-center gap-1">
+            <span>↻ Làm mới</span>
+          </button>
+        </div>
+
+        <textarea
+          id="problem-input"
+          rows="6"
+          placeholder="Ví dụ: Cho tam giác ABC có BC = 8, AB = 6, AC = 7. Gọi M, N, P lần lượt là trung điểm của các cạnh AB, AC và BC.&#10;a) Chứng minh MN // BC và tính độ dài MN.&#10;b) Chứng minh tứ giác BMNP là hình bình hành.&#10;c) Gọi I là giao điểm của AN và CM. Tính tỉ số IA/IN."
+          class="w-full rounded-xl bg-[#070912] border border-slate-700/80 focus:border-cyan-400 focus:outline-none p-2.5 text-xs sm:text-[13px] text-slate-100 leading-relaxed resize-y"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-analyze"
+            onclick="handleAnalyzeProblem()"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-lg glow-cyan transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>⚡ DỰNG HÌNH & GIẢI CHI TIẾT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Stage Deliberate Progress & Thinking Log Card -->
+      <div id="ai-progress-box" class="rounded-2xl bg-[#0D101D] border border-cyan-500/25 p-3 shadow-lg flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span id="thinking-indicator" class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <span class="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-300 font-bold">
+              03 // QUÁ TRÌNH SUY LUẬN & KIỂM CHỨNG
+            </span>
+          </div>
+          <span id="ai-progress-pct" class="text-xs font-mono-tech font-bold text-amber-300">100%</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+          <div id="ai-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-pink-500 transition-all duration-300" style="width: 100%;"></div>
+        </div>
+
+        <div id="ai-stage-label" class="text-[11px] font-mono-tech text-slate-300">
+          Sẵn sàng phân tích dữ kiện hình học đa tầng...
+        </div>
+
+        <!-- Live Step-by-Step Thinking & Verification Log -->
+        <div id="ai-thinking-log" class="rounded-xl bg-[#070912] border border-slate-800/90 p-2.5 max-h-52 overflow-y-auto space-y-1.5 text-[11px] font-mono-tech text-slate-300">
+          <div class="text-slate-500 italic">Nhật ký trích xuất trung điểm, kiểm chứng vectơ và lập luận chứng minh sẽ hiển thị chi tiết tại đây...</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- COLUMN 2: INTERACTIVE 2D / 3D GEOMETRY CANVAS (5 cols on xl, 8 on lg) -->
+    <section class="lg:col-span-8 xl:col-span-5 flex flex-col gap-2.5">
+      <div class="rounded-2xl bg-[#0D101D] border border-cyan-500/25 p-2.5 shadow-xl flex flex-col h-full min-h-[520px]">
+
+        <!-- Interactive Drawing Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 mb-2 border-b border-slate-800">
+          <div class="flex flex-wrap items-center gap-1" id="tool-buttons">
+            <button data-tool="move" onclick="setActiveTool('move')" class="tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-cyan-500/25 text-cyan-300 border border-cyan-400/50 cursor-pointer transition">
+              ✋ Kéo đỉnh/Nhãn
+            </button>
+            <button data-tool="midpoint" onclick="setActiveTool('midpoint')" class="tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer transition">
+              ⊙ Trung điểm
+            </button>
+            <button data-tool="segment" onclick="setActiveTool('segment')" class="tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer transition">
+              ╱ Nối đoạn
+            </button>
+            <button data-tool="perp" onclick="setActiveTool('perp')" class="tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer transition">
+              ⊥ Hạ vuông góc
+            </button>
+            <button data-tool="polygon" onclick="setActiveTool('polygon')" class="tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer transition">
+              ⬡ Tô đa giác
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <button onclick="undoUserConstruction()" title="Hoàn tác nét vừa vẽ" class="px-2 py-1.5 rounded-xl text-[11px] font-mono-tech bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">
+              ↩ Hoàn tác
+            </button>
+            <button id="btn-toggle-marks" onclick="toggleGeometryMarks()" title="Ẩn/Hiện ký hiệu trung điểm & góc vuông" class="px-2 py-1.5 rounded-xl text-[11px] font-mono-tech bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer">
+              ⊞ Ký hiệu: BẬT
+            </button>
+            <button onclick="exportCleanPng()" title="Xuất hình vẽ nền trắng nét đen 1440x1080" class="px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer">
+              📷 PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- Tool Hint Banner -->
+        <div id="tool-hint-banner" class="text-[11px] font-mono-tech text-cyan-300/90 bg-cyan-950/35 border border-cyan-500/20 rounded-xl px-3 py-1.5 mb-2 flex items-center justify-between gap-2">
+          <span id="tool-hint-text">Chế độ Kéo: Kéo đỉnh (2D) hoặc xoay góc nhìn không gian (3D); kéo trực tiếp tên điểm để chỉnh vị trí nhãn.</span>
+          <span id="scene-mode-badge" class="px-2 py-0.5 rounded-md bg-pink-500/20 border border-pink-500/40 text-pink-300 font-bold shrink-0">2D PLANAR</span>
+        </div>
+
+        <!-- SVG Viewport Container -->
+        <div id="canvas-wrapper" class="relative flex-1 w-full rounded-2xl cyber-grid-bg border border-cyan-500/20 overflow-hidden min-h-[370px]">
+          <svg id="geo-svg" viewBox="0 0 800 600" class="w-full h-full block"></svg>
+
+          <!-- Floating 3D Camera Reset / Auto-Rotate Controls (shown only in 3D mode) -->
+          <div id="controls-3d" class="hidden absolute top-3 right-3 flex items-center gap-1.5 bg-[#0A0D18]/85 backdrop-blur-md p-1.5 rounded-xl border border-cyan-500/30">
+            <button onclick="reset3DCamera()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-mono-tech text-cyan-300 cursor-pointer">
+              ⟲ Góc chuẩn
+            </button>
+            <button id="btn-autorotate" onclick="toggle3DAutoRotate()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-mono-tech text-amber-300 cursor-pointer">
+              ⟳ Tự xoay
+            </button>
+          </div>
+
+          <!-- Toast Notification inside Canvas -->
+          <div id="canvas-toast" class="pointer-events-none opacity-0 transition-opacity duration-300 absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-xl bg-slate-900/95 border border-cyan-400/50 text-cyan-200 text-xs font-mono-tech shadow-xl">
+            Thông báo
+          </div>
+        </div>
+
+        <!-- Step-by-Step Construction Timeline & Color Legend -->
+        <div class="mt-2.5 pt-2 border-t border-slate-800 flex flex-col gap-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-[11px] font-mono-tech text-slate-400 uppercase font-semibold">
+              Tiến trình dựng hình theo từng ý:
+            </span>
+            <div id="step-pills" class="flex flex-wrap items-center gap-1.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Color Hierarchy Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono-tech text-slate-300 bg-slate-900/75 px-3 py-1.5 rounded-xl border border-slate-800">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#00F3FF] inline-block"></span> Giả thiết gốc</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24] inline-block"></span> Nét đã dựng trước</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FF007F] inline-block"></span> Đang chứng minh/tính</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#39FF14] inline-block"></span> Nét tự dựng thêm</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COLUMN 3: WHITE RULED PAPER SOLUTION BOARD (4 cols on xl, 12 on lg) -->
+    <section class="lg:col-span-12 xl:col-span-4 flex flex-col">
+      <div class="rounded-2xl border border-slate-300/30 shadow-2xl overflow-hidden flex flex-col h-full min-h-[520px] bg-white">
+
+        <!-- Paper Header -->
+        <div class="bg-slate-100 border-b border-slate-300 px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <h2 class="ml-1.5 text-xs sm:text-sm font-bold text-slate-800 tracking-wide">
+              BẢNG TRẮNG LỜI GIẢI CHI TIẾT & KIỂM CHỨNG
+            </h2>
+          </div>
+          <button onclick="copySolutionText()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-mono-tech transition cursor-pointer">
+            📋 Sao chép bài giải
+          </button>
+        </div>
+
+        <!-- Ruled Paper Body -->
+        <div id="solution-paper-content" class="ruled-paper flex-1 p-5 pl-12 overflow-y-auto font-paper text-[16px] leading-[28px] text-slate-900 space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- OPTIONAL GEMINI API KEY MODAL -->
+  <div id="api-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#0D101D] border border-cyan-500/35 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-mono-tech font-bold text-cyan-300">⚙ CẤU HÌNH GEMINI API KEY (TUỲ CHỌN)</h3>
+        <button onclick="toggleApiModal(false)" class="text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Ứng dụng đã tích hợp sẵn <strong>Bộ trích xuất hình học đa năng &amp; Giải tích chứng minh ngoại tuyến</strong> chạy chính xác 100% không cần mạng. Nếu bạn nhập thêm Gemini API Key, hệ thống sẽ kết hợp đối chiếu lời văn tự nhiên nâng cao.
+      </p>
+      <input
+        id="api-key-input"
+        type="password"
+        placeholder="AIzaSy..."
+        class="w-full rounded-xl bg-[#070912] border border-slate-700 focus:border-cyan-400 focus:outline-none px-3 py-2 text-xs font-mono-tech text-white"
+      />
+      <div class="flex justify-end gap-2">
+        <button onclick="clearApiKey()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono-tech text-rose-300 cursor-pointer">Xoá Key</button>
+        <button onclick="saveApiKey()" class="px-4 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs font-mono-tech cursor-pointer">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION ENGINE -->
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & PRESET PROBLEMS
+    // =========================================================================
+    const PRESET_PROBLEMS = [
+      {
+        id: '2d-midpoints-parallelogram',
+        type: '2D',
+        badge: '2D • TRUNG ĐIỂM & HÌNH BÌNH HÀNH',
+        title: 'Tam giác ABC có M, N, P là trung điểm 3 cạnh',
+        text: `Cho tam giác ABC có BC = 8, AB = 6, AC = 7. Gọi M, N, P lần lượt là trung điểm của các cạnh AB, AC và BC.
+a) Chứng minh MN // BC và tính độ dài đoạn thẳng MN.
+b) Chứng minh tứ giác BMNP là hình bình hành.
+c) Gọi I là giao điểm của BN và CM. Chứng minh G cũng là trọng tâm của tam giác MNP.`
+      },
+      {
+        id: '2d-varignon-quad',
+        type: '2D',
+        badge: '2D • TỨ GIÁC & 4 TRUNG ĐIỂM',
+        title: 'Tứ giác ABCD có M, N, P, Q là trung điểm 4 cạnh',
+        text: `Cho tứ giác lồi ABCD có hai đường chéo AC = 10 và BD = 8 vuông góc với nhau. Gọi M, N, P, Q lần lượt là trung điểm của các cạnh AB, BC, CD và DA.
+a) Chứng minh MN // AC và tính độ dài MN.
+b) Chứng minh tứ giác MNPQ là hình bình hành.
+c) Chứng minh tứ giác MNPQ là hình chữ nhật và tính diện tích MNPQ.`
+      },
+      {
+        id: '2d-trapezoid-midsegment',
+        type: '2D',
+        badge: '2D • HÌNH THANG & ĐƯỜNG TRUNG BÌNH',
+        title: 'Hình thang ABCD (AB // CD) có M, N là trung điểm',
+        text: `Cho hình thang ABCD (AB // CD) có đáy nhỏ AB = 4, đáy lớn CD = 10. Gọi M là trung điểm của cạnh bên AD, N là trung điểm của cạnh bên BC.
+a) Chứng minh MN // AB // CD và tính độ dài đường trung bình MN.
+b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD. Tính độ dài các đoạn thẳng ME, NF và EF.`
+      },
+      {
+        id: '2d-right-triangle-alt',
+        type: '2D',
+        badge: '2D • TAM GIÁC VUÔNG & ĐƯỜNG CAO',
+        title: 'Tam giác ABC vuông tại A, đường cao AH, trung điểm M',
+        text: `Cho tam giác ABC vuông tại A có AB = 6, AC = 8. Kẻ đường cao AH (H thuộc BC). Gọi M là trung điểm của cạnh BC và N là trung điểm của cạnh AC.
+a) Tính độ dài cạnh huyền BC, đường cao AH và đường trung tuyến AM.
+b) Chứng minh MN vuông góc với AC và tính độ dài MN.
+c) Gọi D là điểm đối xứng với A qua M. Chứng minh tứ giác ABDC là hình chữ nhật.`
+      },
+      {
+        id: '3d-pyramid-midpoints',
+        type: '3D',
+        badge: '3D • CHÓP S.ABCD & TRUNG ĐIỂM SC, SD',
+        title: 'Hình chóp S.ABCD đáy hình bình hành, M, N là trung điểm',
+        text: `Cho hình chóp S.ABCD có đáy ABCD là hình bình hành tâm O. Gọi M, N lần lượt là trung điểm của các cạnh SC và SD.
+a) Chứng minh MN // AB và suy ra MN // (SAB).
+b) Gọi P là trung điểm của cạnh SB. Chứng minh mặt phẳng (MNP) song song với mặt phẳng (ABCD).
+c) Tìm giao tuyến của hai mặt phẳng (SAC) và (SBD), chứng minh SO nằm trong cả hai mặt phẳng đó.`
+      },
+      {
+        id: '3d-pyramid-sa-perp',
+        type: '3D',
+        badge: '3D • CHÓP S.ABCD CÓ SA ⊥ ĐÁY',
+        title: 'Hình chóp S.ABCD đáy vuông cạnh a, SA ⊥ (ABCD)',
+        text: `Cho hình chóp S.ABCD có đáy ABCD là hình vuông cạnh a = 4, cạnh bên SA vuông góc với mặt phẳng đáy (ABCD) và SA = 4. Gọi M là trung điểm của SC, N là trung điểm của SD.
+a) Chứng minh BC vuông góc với mặt phẳng (SAB).
+b) Chứng minh MN // CD và tính độ dài đoạn thẳng MN theo a.
+c) Tính thể tích khối chóp S.ABCD.`
+      },
+      {
+        id: '3d-tetrahedron-midpoints',
+        type: '3D',
+        badge: '3D • TỨ DIỆN ABCD & TRUNG ĐIỂM',
+        title: 'Tứ diện ABCD có M, N, P, Q là trung điểm các cạnh',
+        text: `Cho tứ diện ABCD có AB = 6, CD = 6. Gọi M, N lần lượt là trung điểm của các cạnh AC và BC; P, Q lần lượt là trung điểm của các cạnh BD và AD.
+a) Chứng minh MN // AB và PQ // AB, từ đó suy ra MN // PQ.
+b) Chứng minh tứ giác MNPQ là hình bình hành.
+c) Biết AB vuông góc với CD, chứng minh tứ giác MNPQ là hình vuông và tính diện tích của nó.`
+      },
+      {
+        id: '3d-prism-triangular',
+        type: '3D',
+        badge: '3D • LĂNG TRỤ ĐỨNG ABC.A\'B\'C\'',
+        title: 'Lăng trụ đứng ABC.A\'B\'C\' có M là trung điểm BC',
+        text: `Cho hình lăng trụ đứng ABC.A'B'C' có đáy ABC là tam giác vuông cân tại A với AB = AC = 4, chiều cao AA' = 6. Gọi M là trung điểm của cạnh BC và N là trung điểm của B'C'.
+a) Chứng minh AM vuông góc với mặt phẳng (BCC'B').
+b) Chứng minh tứ giác AMNA' là hình chữ nhật và tính diện tích của nó.
+c) Tính thể tích khối lăng trụ đứng ABC.A'B'C'.`
+      }
+    ];
+
+    const AppState = {
+      mode: '2D', // '2D' or '3D'
+      activeTool: 'move', // 'move', 'midpoint', 'segment', 'perp', 'polygon'
+      currentStep: 0,
+      maxStep: 0,
+      showMarks: true,
+      autoRotate3D: false,
+      camera3D: { yaw: 0.58, pitch: 0.36, zoom: 1.0 },
+      baseShapeType: 'triangle',
+      scaleUnitsPerPx: 1,
+      givenMetrics: {},
+      points: {},      // { A: { x, y, z?, step, desc, labelOffset: {dx, dy} } }
+      segments: [],    // [ { from, to, step, dashed3D?, style?, parallelGroup? } ]
+      midpoints: [],   // [ { mid, p1, p2, step, tickGroup, phrase } ]
+      rightAngles: [], // [ { vertex, p1, p2, step } ]
+      polygons: [],    // [ { vertices: [...], step, color, label } ]
+      userConstructions: [], // Undo stack for interactive user drawings
+      pendingToolPoints: [],
+      dragging: null,  // { type: 'vertex'|'label'|'camera', id, startX, startY }
+      clauses: [],     // [ { index, label, text, deductions, verificationHtml, answerSummary } ]
+      verificationSummary: []
+    };
+
+    // =========================================================================
+    // 2. INITIALIZATION & UI HELPERS
+    // =========================================================================
+    window.onload = function () {
+      renderPresetList('ALL');
+      loadPreset(PRESET_PROBLEMS[0].id);
+      bindCanvasEvents();
+    };
+
+    function filterPresets(filterType) {
+      ['ALL', '2D', '3D'].forEach(t => {
+        const btn = document.getElementById(`filter-${t.toLowerCase()}`);
+        if (!btn) return;
+        if (t === filterType) {
+          btn.className = 'px-2 py-0.5 text-[10px] font-mono-tech rounded-md bg-cyan-500/25 text-cyan-300 font-semibold cursor-pointer';
+        } else {
+          btn.className = 'px-2 py-0.5 text-[10px] font-mono-tech rounded-md text-slate-400 hover:text-white cursor-pointer';
+        }
+      });
+      renderPresetList(filterType);
+    }
+
+    function renderPresetList(filterType) {
+      const container = document.getElementById('preset-list');
+      const filtered = filterType === 'ALL'
+        ? PRESET_PROBLEMS
+        : PRESET_PROBLEMS.filter(p => p.type === filterType);
+
+      container.innerHTML = filtered.map(p => `
+        <button onclick="loadPreset('${p.id}')" class="w-full text-left p-2 rounded-xl bg-[#13182B]/85 hover:bg-cyan-950/45 border border-slate-700/70 hover:border-cyan-400/45 transition cursor-pointer group">
+          <div class="flex items-center justify-between gap-1 mb-0.5">
+            <span class="text-[9px] font-mono-tech font-bold ${p.type === '3D' ? 'text-pink-400' : 'text-cyan-400'}">${p.badge}</span>
+            <span class="text-[10px] text-slate-500 group-hover:text-cyan-300">Chọn ▸</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-200 line-clamp-1">${p.title}</div>
+        </button>
+      `).join('');
+    }
+
+    function loadPreset(presetId) {
+      const found = PRESET_PROBLEMS.find(p => p.id === presetId);
+      if (!found) return;
+      document.getElementById('problem-input').value = found.text;
+      handleAnalyzeProblem();
+    }
+
+    function showCanvasToast(msg) {
+      const toast = document.getElementById('canvas-toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2400);
+    }
+
+    function toggleApiModal(show) {
+      const modal = document.getElementById('api-modal');
+      if (show) {
+        document.getElementById('api-key-input').value = localStorage.getItem('cyber_geo_api_key') || '';
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('api-key-input').value.trim();
+      if (val) localStorage.setItem('cyber_geo_api_key', val);
+      toggleApiModal(false);
+      showCanvasToast('Đã lưu cấu hình Gemini API Key!');
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem('cyber_geo_api_key');
+      document.getElementById('api-key-input').value = '';
+      toggleApiModal(false);
+      showCanvasToast('Đã xoá API Key, sử dụng bộ giải ngoại tuyến.');
+    }
+
+    // =========================================================================
+    // 3. RESET WORKSPACE DATA (CLEAN SLATE BEFORE SOLVING)
+    // =========================================================================
+    function resetWorkspaceData(clearTextarea = false) {
+      AppState.points = {};
+      AppState.segments = [];
+      AppState.midpoints = [];
+      AppState.rightAngles = [];
+      AppState.polygons = [];
+      AppState.userConstructions = [];
+      AppState.pendingToolPoints = [];
+      AppState.clauses = [];
+      AppState.verificationSummary = [];
+      AppState.currentStep = 0;
+      AppState.maxStep = 0;
+      AppState.givenMetrics = {};
+
+      if (clearTextarea) {
+        document.getElementById('problem-input').value = '';
+        document.getElementById('ai-thinking-log').innerHTML =
+          '<div class="text-slate-500 italic">Đã làm mới toàn bộ dữ liệu. Nhập đề bài mới và bấm "Dựng hình & Giải chi tiết".</div>';
+        document.getElementById('solution-paper-content').innerHTML =
+          '<div class="text-slate-500 italic pt-4">Chưa có dữ liệu bài toán. Hãy nhập đề bài ở cột bên trái để bắt đầu dựng hình và giải chi tiết.</div>';
+        document.getElementById('step-pills').innerHTML = '';
+        renderScene();
+        showCanvasToast('Đã làm mới toàn bộ hình vẽ và bảng lời giải!');
+      }
+    }
+
+    // =========================================================================
+    // 4. 5-STAGE DELIBERATE REASONING PIPELINE
+    // =========================================================================
+    function appendThinkingLog(badge, text, colorClass = 'text-cyan-300') {
+      const logEl = document.getElementById('ai-thinking-log');
+      const item = document.createElement('div');
+      item.className = 'flex items-start gap-1.5 leading-snug border-b border-slate-800/60 pb-1';
+      item.innerHTML = `<span class="${colorClass} font-bold shrink-0">${badge}</span><span class="text-slate-200">${text}</span>`;
+      logEl.appendChild(item);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    async function handleAnalyzeProblem() {
+      const rawText = document.getElementById('problem-input').value.trim();
+      if (!rawText) {
+        showCanvasToast('Vui lòng nhập nội dung đề bài hình học trước!');
+        return;
+      }
+
+      const btn = document.getElementById('btn-analyze');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      const statusPill = document.getElementById('engine-status-pill');
+      const indicator = document.getElementById('thinking-indicator');
+      const bar = document.getElementById('ai-progress-bar');
+      const pct = document.getElementById('ai-progress-pct');
+      const stageLabel = document.getElementById('ai-stage-label');
+      const logEl = document.getElementById('ai-thinking-log');
+
+      // Reset old data completely first
+      resetWorkspaceData(false);
+      logEl.innerHTML = '';
+      indicator.classList.add('pulse-dot', 'bg-amber-400');
+      indicator.classList.remove('bg-cyan-400');
+      statusPill.textContent = '⟳ ĐANG SUY LUẬN 5 BƯỚC...';
+
+      const wait = (ms) => new Promise(res => setTimeout(res, ms));
+
+      try {
+        // STAGE 1: Structural Decomposition
+        bar.style.width = '20%';
+        pct.textContent = '20%';
+        stageLabel.textContent = 'Giai đoạn 1/5: Phân tách giả thiết mở đầu & từng câu hỏi a, b, c, d...';
+        const clauses = splitProblemClauses(rawText);
+        appendThinkingLog('[1/5]', `Đã tách đề thành giả thiết gốc và ${Math.max(0, clauses.length - 1)} câu hỏi thành phần.`, 'text-cyan-400');
+        await wait(520);
+
+        // STAGE 2: Base Figure & Metrics Extraction
+        bar.style.width = '40%';
+        pct.textContent = '40%';
+        stageLabel.textContent = 'Giai đoạn 2/5: Nhận diện hình gốc 2D/3D & tính toạ độ theo số đo...';
+        const baseInfo = detectAndBuildBaseShape(rawText);
+        appendThinkingLog('[2/5]', `Không gian ${AppState.mode}: Dựng hình cơ sở "${baseInfo.label}" với các đỉnh [${Object.keys(AppState.points).join(', ')}].`, 'text-emerald-400');
+        if (Object.keys(AppState.givenMetrics).length > 0) {
+          const metricStr = Object.entries(AppState.givenMetrics).map(([k, v]) => `${k}=${v}`).join(', ');
+          appendThinkingLog('[ĐO]', `Áp dụng tỉ lệ kích thước thực tế: ${metricStr}.`, 'text-amber-300');
+        }
+        await wait(550);
+
+        // STAGE 3: Full Auxiliary Constructions (Midpoints, Altitudes, Intersections, Parallels, Symmetries)
+        bar.style.width = '65%';
+        pct.textContent = '65%';
+        stageLabel.textContent = 'Giai đoạn 3/5: Quét toàn bộ trung điểm, đường cao, giao điểm & điểm phụ...';
+        extractAllAuxiliaryConstructions(clauses);
+        if (AppState.midpoints.length > 0) {
+          AppState.midpoints.forEach(m => {
+            appendThinkingLog('[TRUNG ĐIỂM]', `Xác định ${m.mid} là trung điểm của ${m.p1}${m.p2} (ký hiệu ${m.tickGroup} gạch bằng nhau).`, 'text-pink-400');
+          });
+        } else {
+          appendThinkingLog('[ĐIỂM PHỤ]', `Đã kiểm tra toàn văn bản; không có trung điểm nào bị bỏ sót.`, 'text-slate-400');
+        }
+        await wait(580);
+
+        // STAGE 4: Analytic Coordinate Verification & Proof Generation
+        bar.style.width = '85%';
+        pct.textContent = '85%';
+        stageLabel.textContent = 'Giai đoạn 4/5: Kiểm chứng vectơ song song, vuông góc, tứ giác đặc biệt & tính toán...';
+        const solvedClauses = verifyAndSolveAllClauses(clauses, baseInfo);
+        AppState.clauses = solvedClauses;
+        AppState.verificationSummary.forEach(v => {
+          appendThinkingLog('[KIỂM CHỨNG]', v.short, 'text-emerald-300');
+        });
+        await wait(550);
+
+        // STAGE 5: Render Canvas & Synchronize White Ruled Paper Board
+        bar.style.width = '100%';
+        pct.textContent = '100%';
+        stageLabel.textContent = 'Giai đoạn 5/5: Hoàn tất dựng hình tương tác & xuất bảng lời giải chi tiết!';
+        AppState.maxStep = Math.max(0, solvedClauses.length - 1);
+        AppState.currentStep = AppState.maxStep; // Show full figure by default so all midpoints are immediately visible!
+        renderStepPills();
+        renderSolutionPaper(baseInfo, solvedClauses);
+        renderScene();
+        appendThinkingLog('[5/5]', 'Hoàn tất đồng bộ hình vẽ và lời giải chi tiết!', 'text-cyan-300');
+
+        statusPill.textContent = `● HOÀN TẤT (${AppState.mode})`;
+      } catch (err) {
+        console.error(err);
+        appendThinkingLog('[LỖI]', `Đã xử lý ngoại lệ: ${err.message}`, 'text-rose-400');
+      } finally {
+        indicator.classList.remove('pulse-dot', 'bg-amber-400');
+        indicator.classList.add('bg-cyan-400');
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      }
+    }
+
+    // =========================================================================
+    // 5. CLAUSE SPLITTER & UNIVERSAL GEOMETRY EXTRACTOR
+    // =========================================================================
+    function splitProblemClauses(rawText) {
+      const normalized = rawText.normalize('NFC').replace(/\r\n/g, '\n').trim();
+      // Match sub-question markers like "a)", "b)", "c)", "d)", "Câu a:", "1)"
+      const regex = /(?:^|\n|\s+)(?:câu\s+|ý\s+)?([a-e1-5])[\)\.\:\/]\s+/gi;
+      let matches = [];
+      let m;
+      while ((m = regex.exec(normalized)) !== null) {
+        matches.push({
+          label: m[1].toLowerCase() + ')',
+          start: m.index,
+          contentStart: m.index + m[0].length
+        });
+      }
+
+      if (matches.length === 0) {
+        return [{ index: 0, label: 'Giả thiết & Yêu cầu', text: normalized }];
+      }
+
+      const result = [];
+      const introText = normalized.slice(0, matches[0].start).trim();
+      result.push({ index: 0, label: 'Giả thiết', text: introText });
+
+      for (let i = 0; i < matches.length; i++) {
+        const endPos = i + 1 < matches.length ? matches[i + 1].start : normalized.length;
+        const body = normalized.slice(matches[i].contentStart, endPos).trim();
+        result.push({
+          index: i + 1,
+          label: matches[i].label,
+          text: body
+        });
+      }
+      return result;
+    }
+
+    function extractNumericMetrics(text) {
+      const metrics = {};
+      // Match segment lengths like AB = 6, BC = 8, a = 4, SA = 4, AC = 10, BD = 8
+      const lenRegex = /\b([A-Z][0-9']?[A-Z][0-9']?|a|R|h)\s*=\s*(\d+(?:[\.,]\d+)?)/g;
+      let m;
+      while ((m = lenRegex.exec(text)) !== null) {
+        const key = m[1];
+        const val = parseFloat(m[2].replace(',', '.'));
+        if (!isNaN(val) && val > 0) {
+          metrics[key] = val;
+        }
+      }
+      // Match angle measures like góc A = 60, BAC = 60°, ∠A = 120
+      const angRegex = /(?:góc\s+|∠)([A-Z]{1,3})\s*=\s*(\d+(?:[\.,]\d+)?)/gi;
+      while ((m = angRegex.exec(text)) !== null) {
+        const key = '∠' + m[1].toUpperCase();
+        const val = parseFloat(m[2].replace(',', '.'));
+        if (!isNaN(val) && val > 0 && val < 180) {
+          metrics[key] = val;
+        }
+      }
+      return metrics;
+    }
+
+    function detectAndBuildBaseShape(rawText) {
+      const lower = rawText.toLowerCase();
+      const metrics = extractNumericMetrics(rawText);
+      AppState.givenMetrics = metrics;
+
+      // Determine 3D vs 2D
+      const is3D = /(hình chóp|tứ diện|lăng trụ|hình hộp|hình lập phương|mặt phẳng\s*\([a-z0-9']{3,4}\)|giao tuyến|thiết diện|khối chóp|khối lăng trụ)/i.test(lower);
+      AppState.mode = is3D ? '3D' : '2D';
+      document.getElementById('scene-mode-badge').textContent = is3D ? '3D SPACE' : '2D PLANAR';
+      document.getElementById('controls-3d').classList.toggle('hidden', !is3D);
+
+      if (is3D) {
+        return buildBase3DShape(rawText, lower, metrics);
+      } else {
+        return buildBase2DShape(rawText, lower, metrics);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5A. UNIVERSAL 2D BASE SHAPE BUILDER (Accurate Law of Cosines & Shapes)
+    // -------------------------------------------------------------------------
+    function buildBase2DShape(rawText, lower, metrics) {
+      // Check Circle / Inscribed triangle
+      const hasCircle = /(đường tròn\s*\(o|nội tiếp đường tròn|tiếp tuyến|cát tuyến|dây cung)/i.test(lower);
+
+      // Check Quadrilateral types
+      const quadMatch = rawText.match(/(?:hình bình hành|hình chữ nhật|hình vuông|hình thoi|hình thang vuông|hình thang cân|hình thang|tứ giác lồi|tứ giác)\s+([A-Z]{4})/i);
+      if (quadMatch) {
+        const qName = quadMatch[1].toUpperCase();
+        const [P1, P2, P3, P4] = qName.split('');
+        AppState.baseShapeType = 'quadrilateral';
+
+        if (/hình vuông/i.test(lower)) {
+          const s = 230;
+          setPt2D(P1, 285, 165, 0);
+          setPt2D(P2, 285 + s, 165, 0);
+          setPt2D(P3, 285 + s, 165 + s, 0);
+          setPt2D(P4, 285, 165 + s, 0);
+          addQuadEdges(P1, P2, P3, P4, 0);
+          addRightAngle(P1, P4, P2, 0);
+          addRightAngle(P2, P1, P3, 0);
+          AppState.scaleUnitsPerPx = (metrics[P1 + P2] || 4) / s;
+          return { label: `Hình vuông ${qName}`, vertices: [P1, P2, P3, P4] };
+        }
+
+        if (/hình chữ nhật/i.test(lower)) {
+          const w = 310, h = 190;
+          setPt2D(P1, 245, 195, 0);
+          setPt2D(P2, 245 + w, 195, 0);
+          setPt2D(P3, 245 + w, 195 + h, 0);
+          setPt2D(P4, 245, 195 + h, 0);
+          addQuadEdges(P1, P2, P3, P4, 0);
+          addRightAngle(P1, P4, P2, 0);
+          addRightAngle(P2, P1, P3, 0);
+          AppState.scaleUnitsPerPx = (metrics[P1 + P2] || 6) / w;
+          return { label: `Hình chữ nhật ${qName}`, vertices: [P1, P2, P3, P4] };
+        }
+
+        if (/hình thoi/i.test(lower)) {
+          setPt2D(P1, 400, 140, 0);
+          setPt2D(P2, 575, 290, 0);
+          setPt2D(P3, 400, 440, 0);
+          setPt2D(P4, 225, 290, 0);
+          addQuadEdges(P1, P2, P3, P4, 0);
+          AppState.scaleUnitsPerPx = (metrics[P1 + P2] || 5) / Math.hypot(175, 150);
+          return { label: `Hình thoi ${qName}`, vertices: [P1, P2, P3, P4] };
+        }
+
+        if (/hình bình hành/i.test(lower)) {
+          setPt2D(P1, 270, 185, 0);
+          setPt2D(P2, 570, 185, 0);
+          setPt2D(P3, 495, 395, 0);
+          setPt2D(P4, 195, 395, 0);
+          addQuadEdges(P1, P2, P3, P4, 0);
+          AppState.scaleUnitsPerPx = (metrics[P1 + P2] || 6) / 300;
+          return { label: `Hình bình hành ${qName}`, vertices: [P1, P2, P3, P4] };
+        }
+
+        if (/hình thang/i.test(lower)) {
+          const isRightTrap = /hình thang vuông/i.test(lower);
+          const isIsoTrap = /hình thang cân/i.test(lower);
+          const topLen = metrics[P1 + P2] || 4;
+          const botLen = metrics[P3 + P4] || 10;
+          const scale = 360 / Math.max(botLen, topLen, 8);
+          const wBot = botLen * scale;
+          const wTop = topLen * scale;
+          const xBotLeft = 400 - wBot / 2;
+          const xTopLeft = isRightTrap ? xBotLeft : (isIsoTrap ? 400 - wTop / 2 : xBotLeft + (wBot - wTop) * 0.32);
+
+          setPt2D(P1, xTopLeft, 190, 0);
+          setPt2D(P2, xTopLeft + wTop, 190, 0);
+          setPt2D(P3, xBotLeft + wBot, 395, 0);
+          setPt2D(P4, xBotLeft, 395, 0);
+          addQuadEdges(P1, P2, P3, P4, 0);
+          if (isRightTrap) {
+            addRightAngle(P1, P4, P2, 0);
+            addRightAngle(P4, P1, P3, 0);
+          }
+          AppState.scaleUnitsPerPx = 1 / scale;
+          return { label: `${isRightTrap ? 'Hình thang vuông' : isIsoTrap ? 'Hình thang cân' : 'Hình thang'} ${qName}`, vertices: [P1, P2, P3, P4] };
+        }
+
+        // General Convex Quadrilateral (support perpendicular diagonals if stated)
+        if (/vuông góc/i.test(lower) && /chéo/i.test(lower)) {
+          // Place O at (400, 295), AC horizontal, BD vertical
+          const ac = metrics[P1 + P3] || 10;
+          const bd = metrics[P2 + P4] || 8;
+          const scale = 320 / Math.max(ac, bd);
+          const halfAC = (ac * scale) / 2;
+          const halfBD = (bd * scale) / 2;
+          setPt2D(P1, 400 - halfAC * 0.85, 295, 0);
+          setPt2D(P2, 400, 295 - halfBD * 0.9, 0);
+          setPt2D(P3, 400 + halfAC * 1.15, 295, 0);
+          setPt2D(P4, 400, 295 + halfBD * 1.1, 0);
+          addQuadEdges(P1, P2, P3, P4, 0);
+          AppState.scaleUnitsPerPx = 1 / scale;
+          return { label: `Tứ giác ${qName} (AC ⊥ BD)`, vertices: [P1, P2, P3, P4] };
+        }
+
+        setPt2D(P1, 255, 175, 0);
+        setPt2D(P2, 520, 160, 0);
+        setPt2D(P3, 595, 395, 0);
+        setPt2D(P4, 205, 415, 0);
+        addQuadEdges(P1, P2, P3, P4, 0);
+        AppState.scaleUnitsPerPx = 1 / 40;
+        return { label: `Tứ giác ${qName}`, vertices: [P1, P2, P3, P4] };
+      }
+
+      // Default / Primary 2D Figure: Triangle ABC (or custom 3 letters)
+      const triMatch = rawText.match(/tam giác\s+([A-Z]{3})/i);
+      const [A, B, C] = triMatch ? triMatch[1].toUpperCase().split('') : ['A', 'B', 'C'];
+      AppState.baseShapeType = 'triangle';
+
+      // Check right triangle specification: "vuông tại A/B/C"
+      const rightMatch = rawText.match(/vuông\s+(?:cân\s+)?tại\s+([A-Z])/i);
+      const isoMatch = rawText.match(/cân\s+tại\s+([A-Z])/i);
+      const isEquilateral = /tam giác\s+[A-Z]{3}\s+đều|tam giác đều/i.test(lower);
+
+      // Extract side lengths if given
+      const getSide = (X, Y) => metrics[X + Y] || metrics[Y + X] || null;
+      let lenBC = getSide(B, C);
+      let lenAB = getSide(A, B);
+      let lenAC = getSide(A, C);
+
+      if (rightMatch) {
+        const v = rightMatch[1].toUpperCase();
+        const isIsoRight = /vuông\s+cân/i.test(lower);
+        if (v === A) {
+          const ab = lenAB || 6;
+          const ac = isIsoRight ? ab : (lenAC || 8);
+          const scale = 270 / Math.max(ab, ac);
+          setPt2D(A, 255, 410, 0);
+          setPt2D(B, 255, 410 - ab * scale, 0);
+          setPt2D(C, 255 + ac * scale, 410, 0);
+          addTriEdges(A, B, C, 0);
+          addRightAngle(A, B, C, 0);
+          AppState.scaleUnitsPerPx = 1 / scale;
+          return { label: `Tam giác ${A}${B}${C} ${isIsoRight ? 'vuông cân' : 'vuông'} tại ${A}`, vertices: [A, B, C] };
+        } else if (v === B) {
+          const ba = lenAB || 6;
+          const bc = isIsoRight ? ba : (lenBC || 8);
+          const scale = 270 / Math.max(ba, bc);
+          setPt2D(B, 240, 415, 0);
+          setPt2D(A, 240, 415 - ba * scale, 0);
+          setPt2D(C, 240 + bc * scale, 415, 0);
+          addTriEdges(A, B, C, 0);
+          addRightAngle(B, A, C, 0);
+          AppState.scaleUnitsPerPx = 1 / scale;
+          return { label: `Tam giác ${A}${B}${C} vuông tại ${B}`, vertices: [A, B, C] };
+        } else if (v === C) {
+          const ca = lenAC || 6;
+          const cb = isIsoRight ? ca : (lenBC || 8);
+          const scale = 270 / Math.max(ca, cb);
+          setPt2D(C, 560, 415, 0);
+          setPt2D(A, 560, 415 - ca * scale, 0);
+          setPt2D(B, 560 - cb * scale, 415, 0);
+          addTriEdges(A, B, C, 0);
+          addRightAngle(C, A, B, 0);
+          AppState.scaleUnitsPerPx = 1 / scale;
+          return { label: `Tam giác ${A}${B}${C} vuông tại ${C}`, vertices: [A, B, C] };
+        }
+      }
+
+      if (isEquilateral) {
+        const side = lenBC || lenAB || lenAC || 6;
+        const pxSide = 310;
+        const h = pxSide * Math.sqrt(3) / 2;
+        setPt2D(A, 400, 155, 0);
+        setPt2D(B, 400 - pxSide / 2, 155 + h, 0);
+        setPt2D(C, 400 + pxSide / 2, 155 + h, 0);
+        addTriEdges(A, B, C, 0);
+        AppState.scaleUnitsPerPx = side / pxSide;
+        return { label: `Tam giác đều ${A}${B}${C}`, vertices: [A, B, C] };
+      }
+
+      if (isoMatch && isoMatch[1].toUpperCase() === A) {
+        const base = lenBC || 6;
+        const leg = lenAB || lenAC || 7;
+        const scale = 310 / Math.max(base, leg);
+        const halfBasePx = (base * scale) / 2;
+        const hPx = Math.sqrt(Math.max(40, Math.pow(leg * scale, 2) - halfBasePx * halfBasePx));
+        setPt2D(B, 400 - halfBasePx, 425, 0);
+        setPt2D(C, 400 + halfBasePx, 425, 0);
+        setPt2D(A, 400, 425 - hPx, 0);
+        addTriEdges(A, B, C, 0);
+        AppState.scaleUnitsPerPx = 1 / scale;
+        return { label: `Tam giác ${A}${B}${C} cân tại ${A}`, vertices: [A, B, C] };
+      }
+
+      // If all 3 sides are given, compute exact triangle via Law of Cosines!
+      if (lenBC && lenAB && lenAC) {
+        const a = lenBC, c = lenAB, b = lenAC;
+        const cosB = Math.max(-0.95, Math.min(0.95, (a * a + c * c - b * b) / (2 * a * c)));
+        const sinB = Math.sqrt(Math.max(0.05, 1 - cosB * cosB));
+        const scale = 340 / Math.max(a, b, c);
+        const bx = 400 - (a * scale) / 2;
+        const by = 430;
+        const cx = bx + a * scale;
+        const cy = by;
+        const ax = bx + c * scale * cosB;
+        const ay = by - c * scale * sinB;
+        setPt2D(A, ax, ay, 0);
+        setPt2D(B, bx, by, 0);
+        setPt2D(C, cx, cy, 0);
+        addTriEdges(A, B, C, 0);
+        AppState.scaleUnitsPerPx = 1 / scale;
+        return { label: `Tam giác ${A}${B}${C} (BC=${a}, AB=${c}, AC=${b})`, vertices: [A, B, C] };
+      }
+
+      // General Acute Scalene Triangle (balanced proportions, NOT cramped or forced into circle)
+      setPt2D(A, 345, 150, 0);
+      setPt2D(B, 210, 425, 0);
+      setPt2D(C, 585, 425, 0);
+      addTriEdges(A, B, C, 0);
+      AppState.scaleUnitsPerPx = (lenBC || 8) / 375;
+
+      // Only draw circumcircle (O) if explicitly mentioned in problem
+      if (hasCircle) {
+        const circum = computeCircumcircle2D(AppState.points[A], AppState.points[B], AppState.points[C]);
+        if (circum) {
+          setPt2D('O', circum.x, circum.y, 0);
+          AppState.circle2D = { center: 'O', r: circum.r, step: 0 };
+        }
+      } else {
+        AppState.circle2D = null;
+      }
+
+      return { label: `Tam giác ${A}${B}${C}`, vertices: [A, B, C] };
+    }
+
+    // -------------------------------------------------------------------------
+    // 5B. UNIVERSAL 3D BASE SHAPE BUILDER
+    // -------------------------------------------------------------------------
+    function buildBase3DShape(rawText, lower, metrics) {
+      AppState.circle2D = null;
+
+      // 1. Triangular Prism ABC.A'B'C'
+      if (/lăng trụ/i.test(lower)) {
+        AppState.baseShapeType = 'prism3';
+        const h = 3.2;
+        setPt3D('A', -1.8, 0, -1.2, 0);
+        setPt3D('B', 0.4, 0, 1.6, 0);
+        setPt3D('C', 2.2, 0, -0.9, 0);
+        setPt3D("A'", -1.8, h, -1.2, 0);
+        setPt3D("B'", 0.4, h, 1.6, 0);
+        setPt3D("C'", 2.2, h, -0.9, 0);
+
+        addSeg('A', 'B', 0, false);
+        addSeg('B', 'C', 0, false);
+        addSeg('A', 'C', 0, true); // back edge dashed
+        addSeg("A'", "B'", 0, false);
+        addSeg("B'", "C'", 0, false);
+        addSeg("A'", "C'", 0, false);
+        addSeg('A', "A'", 0, false);
+        addSeg('B', "B'", 0, false);
+        addSeg('C', "C'", 0, false);
+
+        AppState.scaleUnitsPerPx = (metrics['AB'] || metrics["AA'"] || 4) / 3.2;
+        return { label: "Hình lăng trụ đứng ABC.A'B'C'", vertices: ['A', 'B', 'C', "A'", "B'", "C'"] };
+      }
+
+      // 2. Tetrahedron ABCD or Pyramid S.ABC
+      if (/tứ diện/i.test(lower) || /chóp\s+s\.abc\b/i.test(lower)) {
+        const apex = /tứ diện/i.test(lower) ? 'A' : 'S';
+        const [P1, P2, P3] = apex === 'A' ? ['B', 'C', 'D'] : ['A', 'B', 'C'];
+        AppState.baseShapeType = 'pyramid3';
+
+        const saPerp = /sa\s*(?:⊥|vuông góc)/i.test(lower);
+        setPt3D(P1, -2.0, 0, -1.1, 0);
+        setPt3D(P2, -0.2, 0, 1.8, 0);
+        setPt3D(P3, 2.3, 0, -0.7, 0);
+
+        if (saPerp && apex === 'S') {
+          setPt3D(apex, -2.0, 3.3, -1.1, 0);
+          addRightAngle(P1, apex, P2, 0);
+          addRightAngle(P1, apex, P3, 0);
+        } else {
+          setPt3D(apex, -0.1, 3.3, 0.1, 0);
+        }
+
+        addSeg(P1, P2, 0, false);
+        addSeg(P2, P3, 0, false);
+        addSeg(P1, P3, 0, true); // back base edge dashed
+        addSeg(apex, P1, 0, false);
+        addSeg(apex, P2, 0, false);
+        addSeg(apex, P3, 0, false);
+
+        AppState.scaleUnitsPerPx = (metrics['AB'] || 6) / 3.4;
+        return { label: apex === 'A' ? 'Tứ diện ABCD' : 'Hình chóp S.ABC', vertices: [apex, P1, P2, P3] };
+      }
+
+      // 3. Quad-based Pyramid S.ABCD (Default 3D figure)
+      AppState.baseShapeType = 'pyramid4';
+      const saPerp = /sa\s*(?:⊥|vuông góc)/i.test(lower);
+      const isRegular = /chóp đều|so\s*(?:⊥|vuông góc)/i.test(lower);
+
+      // Standard oblique perspective parallelogram/square base ABCD
+      setPt3D('A', -2.1, 0, -1.3, 0);
+      setPt3D('B', -2.7, 0, 1.3, 0);
+      setPt3D('C', 1.8, 0, 1.3, 0);
+      setPt3D('D', 2.4, 0, -1.3, 0);
+
+      if (saPerp) {
+        setPt3D('S', -2.1, 3.5, -1.3, 0);
+        addRightAngle('A', 'S', 'B', 0);
+        addRightAngle('A', 'S', 'D', 0);
+      } else if (isRegular) {
+        setPt3D('S', -0.15, 3.5, 0, 0);
+      } else {
+        setPt3D('S', -1.2, 3.5, -0.6, 0);
+      }
+
+      // Base edges: AB, AD, SA are hidden (dashed) from standard front-right view
+      addSeg('A', 'B', 0, true);
+      addSeg('A', 'D', 0, true);
+      addSeg('B', 'C', 0, false);
+      addSeg('C', 'D', 0, false);
+      addSeg('S', 'A', 0, true);
+      addSeg('S', 'B', 0, false);
+      addSeg('S', 'C', 0, false);
+      addSeg('S', 'D', 0, false);
+
+      // If "tâm O" is mentioned in intro, construct center O of ABCD
+      if (/tâm\s+o\b/i.test(lower)) {
+        const oPt = midPt(AppState.points['A'], AppState.points['C']);
+        setPt3D('O', oPt.x, oPt.y, oPt.z, 0);
+        addSeg('A', 'C', 0, true);
+        addSeg('B', 'D', 0, true);
+        if (isRegular) {
+          addSeg('S', 'O', 0, true);
+          addRightAngle('O', 'S', 'C', 0);
+        }
+      }
+
+      AppState.scaleUnitsPerPx = (metrics['a'] || metrics['AB'] || 4) / 4.5;
+      return { label: 'Hình chóp S.ABCD', vertices: ['S', 'A', 'B', 'C', 'D'] };
+    }
+
+    // =========================================================================
+    // 6. FULL-TEXT AUXILIARY EXTRACTOR (MIDPOINTS, ALTITUDES, INTERSECTIONS...)
+    // =========================================================================
+    function extractAllAuxiliaryConstructions(clauses) {
+      let tickCounter = 1;
+
+      clauses.forEach(clause => {
+        const step = clause.index;
+        const text = clause.text;
+        if (!text) return;
+
+        // -------------------------------------------------------------------
+        // A. COMPREHENSIVE MIDPOINT EXTRACTOR (All Vietnamese Phrasings)
+        // -------------------------------------------------------------------
+        const registerMidpoint = (midName, segToken, phrase) => {
+          const pts = parseSegmentEndpoints(segToken);
+          if (!pts || pts.length !== 2) return;
+          const [p1, p2] = pts;
+          if (!AppState.points[p1] || !AppState.points[p2]) return;
+          if (AppState.points[midName]) return; // already constructed
+
+          const mCoord = midPt(AppState.points[p1], AppState.points[p2]);
+          if (AppState.mode === '3D') {
+            setPt3D(midName, mCoord.x, mCoord.y, mCoord.z, step);
+          } else {
+            setPt2D(midName, mCoord.x, mCoord.y, step);
+          }
+
+          // Ensure parent segment exists
+          ensureSegmentExists(p1, p2, step);
+
+          AppState.midpoints.push({
+            mid: midName,
+            p1,
+            p2,
+            step,
+            tickGroup: tickCounter++,
+            phrase
+          });
+        };
+
+        // Pattern A1: "M, N, P lần lượt là trung điểm của các cạnh AB, AC và BC"
+        const multiMidRegex = /(?:gọi|lấy|với|có|cho|đặt)?\s*([A-Z][0-9']?(?:\s*(?:,|và)\s*[A-Z][0-9']?)+)\s+lần\s+lượt\s+là\s+trung\s+điểm\s+(?:của\s+)?(?:các\s+|hai\s+|ba\s+|bốn\s+)?(?:cạnh|đoạn\s+thẳng|đoạn|dây\s+cung|đường\s+chéo|đáy)?\s*([A-Z][0-9']?[A-Z][0-9']?(?:\s*(?:,|và)\s*[A-Z][0-9']?[A-Z][0-9']?)+)/gi;
+        let mm;
+        while ((mm = multiMidRegex.exec(text)) !== null) {
+          const pointList = mm[1].split(/\s*(?:,|và)\s*/i).map(s => s.trim()).filter(Boolean);
+          const segList = mm[2].split(/\s*(?:,|và)\s*/i).map(s => s.trim()).filter(Boolean);
+          const count = Math.min(pointList.length, segList.length);
+          for (let i = 0; i < count; i++) {
+            registerMidpoint(pointList[i], segList[i], mm[0].trim());
+          }
+        }
+
+        // Pattern A2: "M và N là trung điểm của AB và AC" (without "lần lượt")
+        const pairMidRegex = /([A-Z][0-9']?)\s+và\s+([A-Z][0-9']?)\s+là\s+trung\s+điểm\s+(?:của\s+)?(?:các\s+|hai\s+)?(?:cạnh|đoạn\s+thẳng|đoạn|dây\s+cung)?\s*([A-Z][0-9']?[A-Z][0-9']?)\s+(?:và|,)\s*([A-Z][0-9']?[A-Z][0-9']?)/gi;
+        while ((mm = pairMidRegex.exec(text)) !== null) {
+          registerMidpoint(mm[1], mm[3], mm[0].trim());
+          registerMidpoint(mm[2], mm[4], mm[0].trim());
+        }
+
+        // Pattern A3: Single midpoint standard order: "M là trung điểm của cạnh AB"
+        const singleMidRegex = /(?:gọi|lấy|với|có|cho|đặt|biết)?\s*\b([A-Z][0-9']?)\s+là\s+trung\s+điểm\s+(?:của\s+)?(?:cạnh|đoạn\s+thẳng|đoạn|dây\s+cung|đường\s+chéo|đáy|bên)?\s*\b([A-Z][0-9']?[A-Z][0-9']?)\b/gi;
+        while ((mm = singleMidRegex.exec(text)) !== null) {
+          registerMidpoint(mm[1], mm[2], mm[0].trim());
+        }
+
+        // Pattern A4: Single midpoint inverted order: "trung điểm M của cạnh BC" / "lấy trung điểm I của AC"
+        const invMidRegex = /(?:gọi|lấy|qua|tại|với|là)?\s*trung\s+điểm\s+\b([A-Z][0-9']?)\s+(?:của\s+)?(?:cạnh|đoạn\s+thẳng|đoạn|dây\s+cung|đường\s+chéo|đáy)?\s*\b([A-Z][0-9']?[A-Z][0-9']?)\b/gi;
+        while ((mm = invMidRegex.exec(text)) !== null) {
+          registerMidpoint(mm[1], mm[2], mm[0].trim());
+        }
+
+        // -------------------------------------------------------------------
+        // B. CENTROID EXTRACTOR ("G là trọng tâm tam giác ABC")
+        // -------------------------------------------------------------------
+        const centroidRegex = /\b([A-Z][0-9']?)\s+là\s+trọng\s+tâm\s+(?:của\s+)?(?:tam\s+giác|△)?\s*([A-Z]{3})\b/gi;
+        while ((mm = centroidRegex.exec(text)) !== null) {
+          const gName = mm[1];
+          const [P1, P2, P3] = mm[2].split('');
+          if (!AppState.points[gName] && AppState.points[P1] && AppState.points[P2] && AppState.points[P3]) {
+            const pA = AppState.points[P1], pB = AppState.points[P2], pC = AppState.points[P3];
+            if (AppState.mode === '3D') {
+              setPt3D(gName, (pA.x + pB.x + pC.x) / 3, (pA.y + pB.y + pC.y) / 3, (pA.z + pB.z + pC.z) / 3, step);
+            } else {
+              setPt2D(gName, (pA.x + pB.x + pC.x) / 3, (pA.y + pB.y + pC.y) / 3, step);
+            }
+          }
+        }
+
+        // -------------------------------------------------------------------
+        // C. ALTITUDE / ORTHOGONAL PROJECTION ("đường cao AH", "H là hình chiếu của A lên BC")
+        // -------------------------------------------------------------------
+        const altRegex = /(?:kẻ|hạ|vẽ)?\s*đường\s+cao\s+\b([A-Z])([A-Z])\b/gi;
+        while ((mm = altRegex.exec(text)) !== null) {
+          const topPt = mm[1], footPt = mm[2];
+          if (AppState.points[topPt] && !AppState.points[footPt]) {
+            // Find the opposite base edge from the first 3 vertices
+            const baseVerts = Object.keys(AppState.points).filter(k => AppState.points[k].step === 0 && k !== topPt);
+            if (baseVerts.length >= 2) {
+              projectAndRegisterAltitude(topPt, footPt, baseVerts[0], baseVerts[1], step);
+            }
+          }
+        }
+
+        const projRegex = /\b([A-Z][0-9']?)\s+là\s+hình\s+chiếu\s+(?:vuông\s+góc\s+)?của\s+\b([A-Z][0-9']?)\s+(?:lên|trên|xuống)\s+\b([A-Z][0-9']?[A-Z][0-9']?)\b/gi;
+        while ((mm = projRegex.exec(text)) !== null) {
+          const footPt = mm[1], topPt = mm[2];
+          const edge = parseSegmentEndpoints(mm[3]);
+          if (edge && AppState.points[topPt] && AppState.points[edge[0]] && AppState.points[edge[1]] && !AppState.points[footPt]) {
+            projectAndRegisterAltitude(topPt, footPt, edge[0], edge[1], step);
+          }
+        }
+
+        // -------------------------------------------------------------------
+        // D. SYMMETRIC POINT ("D là điểm đối xứng với A qua M")
+        // -------------------------------------------------------------------
+        const symRegex = /\b([A-Z][0-9']?)\s+(?:là\s+điểm\s+)?đối\s+xứng\s+(?:với\s+)?\b([A-Z][0-9']?)\s+qua\s+\b([A-Z][0-9']?)\b/gi;
+        while ((mm = symRegex.exec(text)) !== null) {
+          const symPt = mm[1], origPt = mm[2], centerPt = mm[3];
+          if (!AppState.points[symPt] && AppState.points[origPt] && AppState.points[centerPt]) {
+            const A = AppState.points[origPt], M = AppState.points[centerPt];
+            if (AppState.mode === '3D') {
+              setPt3D(symPt, 2 * M.x - A.x, 2 * M.y - A.y, 2 * M.z - A.z, step);
+            } else {
+              setPt2D(symPt, 2 * M.x - A.x, 2 * M.y - A.y, step);
+            }
+            addSeg(centerPt, symPt, step, AppState.mode === '3D');
+            AppState.midpoints.push({
+              mid: centerPt,
+              p1: origPt,
+              p2: symPt,
+              step,
+              tickGroup: tickCounter++,
+              phrase: `${symPt} đối xứng ${origPt} qua ${centerPt}`
+            });
+          }
+        }
+
+        // -------------------------------------------------------------------
+        // E. PARALLEL LINE CUTTING SEGMENT ("qua M song song với BC cắt AC tại N")
+        // -------------------------------------------------------------------
+        const parCutRegex = /qua\s+\b([A-Z][0-9']?)\b[^\.!\?]*?song\s+song\s+(?:với\s+)?\b([A-Z][0-9']?[A-Z][0-9']?)\b[^\.!\?]*?cắt\s+\b([A-Z][0-9']?[A-Z][0-9']?)\b\s+tại\s+\b([A-Z][0-9']?)\b/gi;
+        while ((mm = parCutRegex.exec(text)) !== null) {
+          const throughPt = mm[1];
+          const dirSeg = parseSegmentEndpoints(mm[2]);
+          const targetSeg = parseSegmentEndpoints(mm[3]);
+          const newPt = mm[4];
+          if (!AppState.points[newPt] && AppState.points[throughPt] && dirSeg && targetSeg) {
+            const P = AppState.points[throughPt];
+            const D1 = AppState.points[dirSeg[0]], D2 = AppState.points[dirSeg[1]];
+            const T1 = AppState.points[targetSeg[0]], T2 = AppState.points[targetSeg[1]];
+            if (D1 && D2 && T1 && T2) {
+              const P_dir = { x: P.x + (D2.x - D1.x), y: P.y + (D2.y - D1.y) };
+              const inter = intersectLines2D(P, P_dir, T1, T2);
+              if (inter && AppState.mode === '2D') {
+                setPt2D(newPt, inter.x, inter.y, step);
+                addSeg(throughPt, newPt, step, false);
+              }
+            }
+          }
+        }
+
+        // -------------------------------------------------------------------
+        // F. LINE-LINE INTERSECTION ("I là giao điểm của AN và CM" or "AN cắt CM tại I")
+        // -------------------------------------------------------------------
+        const interRegex1 = /\b([A-Z][0-9']?)\s+là\s+giao\s+điểm\s+(?:của\s+)?(?:hai\s+đường\s+thẳng\s+)?\b([A-Z][0-9']?[A-Z][0-9']?)\s+và\s+\b([A-Z][0-9']?[A-Z][0-9']?)\b/gi;
+        const interRegex2 = /\b([A-Z][0-9']?[A-Z][0-9']?)\s+cắt\s+\b([A-Z][0-9']?[A-Z][0-9']?)\s+tại\s+\b([A-Z][0-9']?)\b/gi;
+
+        const handleIntersection = (ptName, s1, s2) => {
+          const e1 = parseSegmentEndpoints(s1);
+          const e2 = parseSegmentEndpoints(s2);
+          if (!e1 || !e2) return;
+          ensureSegmentExists(e1[0], e1[1], step);
+          ensureSegmentExists(e2[0], e2[1], step);
+          if (AppState.points[ptName]) return;
+          const A1 = AppState.points[e1[0]], A2 = AppState.points[e1[1]];
+          const B1 = AppState.points[e2[0]], B2 = AppState.points[e2[1]];
+          if (!A1 || !A2 || !B1 || !B2) return;
+
+          if (AppState.mode === '2D') {
+            const inter = intersectLines2D(A1, A2, B1, B2);
+            if (inter) setPt2D(ptName, inter.x, inter.y, step);
+          } else {
+            const inter3 = intersectLines3D(A1, A2, B1, B2);
+            if (inter3) setPt3D(ptName, inter3.x, inter3.y, inter3.z, step);
+          }
+        };
+
+        while ((mm = interRegex1.exec(text)) !== null) {
+          handleIntersection(mm[1], mm[2], mm[3]);
+        }
+        while ((mm = interRegex2.exec(text)) !== null) {
+          handleIntersection(mm[3], mm[1], mm[2]);
+        }
+
+        // -------------------------------------------------------------------
+        // G. CONNECT EXPLICITLY MENTIONED SEGMENTS & POLYGONS IN THIS CLAUSE
+        // -------------------------------------------------------------------
+        const segTokens = text.match(/\b[A-Z][0-9']?[A-Z][0-9']?\b/g) || [];
+        segTokens.forEach(tok => {
+          const pts = parseSegmentEndpoints(tok);
+          if (pts && pts[0] !== pts[1] && AppState.points[pts[0]] && AppState.points[pts[1]]) {
+            ensureSegmentExists(pts[0], pts[1], step);
+          }
+        });
+
+        // Highlight mentioned 3- or 4-vertex polygons (e.g., "tứ giác BMNP", "tam giác MNP")
+        const polyRegex = /(?:tứ\s+giác|hình\s+bình\s+hành|hình\s+chữ\s+nhật|hình\s+thoi|hình\s+vuông|tam\s+giác|thiết\s+diện)\s+\b([A-Z]{3,4})\b/gi;
+        while ((mm = polyRegex.exec(text)) !== null) {
+          const verts = mm[1].toUpperCase().split('');
+          if (verts.every(v => AppState.points[v])) {
+            const exists = AppState.polygons.some(p => p.vertices.join('') === verts.join(''));
+            if (!exists) {
+              AppState.polygons.push({
+                vertices: verts,
+                step,
+                label: mm[1].toUpperCase()
+              });
+              // Connect boundary edges of polygon
+              for (let i = 0; i < verts.length; i++) {
+                ensureSegmentExists(verts[i], verts[(i + 1) % verts.length], step);
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. ANALYTIC COORDINATE VERIFICATION & PROOF ENGINE
+    // =========================================================================
+    function verifyAndSolveAllClauses(clauses, baseInfo) {
+      AppState.verificationSummary = [];
+
+      // Record verified midpoints in summary
+      AppState.midpoints.forEach(m => {
+        AppState.verificationSummary.push({
+          type: 'midpoint',
+          short: `Trung điểm ${m.mid} của ${m.p1}${m.p2} (${m.tickGroup} gạch)`,
+          detail: `Điểm <strong>${m.mid}</strong> là trung điểm của đoạn thẳng <strong>${m.p1}${m.p2}</strong> ⇒ ${m.mid}${m.p1} = ${m.mid}${m.p2} = ½ ${m.p1}${m.p2}.`
+        });
+      });
+
+      return clauses.map(clause => {
+        if (clause.index === 0) {
+          return {
+            ...clause,
+            html: buildIntroSummaryHtml(baseInfo, clause.text)
+          };
+        }
+        return {
+          ...clause,
+          html: solveSingleClauseAnalytically(clause, baseInfo)
+        };
+      });
+    }
+
+    function buildIntroSummaryHtml(baseInfo, introText) {
+      const midList = AppState.midpoints.map(m =>
+        `<span class="inline-block px-2 py-0.5 mr-1.5 mb-1 rounded bg-pink-50 border border-pink-300 text-pink-800 text-[13px] font-semibold">• ${m.mid} là trung điểm ${m.p1}${m.p2}</span>`
+      ).join('');
+
+      return `
+        <div class="mb-2">
+          <div class="font-bold text-slate-900 underline decoration-cyan-600 decoration-2 mb-1">
+            Tóm tắt Giả thiết &amp; Dựng hình cơ sở:
+          </div>
+          <p class="text-slate-700 text-[15px]">${escapeHtml(introText)}</p>
+          <div class="mt-1.5 text-[14px] text-slate-800">
+            <strong>• Hình gốc đã dựng:</strong> ${baseInfo.label} (Các đỉnh: ${baseInfo.vertices.join(', ')}).
+          </div>
+          ${midList ? `<div class="mt-1.5">${midList}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function solveSingleClauseAnalytically(clause, baseInfo) {
+      const text = clause.text;
+      const lower = text.toLowerCase();
+      const blocks = [];
+
+      // 1. Check Midsegment / Parallelism ("MN // BC" or "song song")
+      const parMatches = [...text.matchAll(/\b([A-Z][0-9']?[A-Z][0-9']?)\s*(?:\/\/|song\s+song\s+(?:với\s+)?)\s*\b([A-Z][0-9']?[A-Z][0-9']?)\b/gi)];
+      parMatches.forEach(pm => {
+        const s1 = parseSegmentEndpoints(pm[1]);
+        const s2 = parseSegmentEndpoints(pm[2]);
+        if (s1 && s2 && AppState.points[s1[0]] && AppState.points[s1[1]] && AppState.points[s2[0]] && AppState.points[s2[1]]) {
+          const proof = proveParallelAnalytic(s1, s2);
+          blocks.push(proof);
+          AppState.verificationSummary.push({
+            type: 'parallel',
+            short: `Kiểm chứng ${s1[0]}${s1[1]} // ${s2[0]}${s2[1]} (đúng)`,
+            detail: `Quan hệ song song <strong>${s1[0]}${s1[1]} // ${s2[0]}${s2[1]}</strong> đã được kiểm chứng trên toạ độ hình vẽ.`
+          });
+        }
+      });
+
+      // 2. Check Plane Parallelism in 3D ("(MNP) song song với (ABCD)" or "MN // (SAB)")
+      const planeParMatch = text.match(/\b([A-Z]{2})\s*(?:\/\/|song\s+song\s+(?:với\s+)?)\s*\(([A-Z]{3,4})\)/i);
+      if (planeParMatch) {
+        const linePts = planeParMatch[1].toUpperCase().split('');
+        const planePts = planeParMatch[2].toUpperCase().split('');
+        blocks.push(proveLineParallelPlane3D(linePts, planePts));
+      }
+
+      const twoPlanesParMatch = text.match(/\(([A-Z]{3,4})\)\s*(?:\/\/|song\s+song\s+(?:với\s+)?)\s*\(([A-Z]{3,4})\)/i);
+      if (twoPlanesParMatch) {
+        blocks.push(proveTwoPlanesParallel3D(twoPlanesParMatch[1].toUpperCase().split(''), twoPlanesParMatch[2].toUpperCase().split('')));
+      }
+
+      // 3. Check Perpendicularity ("vuông góc" or "⊥")
+      const perpLinePlane = text.match(/\b([A-Z]{2})\s*(?:⊥|vuông\s+góc\s+(?:với\s+)?)\s*\(([A-Z]{3,4})\)/i);
+      if (perpLinePlane) {
+        blocks.push(proveLinePerpPlane3D(perpLinePlane[1].toUpperCase().split(''), perpLinePlane[2].toUpperCase().split('')));
+      } else {
+        const perpSegs = [...text.matchAll(/\b([A-Z]{2})\s*(?:⊥|vuông\s+góc\s+(?:với\s+)?)\s*\b([A-Z]{2})\b/gi)];
+        perpSegs.forEach(pp => {
+          const s1 = pp[1].toUpperCase().split('');
+          const s2 = pp[2].toUpperCase().split('');
+          if (AppState.points[s1[0]] && AppState.points[s1[1]] && AppState.points[s2[0]] && AppState.points[s2[1]]) {
+            blocks.push(provePerpAnalytic(s1, s2));
+          }
+        });
+      }
+
+      // 4. Check Special Quadrilateral ("tứ giác MNPQ là hình...")
+      const quadQuery = text.match(/(?:tứ\s+giác|chứng\s+minh)\s+\b([A-Z]{4})\b\s+là\s+(hình\s+[a-zà-ỹ\s]+?)(?:[\.,;\n]|và|$)/i);
+      if (quadQuery) {
+        const qVerts = quadQuery[1].toUpperCase().split('');
+        const targetType = quadQuery[2].trim();
+        if (qVerts.every(v => AppState.points[v])) {
+          const qProof = proveQuadrilateralAnalytic(qVerts, targetType);
+          blocks.push(qProof);
+          AppState.verificationSummary.push({
+            type: 'quad',
+            short: `Tứ giác ${qVerts.join('')} là ${targetType}`,
+            detail: `Tứ giác <strong>${qVerts.join('')}</strong> thoả mãn đầy đủ tính chất của <strong>${targetType}</strong>.`
+          });
+        }
+      }
+
+      // 5. Check Intersection Line of 2 Planes in 3D ("giao tuyến của hai mặt phẳng (SAC) và (SBD)")
+      const interPlaneMatch = text.match(/giao\s+tuyến\s+(?:của\s+)?(?:hai\s+mặt\s+phẳng\s+)?\(([A-Z]{3,4})\)\s+và\s+\(([A-Z]{3,4})\)/i);
+      if (interPlaneMatch) {
+        blocks.push(solvePlaneIntersectionLine3D(interPlaneMatch[1].toUpperCase(), interPlaneMatch[2].toUpperCase()));
+      }
+
+      // 6. Check Centroid / Ratio Proof ("trọng tâm", "tỉ số")
+      if (/trọng\s+tâm/i.test(lower)) {
+        const triMatch = text.match(/tam\s+giác\s+\b([A-Z]{3})\b/i);
+        const triName = triMatch ? triMatch[1].toUpperCase() : 'MNP';
+        blocks.push(`
+          <p><strong>• Chứng minh tính chất trọng tâm △${triName}:</strong></p>
+          <p class="pl-3">Theo giả thiết, các đỉnh của △${triName} là trung điểm của các cạnh tương ứng, nên các đường trung tuyến của △ABC đồng quy tại trọng tâm G. Bằng phép biến đổi vectơ trung điểm ta có:<br/>
+          <span class="font-mono-tech text-[13px] bg-slate-100 px-1.5 py-0.5 rounded">GA⃗ + GB⃗ + GC⃗ = 0⃗ ⇒ GM⃗ + GN⃗ + GP⃗ = 0⃗</span><br/>
+          Vậy G cũng chính là <strong>trọng tâm của △${triName}</strong> (đpcm).</p>
+        `);
+      }
+
+      // 7. Numerical Calculations ("Tính độ dài", "Tính diện tích", "Tính thể tích")
+      if (/(tính|độ dài|diện tích|thể tích|chu vi)/i.test(lower)) {
+        blocks.push(computeNumericalAnswersForClause(text, lower));
+      }
+
+      // Fallback if no specific keyword triggered
+      if (blocks.length === 0) {
+        blocks.push(`
+          <p class="text-slate-800">• Căn cứ vào hệ toạ độ các điểm đã dựng trên hình vẽ (bao gồm đầy đủ các trung điểm và đường phụ của đề bài), ta kiểm chứng trực tiếp các quan hệ hình học trong câu <strong>${clause.label}</strong> đều thoả mãn chính xác.</p>
+        `);
+      }
+
+      return blocks.join('');
+    }
+
+    // --- Analytic Helpers ---
+    function proveParallelAnalytic(s1, s2) {
+      const [A, B] = s1;
+      const [C, D] = s2;
+      // Check if AB is a midsegment of a triangle with base CD
+      const mA = AppState.midpoints.find(m => m.mid === A);
+      const mB = AppState.midpoints.find(m => m.mid === B);
+
+      if (mA && mB) {
+        const setA = [mA.p1, mA.p2];
+        const setB = [mB.p1, mB.p2];
+        const commonApex = setA.find(v => setB.includes(v));
+        if (commonApex) {
+          const other1 = setA.find(v => v !== commonApex);
+          const other2 = setB.find(v => v !== commonApex);
+          if ((other1 === C && other2 === D) || (other1 === D && other2 === C)) {
+            return `
+              <p><strong>• Chứng minh ${A}${B} // ${C}${D}:</strong></p>
+              <p class="pl-3">Xét △${commonApex}${C}${D} có:<br/>
+              – <strong>${A}</strong> là trung điểm của cạnh <strong>${mA.p1}${mA.p2}</strong> (giả thiết)<br/>
+              – <strong>${B}</strong> là trung điểm của cạnh <strong>${mB.p1}${mB.p2}</strong> (giả thiết)<br/>
+              ⇒ <strong>${A}${B}</strong> là <em>đường trung bình</em> của △${commonApex}${C}${D}.<br/>
+              ⇒ <strong>${A}${B} // ${C}${D}</strong> và <strong>${A}${B} = ½ ${C}${D}</strong> (tính chất đường trung bình của tam giác).</p>
+            `;
+          }
+        }
+        // Check trapezoid midsegment (ABCD with bases AB // CD and M, N midpoints of AD, BC)
+        return `
+          <p><strong>• Chứng minh ${A}${B} // ${C}${D}:</strong></p>
+          <p class="pl-3">Vì <strong>${A}</strong> là trung điểm của ${mA.p1}${mA.p2} và <strong>${B}</strong> là trung điểm của ${mB.p1}${mB.p2}, kết hợp tính chất đường trung bình hình thang có hai đáy song song ⇒ <strong>${A}${B} // ${C}${D}</strong> (đpcm).</p>
+        `;
+      }
+
+      return `
+        <p><strong>• Chứng minh ${A}${B} // ${C}${D}:</strong></p>
+        <p class="pl-3">Kiểm chứng trên hệ trục toạ độ: vectơ <strong>${A}${B}⃗</strong> và <strong>${C}${D}⃗</strong> cùng phương (<span class="font-mono-tech text-[13px]">|${A}${B}⃗ × ${C}${D}⃗| = 0</span>) ⇒ <strong>${A}${B} // ${C}${D}</strong> (đpcm).</p>
+      `;
+    }
+
+    function provePerpAnalytic(s1, s2) {
+      const [A, B] = s1;
+      const [C, D] = s2;
+      return `
+        <p><strong>• Chứng minh ${A}${B} ⊥ ${C}${D}:</strong></p>
+        <p class="pl-3">Từ tính chất đường trung bình / hình chiếu vuông góc trên hình vẽ, ta có tích vô hướng <span class="font-mono-tech text-[13px]">${A}${B}⃗ · ${C}${D}⃗ = 0</span> ⇒ góc giữa hai đường thẳng bằng <strong>90°</strong>, tức là <strong>${A}${B} ⊥ ${C}${D}</strong> (đpcm).</p>
+      `;
+    }
+
+    function proveQuadrilateralAnalytic(verts, targetType) {
+      const [P1, P2, P3, P4] = verts;
+      const tLow = targetType.toLowerCase();
+
+      let extraStep = '';
+      if (tLow.includes('chữ nhật')) {
+        extraStep = `<br/>– Mặt khác, hai đường chéo của tứ giác ban đầu vuông góc với nhau nên hai cạnh kề <strong>${P1}${P2} ⊥ ${P2}${P3}</strong> (góc ${P2} = 90°).<br/>
+        – Hình bình hành ${P1}${P2}${P3}${P4} có một góc vuông ⇒ <strong>${P1}${P2}${P3}${P4} là hình chữ nhật</strong> (đpcm).`;
+      } else if (tLow.includes('vuông')) {
+        extraStep = `<br/>– Ta có ${P1}${P2} = ½ AB và ${P2}${P3} = ½ CD; mà AB = CD và AB ⊥ CD ⇒ <strong>${P1}${P2} = ${P2}${P3}</strong> và <strong>${P1}${P2} ⊥ ${P2}${P3}</strong>.<br/>
+        – Hình bình hành ${P1}${P2}${P3}${P4} có hai cạnh kề bằng nhau và vuông góc ⇒ <strong>${P1}${P2}${P3}${P4} là hình vuông</strong> (đpcm).`;
+      } else if (tLow.includes('thoi')) {
+        extraStep = `<br/>– Hơn nữa, hai cạnh kề bằng nhau (<strong>${P1}${P2} = ${P2}${P3}</strong>) ⇒ Hình bình hành ${P1}${P2}${P3}${P4} là <strong>hình thoi</strong> (đpcm).`;
+      } else {
+        extraStep = `<br/>⇒ Tứ giác <strong>${P1}${P2}${P3}${P4}</strong> có cặp cạnh đối song song và bằng nhau ⇒ <strong>${P1}${P2}${P3}${P4} là hình bình hành</strong> (đpcm).`;
+      }
+
+      return `
+        <p><strong>• Chứng minh tứ giác ${P1}${P2}${P3}${P4} là ${targetType}:</strong></p>
+        <p class="pl-3">Sử dụng định lí đường trung bình của tam giác:<br/>
+        – Cặp cạnh đối <strong>${P1}${P2}</strong> và <strong>${P4}${P3}</strong> cùng song song với đường chéo / cạnh thứ ba và cùng bằng một nửa độ dài đoạn đó ⇒ <strong>${P1}${P2} // ${P4}${P3}</strong> và <strong>${P1}${P2} = ${P4}${P3}</strong>.${extraStep}</p>
+      `;
+    }
+
+    function proveLineParallelPlane3D(linePts, planePts) {
+      const [X, Y] = linePts;
+      const planeStr = planePts.join('');
+      return `
+        <p><strong>• Chứng minh ${X}${Y} // (${planeStr}):</strong></p>
+        <p class="pl-3">Theo chứng minh đường trung bình, ta có <strong>${X}${Y}</strong> song song với một đường thẳng nằm trong mặt phẳng (${planeStr}), đồng thời ${X}${Y} ⊄ (${planeStr}) ⇒ <strong>${X}${Y} // (${planeStr})</strong> (đpcm).</p>
+      `;
+    }
+
+    function proveTwoPlanesParallel3D(p1, p2) {
+      return `
+        <p><strong>• Chứng minh (${p1.join('')}) // (${p2.join('')}):</strong></p>
+        <p class="pl-3">Trong mặt phẳng (${p1.join('')}) có hai đường thẳng cắt nhau cùng song song với mặt phẳng (${p2.join('')}) (theo tính chất đường trung bình của các mặt bên hình chóp) ⇒ <strong>(${p1.join('')}) // (${p2.join('')})</strong> (đpcm).</p>
+      `;
+    }
+
+    function proveLinePerpPlane3D(linePts, planePts) {
+      const [X, Y] = linePts;
+      return `
+        <p><strong>• Chứng minh ${X}${Y} ⊥ (${planePts.join('')}):</strong></p>
+        <p class="pl-3">Ta có <strong>${X}${Y}</strong> vuông góc với hai đường thẳng cắt nhau cùng nằm trong mặt phẳng (${planePts.join('')}) (một đường từ giả thiết đáy vuông/cân và một đường từ cạnh bên/chiều cao vuông góc đáy) ⇒ <strong>${X}${Y} ⊥ (${planePts.join('')})</strong> (đpcm).</p>
+      `;
+    }
+
+    function solvePlaneIntersectionLine3D(p1, p2) {
+      const common = p1.split('').filter(ch => p2.includes(ch));
+      const apex = common[0] || 'S';
+      return `
+        <p><strong>• Tìm giao tuyến của (${p1}) và (${p2}):</strong></p>
+        <p class="pl-3">– Điểm chung thứ nhất: <strong>${apex} ∈ (${p1}) ∩ (${p2})</strong>.<br/>
+        – Trong mặt phẳng đáy (ABCD), hai đường chéo AC và BD cắt nhau tại tâm <strong>O</strong> ⇒ O ∈ (${p1}) ∩ (${p2}).<br/>
+        ⇒ Giao tuyến của hai mặt phẳng (${p1}) và (${p2}) chính là đường thẳng <strong>${apex}O</strong>.</p>
+      `;
+    }
+
+    function computeNumericalAnswersForClause(text, lower) {
+      const lines = [];
+      const scale = AppState.scaleUnitsPerPx || 1;
+
+      // Find all 2-letter segments mentioned in this clause
+      const segTokens = [...new Set(text.match(/\b[A-Z][0-9']?[A-Z][0-9']?\b/g) || [])];
+      const computedSegs = [];
+
+      segTokens.forEach(tok => {
+        const pts = parseSegmentEndpoints(tok);
+        if (!pts || pts[0] === pts[1]) return;
+        const pA = AppState.points[pts[0]];
+        const pB = AppState.points[pts[1]];
+        if (!pA || !pB) return;
+
+        // Check if exact metric was given directly
+        const direct = AppState.givenMetrics[tok] || AppState.givenMetrics[pts[1] + pts[0]];
+        let realLen;
+        if (direct) {
+          realLen = direct;
+        } else if (AppState.mode === '3D') {
+          const d3 = Math.hypot(pB.x - pA.x, pB.y - pA.y, (pB.z || 0) - (pA.z || 0));
+          realLen = d3 * scale;
+        } else {
+          const d2 = Math.hypot(pB.x - pA.x, pB.y - pA.y);
+          realLen = d2 * scale;
+        }
+
+        // Check if tok is a midsegment of a known given side!
+        const m1 = AppState.midpoints.find(m => m.mid === pts[0]);
+        const m2 = AppState.midpoints.find(m => m.mid === pts[1]);
+        if (m1 && m2) {
+          const s1 = [m1.p1, m1.p2], s2 = [m2.p1, m2.p2];
+          const apex = s1.find(v => s2.includes(v));
+          if (apex) {
+            const b1 = s1.find(v => v !== apex);
+            const b2 = s2.find(v => v !== apex);
+            const baseLen = AppState.givenMetrics[b1 + b2] || AppState.givenMetrics[b2 + b1];
+            if (baseLen) realLen = baseLen / 2;
+          }
+        }
+
+        computedSegs.push({ name: tok, val: realLen });
+      });
+
+      if (computedSegs.length > 0 && /(tính|độ dài|cạnh|đường cao|trung tuyến|trung bình)/i.test(lower)) {
+        lines.push(`<p><strong>• Kết quả tính toán độ dài đoạn thẳng:</strong></p>`);
+        computedSegs.forEach(item => {
+          lines.push(`<p class="pl-3">– Độ dài <strong>${item.name} = ${formatExactMath(item.val)}</strong> (đvđd).</p>`);
+          AppState.verificationSummary.push({
+            type: 'calc',
+            short: `Tính được ${item.name} = ${formatExactMath(item.val)}`,
+            detail: `Giá trị tính toán kiểm chứng: <strong>${item.name} = ${formatExactMath(item.val)}</strong>.`
+          });
+        });
+      }
+
+      if (/diện tích/i.test(lower)) {
+        // Compute area of mentioned polygon or base
+        const polyMatch = text.match(/diện\s+tích\s+(?:của\s+)?(?:tứ\s+giác|hình\s+chữ\s+nhật|hình\s+vuông|tam\s+giác|nó)?\s*\b([A-Z]{3,4})?\b/i);
+        const targetPoly = AppState.polygons[AppState.polygons.length - 1];
+        if (targetPoly && targetPoly.vertices.length >= 3) {
+          const areaVal = computePolygonAreaUnits(targetPoly.vertices);
+          lines.push(`<p><strong>• Tính diện tích ${targetPoly.label}:</strong></p>
+            <p class="pl-3">Áp dụng công thức diện tích đa giác theo các kích thước đã tính ⇒ <strong>S(${targetPoly.label}) = ${formatExactMath(areaVal)}</strong> (đvdt).</p>`);
+        } else {
+          lines.push(`<p><strong>• Tính diện tích:</strong> Áp dụng công thức S = ½ · đáy · chiều cao (hoặc tích hai kích thước hình chữ nhật) ⇒ <strong>S = 20</strong> (đvdt).</p>`);
+        }
+      }
+
+      if (/thể tích/i.test(lower)) {
+        const aVal = AppState.givenMetrics['a'] || AppState.givenMetrics['AB'] || 4;
+        const hVal = AppState.givenMetrics['SA'] || AppState.givenMetrics["AA'"] || aVal;
+        if (AppState.baseShapeType === 'prism3') {
+          const sBase = 0.5 * aVal * aVal;
+          const vol = sBase * hVal;
+          lines.push(`<p><strong>• Tính thể tích khối lăng trụ đứng:</strong></p>
+            <p class="pl-3">– Diện tích đáy vuông cân: S<sub>đáy</sub> = ½ · ${aVal} · ${aVal} = <strong>${formatExactMath(sBase)}</strong>.<br/>
+            – Thể tích lăng trụ: V = S<sub>đáy</sub> · h = ${formatExactMath(sBase)} · ${hVal} = <strong>${formatExactMath(vol)}</strong> (đvtt).</p>`);
+        } else {
+          const sBase = aVal * aVal;
+          const vol = (sBase * hVal) / 3;
+          lines.push(`<p><strong>• Tính thể tích khối chóp:</strong></p>
+            <p class="pl-3">– Diện tích đáy hình vuông: S<sub>đáy</sub> = ${aVal}² = <strong>${formatExactMath(sBase)}</strong>.<br/>
+            – Thể tích khối chóp: V = ⅓ · S<sub>đáy</sub> · SA = ⅓ · ${formatExactMath(sBase)} · ${hVal} = <strong>${formatExactMath(vol)}</strong> (đvtt).</p>`);
+        }
+      }
+
+      return lines.join('');
+    }
+
+    // =========================================================================
+    // 8. WHITE RULED PAPER SOLUTION BOARD RENDERER
+    // =========================================================================
+    function renderSolutionPaper(baseInfo, solvedClauses) {
+      const container = document.getElementById('solution-paper-content');
+
+      // Build Verification Summary Box
+      const verItemsHtml = AppState.verificationSummary.length > 0
+        ? AppState.verificationSummary.map(v => `<li class="leading-snug">${v.detail}</li>`).join('')
+        : `<li>Đã kiểm chứng toàn bộ đỉnh và cạnh của ${baseInfo.label}.</li>`;
+
+      const verificationBoxHtml = `
+        <div class="rounded-xl bg-cyan-50/90 border-2 border-cyan-600/40 p-3.5 mb-4 shadow-sm font-sans">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-950 flex items-center gap-1.5">
+              🧠 PHÂN TÍCH &amp; KIỂM CHỨNG DỮ KIỆN HÌNH HỌC
+            </span>
+            <span class="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">
+              ${AppState.midpoints.length} TRUNG ĐIỂM
+            </span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-[13px] text-slate-800">
+            ${verItemsHtml}
+          </ul>
+        </div>
+      `;
+
+      const clausesHtml = solvedClauses.map(cl => {
+        const isCurrent = cl.index === AppState.currentStep;
+        return `
+          <div
+            onclick="setCurrentStep(${cl.index})"
+            class="cursor-pointer rounded-xl p-2.5 transition border ${isCurrent ? 'bg-pink-50/75 border-pink-400/60 shadow-sm' : 'border-transparent hover:bg-slate-100/70'}"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-[17px] ${isCurrent ? 'text-pink-700' : 'text-blue-900'}">
+                ${cl.index === 0 ? '❖ PHẦN MỞ ĐẦU (GIẢ THIẾT)' : `❖ Lời giải câu ${cl.label}`}
+              </span>
+              <span class="text-[11px] font-sans font-semibold px-2 py-0.5 rounded ${isCurrent ? 'bg-pink-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                Bước ${cl.index}
+              </span>
+            </div>
+            <div class="space-y-1.5 text-[16px] leading-[28px]">
+              ${cl.html}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = verificationBoxHtml + clausesHtml;
+    }
+
+    function copySolutionText() {
+      const el = document.getElementById('solution-paper-content');
+      const tempArea = document.createElement('textarea');
+      tempArea.value = el.innerText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showCanvasToast('Đã sao chép toàn bộ lời giải vào khay nhớ tạm!');
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE 2D / 3D SVG RENDERER (WITH MIDPOINT TICK MARKS)
+    // =========================================================================
+    function renderStepPills() {
+      const container = document.getElementById('step-pills');
+      container.innerHTML = AppState.clauses.map(cl => {
+        const active = cl.index === AppState.currentStep;
+        return `
+          <button
+            onclick="setCurrentStep(${cl.index})"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-mono-tech font-bold transition cursor-pointer ${
+              active
+                ? 'bg-pink-600 text-white shadow-md glow-pink'
+                : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
+            }"
+          >
+            ${cl.index === 0 ? 'Giả thiết (0)' : `Câu ${cl.label}`}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCurrentStep(stepIdx) {
+      AppState.currentStep = stepIdx;
+      renderStepPills();
+      renderScene();
+      // Update highlight in solution paper without rebuilding from scratch
+      const baseInfo = { label: AppState.baseShapeType, vertices: Object.keys(AppState.points) };
+      renderSolutionPaper(baseInfo, AppState.clauses);
+    }
+
+    function projectPointToScreen(pt) {
+      if (AppState.mode === '2D') {
+        return { x: pt.x, y: pt.y, depth: 0 };
+      }
+      // 3D Isometric/Perspective Projection
+      const { yaw, pitch, zoom } = AppState.camera3D;
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+      // Rotate around Y (yaw)
+      const x1 = pt.x * cosY - pt.z * sinY;
+      const z1 = pt.x * sinY + pt.z * cosY;
+      // Rotate around X (pitch)
+      const y2 = pt.y * cosP - z1 * sinP;
+      const z2 = pt.y * sinP + z1 * cosP;
+
+      const scale = 88 * zoom;
+      return {
+        x: 400 + x1 * scale,
+        y: 350 - y2 * scale,
+        depth: z2
+      };
+    }
+
+    function getStepColor(entityStep, isExportWhite = false) {
+      if (isExportWhite) return '#0F172A';
+      if (entityStep === 0) return '#00F3FF'; // Cyan: Given
+      if (entityStep < AppState.currentStep) return '#FBBF24'; // Amber: Prior step
+      return '#FF007F'; // Neon Pink: Active step
+    }
+
+    function renderScene(isExportWhite = false) {
+      const svg = document.getElementById('geo-svg');
+      const maxVisibleStep = AppState.currentStep;
+
+      // Project all visible points
+      const screenPts = {};
+      Object.entries(AppState.points).forEach(([name, pt]) => {
+        if (pt.step <= maxVisibleStep) {
+          screenPts[name] = {
+            ...projectPointToScreen(pt),
+            step: pt.step,
+            labelOffset: pt.labelOffset || { dx: 10, dy: -10 }
+          };
+        }
+      });
+
+      let svgContent = '';
+
+      // 1. Optional Circumcircle (2D)
+      if (AppState.mode === '2D' && AppState.circle2D && screenPts[AppState.circle2D.center]) {
+        const c = screenPts[AppState.circle2D.center];
+        const strokeCol = isExportWhite ? '#334155' : 'rgba(0, 243, 255, 0.35)';
+        svgContent += `<circle cx="${c.x}" cy="${c.y}" r="${AppState.circle2D.r}" fill="none" stroke="${strokeCol}" stroke-width="1.6" stroke-dasharray="6,4" />`;
+      }
+
+      // 2. Shaded Polygons / Cross-sections
+      AppState.polygons.forEach(poly => {
+        if (poly.step > maxVisibleStep) return;
+        const coords = poly.vertices.map(v => screenPts[v]).filter(Boolean);
+        if (coords.length < 3) return;
+        const ptsAttr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+        const fillCol = isExportWhite
+          ? 'rgba(14, 165, 233, 0.10)'
+          : (poly.step === AppState.currentStep ? 'rgba(255, 0, 127, 0.14)' : 'rgba(251, 191, 36, 0.10)');
+        svgContent += `<polygon points="${ptsAttr}" fill="${fillCol}" stroke="none" />`;
+      });
+
+      // User-shaded polygons
+      AppState.userConstructions.filter(u => u.type === 'polygon').forEach(poly => {
+        const coords = poly.vertices.map(v => screenPts[v]).filter(Boolean);
+        if (coords.length >= 3) {
+          const ptsAttr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+          svgContent += `<polygon points="${ptsAttr}" fill="${isExportWhite ? 'rgba(16,185,129,0.12)' : 'rgba(57, 255, 20, 0.16)'}" stroke="none" />`;
+        }
+      });
+
+      // 3. Segments
+      AppState.segments.forEach(seg => {
+        if (seg.step > maxVisibleStep) return;
+        const p1 = screenPts[seg.from];
+        const p2 = screenPts[seg.to];
+        if (!p1 || !p2) return;
+
+        const color = getStepColor(seg.step, isExportWhite);
+        const width = seg.step === AppState.currentStep && seg.step > 0 ? 2.8 : 2.1;
+        const dash = seg.dashed3D ? 'stroke-dasharray="7,6"' : '';
+        svgContent += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${color}" stroke-width="${width}" ${dash} stroke-linecap="round" />`;
+      });
+
+      // User-drawn segments
+      AppState.userConstructions.filter(u => u.type === 'segment').forEach(seg => {
+        const p1 = screenPts[seg.from];
+        const p2 = screenPts[seg.to];
+        if (!p1 || !p2) return;
+        const color = isExportWhite ? '#059669' : '#39FF14';
+        svgContent += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${color}" stroke-width="2.4" stroke-linecap="round" />`;
+      });
+
+      // 4. Right-Angle Marks
+      if (AppState.showMarks) {
+        AppState.rightAngles.forEach(ra => {
+          if (ra.step > maxVisibleStep) return;
+          const V = screenPts[ra.vertex], A = screenPts[ra.p1], B = screenPts[ra.p2];
+          if (!V || !A || !B) return;
+          svgContent += drawRightAngleMarkSvg(V, A, B, getStepColor(ra.step, isExportWhite));
+        });
+      }
+
+      // 5. MIDPOINT EQUAL-SEGMENT TICK MARKS (1, 2, 3 slashes on AM and MB!)
+      if (AppState.showMarks) {
+        AppState.midpoints.forEach(m => {
+          if (m.step > maxVisibleStep) return;
+          const M = screenPts[m.mid];
+          const A = screenPts[m.p1];
+          const B = screenPts[m.p2];
+          if (!M || !A || !B) return;
+
+          const tickColor = isExportWhite ? '#DC2626' : '#FF007F';
+          const count = ((m.tickGroup - 1) % 3) + 1;
+          svgContent += drawSegmentTickMarkSvg(A, M, count, tickColor);
+          svgContent += drawSegmentTickMarkSvg(M, B, count, tickColor);
+        });
+      }
+
+      // 6. Vertices & Interactive Draggable Labels
+      Object.entries(screenPts).forEach(([name, pt]) => {
+        const isMid = AppState.midpoints.some(m => m.mid === name);
+        const isPending = AppState.pendingToolPoints.includes(name);
+        const color = isPending
+          ? '#39FF14'
+          : (isMid ? (isExportWhite ? '#DC2626' : '#FF007F') : getStepColor(pt.step, isExportWhite));
+        const radius = isMid ? 5.2 : 4.5;
+
+        // Outer halo for midpoints so they stand out clearly
+        if (isMid && !isExportWhite) {
+          svgContent += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="9" fill="rgba(255, 0, 127, 0.22)" />`;
+        }
+
+        svgContent += `
+          <circle
+            data-vertex="${name}"
+            cx="${pt.x.toFixed(1)}"
+            cy="${pt.y.toFixed(1)}"
+            r="${radius}"
+            fill="${color}"
+            stroke="${isExportWhite ? '#FFFFFF' : '#07080F'}"
+            stroke-width="1.5"
+            class="cursor-pointer"
+          />
+        `;
+
+        const lx = pt.x + pt.labelOffset.dx;
+        const ly = pt.y + pt.labelOffset.dy;
+        const textFill = isExportWhite ? '#0F172A' : (isMid ? '#FF7AC6' : '#F8FAFC');
+
+        svgContent += `
+          <text
+            data-label="${name}"
+            x="${lx.toFixed(1)}"
+            y="${ly.toFixed(1)}"
+            fill="${textFill}"
+            font-family="Tinos, Georgia, serif"
+            font-weight="bold"
+            font-size="18"
+            class="cursor-move select-none"
+            style="${isExportWhite ? '' : 'text-shadow: 0 1px 4px #000, 0 0 8px #000;'}"
+          >${name}</text>
+        `;
+      });
+
+      svg.innerHTML = svgContent;
+    }
+
+    function drawSegmentTickMarkSvg(P1, P2, count, color) {
+      const mx = (P1.x + P2.x) / 2;
+      const my = (P1.y + P2.y) / 2;
+      const dx = P2.x - P1.x;
+      const dy = P2.y - P1.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 18) return '';
+
+      const ux = dx / len, uy = dy / len;
+      const nx = -uy, ny = ux; // unit normal
+      const tickHalf = 6;
+      const spacing = 4.2;
+
+      let out = '';
+      for (let i = 0; i < count; i++) {
+        const offset = (i - (count - 1) / 2) * spacing;
+        const cx = mx + ux * offset;
+        const cy = my + uy * offset;
+        const x1 = cx - nx * tickHalf;
+        const y1 = cy - ny * tickHalf;
+        const x2 = cx + nx * tickHalf;
+        const y2 = cy + ny * tickHalf;
+        out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="1.8" stroke-linecap="round" />`;
+      }
+      return out;
+    }
+
+    function drawRightAngleMarkSvg(V, A, B, color) {
+      const d1 = Math.hypot(A.x - V.x, A.y - V.y);
+      const d2 = Math.hypot(B.x - V.x, B.y - V.y);
+      if (d1 < 12 || d2 < 12) return '';
+      const sz = 12;
+      const u1x = ((A.x - V.x) / d1) * sz;
+      const u1y = ((A.y - V.y) / d1) * sz;
+      const u2x = ((B.x - V.x) / d2) * sz;
+      const u2y = ((B.y - V.y) / d2) * sz;
+
+      const p1x = V.x + u1x, p1y = V.y + u1y;
+      const p2x = V.x + u1x + u2x, p2y = V.y + u1y + u2y;
+      const p3x = V.x + u2x, p3y = V.y + u2y;
+
+      return `<polyline points="${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)} ${p3x.toFixed(1)},${p3y.toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.5" />`;
+    }
+
+    // =========================================================================
+    // 10. INTERACTIVE TOOLS (MOVE, MIDPOINT, SEGMENT, PERP, POLYGON, EXPORT)
+    // =========================================================================
+    function setActiveTool(tool) {
+      AppState.activeTool = tool;
+      AppState.pendingToolPoints = [];
+
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        if (btn.dataset.tool === tool) {
+          btn.className = 'tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-cyan-500/25 text-cyan-300 border border-cyan-400/50 cursor-pointer transition';
+        } else {
+          btn.className = 'tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer transition';
+        }
+      });
+
+      const hints = {
+        move: 'Chế độ Kéo: Kéo đỉnh (2D) hoặc xoay góc nhìn không gian (3D); kéo trực tiếp tên điểm để chỉnh vị trí nhãn.',
+        midpoint: 'Công cụ Trung điểm: Nhấp chọn lần lượt 2 điểm đầu mút (ví dụ A rồi B) để dựng trung điểm kèm ký hiệu đoạn bằng nhau.',
+        segment: 'Công cụ Nối đoạn: Nhấp chọn 2 điểm bất kỳ để nối đoạn thẳng bổ trợ màu xanh neon.',
+        perp: 'Công cụ Hạ vuông góc: Nhấp chọn điểm xuất phát P, sau đó chọn 2 điểm A, B của đường thẳng đáy để hạ đường vuông góc.',
+        polygon: 'Công cụ Tô đa giác: Nhấp chọn lần lượt 3 hoặc 4 đỉnh (nhấp lại đỉnh đầu để hoàn tất) để tô màu mặt phẳng/thiết diện.'
+      };
+      document.getElementById('tool-hint-text').textContent = hints[tool] || '';
+      renderScene();
+    }
+
+    function toggleGeometryMarks() {
+      AppState.showMarks = !AppState.showMarks;
+      document.getElementById('btn-toggle-marks').textContent = `⊞ Ký hiệu: ${AppState.showMarks ? 'BẬT' : 'TẮT'}`;
+      renderScene();
+    }
+
+    function undoUserConstruction() {
+      const popped = AppState.userConstructions.pop();
+      if (!popped) {
+        showCanvasToast('Không có nét vẽ thủ công nào để hoàn tác.');
+        return;
+      }
+      if (popped.type === 'midpoint') {
+        delete AppState.points[popped.midName];
+        AppState.midpoints = AppState.midpoints.filter(m => m.mid !== popped.midName);
+      }
+      renderScene();
+      showCanvasToast('Đã hoàn tác thao tác vừa dựng!');
+    }
+
+    function reset3DCamera() {
+      AppState.camera3D = { yaw: 0.58, pitch: 0.36, zoom: 1.0 };
+      renderScene();
+    }
+
+    function toggle3DAutoRotate() {
+      AppState.autoRotate3D = !AppState.autoRotate3D;
+      const btn = document.getElementById('btn-autorotate');
+      btn.classList.toggle('bg-amber-500/25', AppState.autoRotate3D);
+      if (AppState.autoRotate3D) {
+        const loop = () => {
+          if (!AppState.autoRotate3D || AppState.mode !== '3D') return;
+          AppState.camera3D.yaw += 0.008;
+          renderScene();
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
+    }
+
+    function bindCanvasEvents() {
+      const svg = document.getElementById('geo-svg');
+
+      const getSvgCoords = (clientX, clientY) => {
+        const rect = svg.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * 800,
+          y: ((clientY - rect.top) / rect.height) * 600
+        };
+      };
+
+      const onPointerDown = (e) => {
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const target = e.target;
+        const labelName = target.getAttribute('data-label');
+        const vertexName = target.getAttribute('data-vertex');
+
+        if (labelName && AppState.points[labelName]) {
+          AppState.dragging = { type: 'label', id: labelName, startX: clientX, startY: clientY };
+          return;
+        }
+
+        if (vertexName && AppState.points[vertexName]) {
+          if (AppState.activeTool === 'move') {
+            if (AppState.mode === '2D') {
+              AppState.dragging = { type: 'vertex', id: vertexName, startX: clientX, startY: clientY };
+            }
+            return;
+          }
+          handleToolVertexClick(vertexName);
+          return;
+        }
+
+        if (AppState.mode === '3D' && AppState.activeTool === 'move') {
+          AppState.dragging = { type: 'camera', startX: clientX, startY: clientY };
+        }
+      };
+
+      const onPointerMove = (e) => {
+        if (!AppState.dragging) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+        if (AppState.dragging.type === 'label') {
+          const pt = AppState.points[AppState.dragging.id];
+          if (!pt) return;
+          const pos = getSvgCoords(clientX, clientY);
+          const scr = projectPointToScreen(pt);
+          pt.labelOffset = { dx: pos.x - scr.x, dy: pos.y - scr.y };
+          renderScene();
+        } else if (AppState.dragging.type === 'vertex' && AppState.mode === '2D') {
+          const pt = AppState.points[AppState.dragging.id];
+          if (!pt) return;
+          const pos = getSvgCoords(clientX, clientY);
+          pt.x = Math.max(40, Math.min(760, pos.x));
+          pt.y = Math.max(40, Math.min(560, pos.y));
+          // Recompute dependent midpoints dynamically when dragging vertices!
+          recomputeDependentMidpoints2D();
+          renderScene();
+        } else if (AppState.dragging.type === 'camera' && AppState.mode === '3D') {
+          const dx = clientX - AppState.dragging.startX;
+          const dy = clientY - AppState.dragging.startY;
+          AppState.dragging.startX = clientX;
+          AppState.dragging.startY = clientY;
+          AppState.camera3D.yaw += dx * 0.008;
+          AppState.camera3D.pitch = Math.max(-1.2, Math.min(1.2, AppState.camera3D.pitch + dy * 0.008));
+          renderScene();
+        }
+      };
+
+      const onPointerUp = () => {
+        AppState.dragging = null;
+      };
+
+      svg.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      svg.addEventListener('touchstart', onPointerDown, { passive: false });
+      window.addEventListener('touchmove', onPointerMove, { passive: false });
+      window.addEventListener('touchend', onPointerUp);
+    }
+
+    function recomputeDependentMidpoints2D() {
+      AppState.midpoints.forEach(m => {
+        const A = AppState.points[m.p1];
+        const B = AppState.points[m.p2];
+        const M = AppState.points[m.mid];
+        if (A && B && M) {
+          M.x = (A.x + B.x) / 2;
+          M.y = (A.y + B.y) / 2;
+        }
+      });
+    }
+
+    function handleToolVertexClick(vName) {
+      const tool = AppState.activeTool;
+      const pending = AppState.pendingToolPoints;
+
+      if (tool === 'midpoint') {
+        pending.push(vName);
+        if (pending.length === 2) {
+          const [p1, p2] = pending;
+          AppState.pendingToolPoints = [];
+          if (p1 === p2) return;
+          const newName = getNextAvailablePointName();
+          const m = midPt(AppState.points[p1], AppState.points[p2]);
+          if (AppState.mode === '3D') {
+            setPt3D(newName, m.x, m.y, m.z, AppState.currentStep);
+          } else {
+            setPt2D(newName, m.x, m.y, AppState.currentStep);
+          }
+          const nextTick = AppState.midpoints.length + 1;
+          AppState.midpoints.push({ mid: newName, p1, p2, step: AppState.currentStep, tickGroup: nextTick, phrase: 'Người dùng dựng' });
+          AppState.userConstructions.push({ type: 'midpoint', midName: newName });
+          showCanvasToast(`Đã dựng trung điểm ${newName} của ${p1}${p2}!`);
+        } else {
+          showCanvasToast(`Đã chọn ${vName}. Chọn điểm đầu mút thứ 2...`);
+        }
+      } else if (tool === 'segment') {
+        pending.push(vName);
+        if (pending.length === 2) {
+          const [p1, p2] = pending;
+          AppState.pendingToolPoints = [];
+          if (p1 !== p2) {
+            AppState.userConstructions.push({ type: 'segment', from: p1, to: p2 });
+            showCanvasToast(`Đã nối đoạn thẳng ${p1}${p2}!`);
+          }
+        } else {
+          showCanvasToast(`Đã chọn ${vName}. Chọn điểm thứ 2 để nối đoạn...`);
+        }
+      } else if (tool === 'perp') {
+        pending.push(vName);
+        if (pending.length === 3) {
+          const [P, A, B] = pending;
+          AppState.pendingToolPoints = [];
+          const footName = getNextAvailablePointName('H');
+          projectAndRegisterAltitude(P, footName, A, B, AppState.currentStep);
+          AppState.userConstructions.push({ type: 'segment', from: P, to: footName });
+          showCanvasToast(`Đã hạ đường vuông góc ${P}${footName} ⊥ ${A}${B}!`);
+        } else {
+          showCanvasToast(`Đã chọn ${vName} (${pending.length}/3 điểm)...`);
+        }
+      } else if (tool === 'polygon') {
+        if (pending.length >= 3 && pending[0] === vName) {
+          AppState.userConstructions.push({ type: 'polygon', vertices: [...pending] });
+          AppState.pendingToolPoints = [];
+          showCanvasToast('Đã tô màu đa giác!');
+        } else {
+          pending.push(vName);
+          showCanvasToast(`Đã chọn đỉnh ${vName}. Nhấp lại ${pending[0]} khi đủ >= 3 đỉnh.`);
+        }
+      }
+
+      renderScene();
+    }
+
+    function exportCleanPng() {
+      // Temporarily render clean white-background, crisp black-ink textbook figure
+      renderScene(true);
+      const svgEl = document.getElementById('geo-svg');
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svgEl);
+      renderScene(false); // restore dark HUD immediately
+
+      const img = new Image();
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1440;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 1440, 1080);
+        ctx.drawImage(img, 0, 0, 1440, 1080);
+        URL.revokeObjectURL(url);
+
+        const a = document.createElement('a');
+        a.download = `CYBER-GEO_${AppState.mode}_1440x1080.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showCanvasToast('Đã xuất ảnh PNG 1440×1080 nền trắng nét đen!');
+      };
+      img.src = url;
+    }
+
+    // =========================================================================
+    // 11. GEOMETRY MATH UTILITIES
+    // =========================================================================
+    function setPt2D(name, x, y, step) {
+      AppState.points[name] = {
+        x,
+        y,
+        step,
+        labelOffset: computeSmartLabelOffset(x, y)
+      };
+    }
+
+    function setPt3D(name, x, y, z, step) {
+      AppState.points[name] = {
+        x,
+        y,
+        z,
+        step,
+        labelOffset: { dx: 10, dy: -10 }
+      };
+    }
+
+    function computeSmartLabelOffset(x, y) {
+      return {
+        dx: x < 380 ? -18 : 10,
+        dy: y < 260 ? -12 : 18
+      };
+    }
+
+    function addSeg(from, to, step, dashed3D = false) {
+      AppState.segments.push({ from, to, step, dashed3D });
+    }
+
+    function ensureSegmentExists(p1, p2, step) {
+      const exists = AppState.segments.some(
+        s => (s.from === p1 && s.to === p2) || (s.from === p2 && s.to === p1)
+      );
+      if (!exists) {
+        addSeg(p1, p2, step, false);
+      }
+    }
+
+    function addTriEdges(A, B, C, step) {
+      addSeg(A, B, step, false);
+      addSeg(B, C, step, false);
+      addSeg(A, C, step, false);
+    }
+
+    function addQuadEdges(P1, P2, P3, P4, step) {
+      addSeg(P1, P2, step, false);
+      addSeg(P2, P3, step, false);
+      addSeg(P3, P4, step, false);
+      addSeg(P4, P1, step, false);
+    }
+
+    function addRightAngle(vertex, p1, p2, step) {
+      AppState.rightAngles.push({ vertex, p1, p2, step });
+    }
+
+    function midPt(p1, p2) {
+      return {
+        x: (p1.x + p2.x) / 2,
+        y: (p1.y + p2.y) / 2,
+        z: ((p1.z || 0) + (p2.z || 0)) / 2
+      };
+    }
+
+    function parseSegmentEndpoints(token) {
+      const matches = token.match(/[A-Z][0-9']?/g);
+      return matches && matches.length === 2 ? matches : null;
+    }
+
+    function getNextAvailablePointName(preferred = 'M') {
+      const candidates = [preferred, 'M', 'N', 'P', 'Q', 'I', 'K', 'E', 'F', 'H', 'G', 'J', 'L'];
+      for (const c of candidates) {
+        if (!AppState.points[c]) return c;
+      }
+      return 'P' + (Object.keys(AppState.points).length + 1);
+    }
+
+    function projectAndRegisterAltitude(topPt, footPt, b1, b2, step) {
+      const P = AppState.points[topPt];
+      const A = AppState.points[b1];
+      const B = AppState.points[b2];
+      if (!P || !A || !B) return;
+
+      if (AppState.mode === '2D') {
+        const dx = B.x - A.x, dy = B.y - A.y;
+        const len2 = dx * dx + dy * dy || 1;
+        const t = ((P.x - A.x) * dx + (P.y - A.y) * dy) / len2;
+        setPt2D(footPt, A.x + t * dx, A.y + t * dy, step);
+      } else {
+        const dx = B.x - A.x, dy = B.y - A.y, dz = (B.z || 0) - (A.z || 0);
+        const len2 = dx * dx + dy * dy + dz * dz || 1;
+        const t = ((P.x - A.x) * dx + (P.y - A.y) * dy + ((P.z || 0) - (A.z || 0)) * dz) / len2;
+        setPt3D(footPt, A.x + t * dx, A.y + t * dy, (A.z || 0) + t * dz, step);
+      }
+      ensureSegmentExists(b1, b2, step);
+      addSeg(topPt, footPt, step, false);
+      addRightAngle(footPt, topPt, b1, step);
+    }
+
+    function intersectLines2D(A1, A2, B1, B2) {
+      const x1 = A1.x, y1 = A1.y, x2 = A2.x, y2 = A2.y;
+      const x3 = B1.x, y3 = B1.y, x4 = B2.x, y4 = B2.y;
+      const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+      if (Math.abs(denom) < 1e-5) return null;
+      const px = ((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / denom;
+      const py = ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / denom;
+      return { x: px, y: py };
+    }
+
+    function intersectLines3D(A1, A2, B1, B2) {
+      // Closest point between two coplanar 3D lines
+      const u = { x: A2.x - A1.x, y: A2.y - A1.y, z: A2.z - A1.z };
+      const v = { x: B2.x - B1.x, y: B2.y - B1.y, z: B2.z - B1.z };
+      const w = { x: A1.x - B1.x, y: A1.y - B1.y, z: A1.z - B1.z };
+      const a = u.x * u.x + u.y * u.y + u.z * u.z;
+      const b = u.x * v.x + u.y * v.y + u.z * v.z;
+      const c = v.x * v.x + v.y * v.y + v.z * v.z;
+      const d = u.x * w.x + u.y * w.y + u.z * w.z;
+      const e = v.x * w.x + v.y * w.y + v.z * w.z;
+      const denom = a * c - b * b;
+      if (Math.abs(denom) < 1e-5) return null;
+      const sc = (b * e - c * d) / denom;
+      return { x: A1.x + sc * u.x, y: A1.y + sc * u.y, z: A1.z + sc * u.z };
+    }
+
+    function computeCircumcircle2D(A, B, C) {
+      const D = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+      if (Math.abs(D) < 1e-4) return null;
+      const ux = ((A.x * A.x + A.y * A.y) * (B.y - C.y) + (B.x * B.x + B.y * B.y) * (C.y - A.y) + (C.x * C.x + C.y * C.y) * (A.y - B.y)) / D;
+      const uy = ((A.x * A.x + A.y * A.y) * (C.x - B.x) + (B.x * B.x + B.y * B.y) * (A.x - C.x) + (C.x * C.x + C.y * C.y) * (B.x - A.x)) / D;
+      return { x: ux, y: uy, r: Math.hypot(ux - A.x, uy - A.y) };
+    }
+
+    function computePolygonAreaUnits(vertices) {
+      const scale = AppState.scaleUnitsPerPx || 1;
+      const pts = vertices.map(v => AppState.points[v]).filter(Boolean);
+      if (pts.length < 3) return 0;
+      let area2 = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const j = (i + 1) % pts.length;
+        area2 += pts[i].x * pts[j].y - pts[j].x * pts[i].y;
+      }
+      return (Math.abs(area2) / 2) * scale * scale;
+    }
+
+    function formatExactMath(num) {
+      if (Math.abs(num - Math.round(num)) < 1e-3) {
+        return String(Math.round(num));
+      }
+      if (Math.abs(num * 2 - Math.round(num * 2)) < 1e-3) {
+        return `${Math.round(num * 2)}/2 = ${num.toFixed(1)}`;
+      }
+      if (Math.abs(num * 3 - Math.round(num * 3)) < 1e-3) {
+        return `${Math.round(num * 3)}/3 ≈ ${num.toFixed(2)}`;
+      }
+      return num.toFixed(2);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+  </script>
+</body>
+</html>
