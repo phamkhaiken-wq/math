@@ -6,10 +6,29 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>CYBER-GEO v4.3 // Minh Hoạ Hình Học 2D, 3D &amp; Gia Sư AI Toán</title>
+  <title>CYBER-GEO v4.2 // Hình Học 2D &amp; 3D + OCR + Gia Sư AI</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, JetBrains Mono & Tinos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for Mathematical Formula Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- PDF.js for Multi-Page PDF Document Rendering & Text Extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Tesseract.js v4.1.1 (WebView-safe Offline OCR without IndexedDB cache bugs) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+
+  <style>
+    :root {
       --bg-void: #060b14;
       --bg-panel: #0D101D;
       --bg-card: #13182B;
@@ -53,7 +72,7 @@
       height: 100%;
       max-width: 100vw;
       max-height: 100dvh;
-      padding-top: calc(env(safe-area-inset-top, 24px) + 14px);
+      padding-top: max(env(safe-area-inset-top, 0px), 12px);
       padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px);
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
@@ -235,8 +254,8 @@
       -webkit-user-select: none;
     }
     .crop-handle {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 9999px;
       background: #00F3FF;
       border: 2.5px solid #07080F;
@@ -246,7 +265,6 @@
       z-index: 20;
     }
 
-    /* Mobile quick section jump pills (< 980px) */
     @media (min-width: 980px) {
       #mobile-nav-bar {
         display: none !important;
@@ -258,7 +276,7 @@
   <div id="app-shell">
 
     <!-- TOP HUD HEADER -->
-    <header class="w-full max-w-full shrink-0 border-b border-sky-400/25 bg-[#060b14]/95 backdrop-blur-md px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30">
+    <header class="w-full max-w-full shrink-0 border-b border-sky-400/25 bg-[#060b14]/95 backdrop-blur-md px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 z-30">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-400/45 flex items-center justify-center text-sky-300 font-mono-tech font-bold text-lg shrink-0">
           ◈
@@ -266,14 +284,14 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <h1 class="text-xs sm:text-base font-extrabold tracking-wider text-white font-mono-tech truncate">
-              CYBER-GEO <span class="text-sky-400">//</span> <span class="text-purple-400">v4.3</span>
+              CYBER-GEO <span class="text-sky-400">//</span> <span class="text-purple-400">v4.2</span>
             </h1>
             <span class="text-[9px] sm:text-[10px] font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0">
-              iOS &amp; APK READY
+              2D • 3D • OCR • AI
             </span>
           </div>
           <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">
-            Hình Học 2D &amp; 3D • Quét Tài Liệu • Gia Sư AI
+            Hình Học Không Gian &amp; Phẳng • Quét Tài Liệu • Gia Sư AI Toán
           </p>
         </div>
       </div>
@@ -283,13 +301,13 @@
           Model: Auto
         </span>
         <span id="ai-connection-badge" class="text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-300">
-          ⚪ CHƯA GẮN KEY
+          ⚪ CHƯA CÓ KEY
         </span>
         <button
           id="btn-api-key-header"
           type="button"
-          onclick="openApiKeyModalSafe(event)"
-          class="min-h-[40px] px-3 py-1.5 rounded-xl bg-sky-400/20 hover:bg-sky-400/30 active:bg-sky-400/40 border border-sky-400/55 text-xs font-mono-tech font-bold text-sky-200 transition flex items-center gap-1 cursor-pointer select-none"
+          onclick="toggleApiModal(true)"
+          class="min-h-[38px] px-3 py-1.5 rounded-xl bg-sky-400/20 hover:bg-sky-400/30 active:bg-sky-400/40 border border-sky-400/55 text-xs font-mono-tech font-bold text-sky-200 transition flex items-center gap-1 cursor-pointer select-none"
         >
           <span>⚙ AI KEY</span>
         </button>
@@ -299,13 +317,13 @@
     <!-- MOBILE QUICK JUMP BAR (< 980px) -->
     <nav id="mobile-nav-bar" class="w-full shrink-0 bg-[#090C16] border-b border-slate-800 px-2.5 py-1.5 flex items-center justify-between gap-1.5 z-20">
       <button type="button" onclick="scrollMobileSection('left-panel')" class="flex-1 py-1.5 rounded-lg bg-slate-800/90 active:bg-cyan-500/25 border border-slate-700 text-[11px] font-mono-tech font-bold text-cyan-300 cursor-pointer">
-        1. Đề &amp; Quét ảnh
+        Đề &amp; Quét ảnh
       </button>
       <button type="button" onclick="scrollMobileSection('center-panel')" class="flex-1 py-1.5 rounded-lg bg-slate-800/90 active:bg-cyan-500/25 border border-slate-700 text-[11px] font-mono-tech font-bold text-amber-300 cursor-pointer">
-        2. Hình vẽ 2D/3D
+        Hình 2D/3D
       </button>
       <button type="button" onclick="scrollMobileSection('right-panel')" class="flex-1 py-1.5 rounded-lg bg-slate-800/90 active:bg-cyan-500/25 border border-slate-700 text-[11px] font-mono-tech font-bold text-pink-300 cursor-pointer">
-        3. Lời giải &amp; AI
+        Lời giải &amp; Gia sư AI
       </button>
     </nav>
 
@@ -329,7 +347,7 @@
               <button type="button" id="filter-3d" onclick="filterPresets('3D')" class="px-2 py-0.5 text-[10px] font-mono-tech rounded-md text-slate-400 hover:text-white cursor-pointer">3D</button>
             </div>
           </div>
-          <div id="preset-list" class="grid grid-cols-1 gap-1.5 max-h-40 overflow-y-auto pr-1">
+          <div id="preset-list" class="grid grid-cols-1 gap-1.5 max-h-44 overflow-y-auto pr-1">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -354,7 +372,7 @@
                 for="camera-file-input"
                 role="button"
                 tabindex="0"
-                class="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 active:bg-purple-500/40 border border-purple-400/50 text-purple-200 text-[11px] font-mono-tech font-semibold transition cursor-pointer inline-flex items-center gap-1 select-none"
+                class="min-h-[34px] px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 active:bg-purple-500/40 border border-purple-400/50 text-purple-200 text-[11px] font-mono-tech font-semibold transition cursor-pointer inline-flex items-center gap-1 select-none"
               >
                 <span>📸 Chụp đề</span>
               </label>
@@ -370,35 +388,28 @@
                 for="problem-file-input"
                 role="button"
                 tabindex="0"
-                class="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 active:bg-sky-400/40 border border-sky-400/50 text-sky-200 text-[11px] font-mono-tech font-semibold transition cursor-pointer inline-flex items-center gap-1 select-none"
+                class="min-h-[34px] px-2.5 py-1 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 active:bg-sky-400/40 border border-sky-400/50 text-sky-200 text-[11px] font-mono-tech font-semibold transition cursor-pointer inline-flex items-center gap-1 select-none"
               >
                 <span>📎 Nhập ảnh / PDF</span>
               </label>
 
               <button
                 type="button"
+                onclick="toggleApiModal(true)"
+                class="min-h-[34px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 text-amber-200 text-[11px] font-mono-tech font-semibold transition cursor-pointer"
+              >
+                🔑 API Key
+              </button>
+
+              <button
+                type="button"
                 onclick="resetWorkspaceData(true)"
-                class="min-h-[36px] px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-mono-tech font-semibold transition cursor-pointer"
+                class="min-h-[34px] px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-mono-tech font-semibold transition cursor-pointer"
                 title="Xoá toàn bộ đề, ảnh và hình vẽ"
               >
-                ↻
+                ↻ Làm mới
               </button>
             </div>
-          </div>
-
-          <!-- Secondary Large API Key Button inside Section 02 -->
-          <div class="flex items-center justify-between gap-2 bg-[#060b14] border border-sky-400/25 rounded-xl px-2.5 py-1.5">
-            <span class="text-[11px] text-slate-300 truncate">
-              Quét ảnh chữ viết tay &amp; Gia sư AI:
-            </span>
-            <button
-              id="btn-api-key-inline"
-              type="button"
-              onclick="openApiKeyModalSafe(event)"
-              class="min-h-[36px] px-3 py-1.5 rounded-lg bg-gradient-to-r from-sky-500/25 to-purple-500/25 hover:from-sky-500/35 hover:to-purple-500/35 active:scale-[0.99] border border-sky-400/55 text-sky-200 text-[11px] font-mono-tech font-bold shrink-0 cursor-pointer select-none"
-            >
-              🔑 Nhập / Đổi API Key
-            </button>
           </div>
 
           <!-- Attached Image / PDF Smart Scanner Box -->
@@ -411,16 +422,16 @@
               <button
                 type="button"
                 onclick="clearAttachedFile()"
-                class="min-h-[30px] px-2.5 py-1 rounded-md bg-slate-800 hover:bg-rose-500/25 text-slate-300 hover:text-rose-300 text-[10px] font-mono-tech cursor-pointer shrink-0"
+                class="min-h-[28px] px-2.5 py-0.5 rounded-md bg-slate-800 hover:bg-rose-500/25 text-slate-300 hover:text-rose-300 text-[10px] font-mono-tech cursor-pointer shrink-0"
               >
                 ✕ Xoá
               </button>
             </div>
 
             <!-- Interactive 4-Corner Crop & Document Preview Stage -->
-            <div class="relative rounded-lg overflow-hidden border border-slate-700 bg-slate-950 flex items-center justify-center min-h-[96px]">
+            <div class="relative rounded-lg overflow-hidden border border-slate-700 bg-slate-950 flex items-center justify-center min-h-[92px]">
               <div id="attachment-loading-placeholder" class="hidden py-6 px-3 text-center text-xs font-mono-tech text-sky-300">
-                ⏳ Đang nạp ảnh từ thư viện...
+                ⏳ Đang nạp ảnh...
               </div>
               <div id="crop-stage" class="relative inline-block max-w-full">
                 <img
@@ -454,14 +465,14 @@
                   type="button"
                   id="btn-toggle-crop"
                   onclick="toggleCropMode()"
-                  class="min-h-[32px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-sky-300 cursor-pointer"
+                  class="min-h-[30px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-sky-300 cursor-pointer"
                 >
                   ✂ Cắt vùng đề
                 </button>
                 <button
                   type="button"
                   onclick="rotateAttachment90()"
-                  class="min-h-[32px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-slate-200 cursor-pointer"
+                  class="min-h-[30px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-slate-200 cursor-pointer"
                 >
                   ↻ Xoay 90°
                 </button>
@@ -469,7 +480,7 @@
                   type="button"
                   id="btn-toggle-enhanced-preview"
                   onclick="toggleEnhancedPreview()"
-                  class="min-h-[32px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-amber-300 cursor-pointer"
+                  class="min-h-[30px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-amber-300 cursor-pointer"
                 >
                   ☀️ Lọc khử bóng
                 </button>
@@ -478,18 +489,18 @@
 
             <!-- Multi-Page PDF Navigation -->
             <div id="pdf-page-controls" class="hidden flex items-center justify-between bg-slate-900/90 px-2 py-1 rounded-lg border border-slate-700/70">
-              <button type="button" onclick="changePdfPage(-1)" class="min-h-[32px] px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-mono-tech cursor-pointer">
+              <button type="button" onclick="changePdfPage(-1)" class="min-h-[30px] px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-mono-tech cursor-pointer">
                 ◀ Trước
               </button>
               <span id="pdf-page-indicator" class="text-[11px] font-mono-tech text-amber-300 font-semibold">
                 Trang 1 / 1
               </span>
-              <button type="button" onclick="changePdfPage(1)" class="min-h-[32px] px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-mono-tech cursor-pointer">
+              <button type="button" onclick="changePdfPage(1)" class="min-h-[30px] px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-mono-tech cursor-pointer">
                 Sau ▶
               </button>
             </div>
 
-            <!-- Dual OCR & API Key Action Row -->
+            <!-- Dual OCR Action Row -->
             <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
               <span id="ocr-status-text" class="text-[10px] font-mono-tech text-emerald-300 leading-tight flex-1 min-w-[120px]">
                 Sẵn sàng quét văn bản...
@@ -497,16 +508,9 @@
               <div class="flex flex-wrap items-center gap-1 shrink-0">
                 <button
                   type="button"
-                  onclick="openApiKeyModalSafe(event)"
-                  class="min-h-[34px] px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-sky-400/45 text-sky-200 text-[10px] font-mono-tech font-bold cursor-pointer"
-                >
-                  🔑 Key
-                </button>
-                <button
-                  type="button"
                   id="btn-scan-ai-vision"
                   onclick="runVisionOCR(true)"
-                  class="min-h-[34px] px-2.5 py-1 rounded-lg bg-gradient-to-r from-purple-500/35 to-pink-500/35 hover:from-purple-500/50 hover:to-pink-500/50 border border-purple-400/60 text-purple-100 text-[10px] font-mono-tech font-bold cursor-pointer"
+                  class="min-h-[32px] px-2.5 py-1 rounded-lg bg-gradient-to-r from-purple-500/35 to-pink-500/35 hover:from-purple-500/50 hover:to-pink-500/50 border border-purple-400/60 text-purple-100 text-[10px] font-mono-tech font-bold cursor-pointer"
                 >
                   ✨ AI Vision
                 </button>
@@ -514,7 +518,7 @@
                   type="button"
                   id="btn-scan-offline-ocr"
                   onclick="runOfflineDocumentOCR(true)"
-                  class="min-h-[34px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 text-[10px] font-mono-tech font-bold cursor-pointer"
+                  class="min-h-[32px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 text-[10px] font-mono-tech font-bold cursor-pointer"
                 >
                   🔍 Quét Offline
                 </button>
@@ -525,7 +529,7 @@
           <textarea
             id="problem-input"
             rows="4"
-            placeholder="Nhập hoặc dán đề bài tại đây (hoặc bấm '📸 Chụp đề' / '📎 Nhập ảnh / PDF')...&#10;Ví dụ: Cho hình chóp S.ABCD. Mặt đáy là hình thang có cạnh đáy lớn AD, AB cắt CD tại K, điểm M thuộc cạnh SD."
+            placeholder="Nhập hoặc dán đề bài tại đây (hoặc bấm '📸 Chụp đề' / '📎 Nhập ảnh / PDF')...&#10;Ví dụ 2. Cho hình chóp S.ABCD có đáy ABCD là hình bình hành. Gọi M, N lần lượt là trung điểm của các cạnh AB và CD..."
             class="w-full rounded-xl bg-[#060b14] border border-slate-700/80 focus:border-sky-400 focus:outline-none p-2.5 text-slate-100 resize-y"
           ></textarea>
 
@@ -827,17 +831,15 @@
   </div>
 
   <!-- =========================================================================
-       GEMINI API KEY CONFIGURATION & LIVE MULTI-MODEL TEST MODAL
-       Explicit display:none / display:flex + z-index:99999 for iOS WKWebView
+       GEMINI API KEY CONFIGURATION MODAL (DUAL-GATEWAY AQ. & AIza...)
        ========================================================================= -->
   <div
     id="api-key-modal"
-    style="display: none; position: fixed; inset: 0; z-index: 99999; pointer-events: auto;"
-    class="bg-black/85 backdrop-blur-sm items-center justify-center p-4"
-    onclick="if (event.target === this) closeApiKeyModalSafe();"
+    style="display: none;"
+    class="fixed inset-0 z-[99999] bg-black/85 backdrop-blur-sm items-center justify-center p-4"
+    onclick="if (event.target === this) toggleApiModal(false);"
   >
     <div
-      style="position: relative; z-index: 100000; pointer-events: auto;"
       class="w-full max-w-md rounded-2xl bg-[#0D101D] border border-sky-400/50 p-4 sm:p-5 shadow-2xl space-y-3.5 max-h-[88dvh] overflow-y-auto"
       onclick="event.stopPropagation()"
     >
@@ -845,17 +847,16 @@
         <h3 class="text-sm font-mono-tech font-bold text-sky-300">⚙ CẤU HÌNH GEMINI API KEY</h3>
         <button
           type="button"
-          aria-label="Đóng hộp thoại API Key"
-          onclick="closeApiKeyModalSafe()"
-          style="width: 44px; height: 44px;"
-          class="rounded-xl bg-slate-800/90 hover:bg-rose-500/25 active:bg-rose-500/35 border border-slate-700 text-slate-200 hover:text-white text-lg font-bold flex items-center justify-center cursor-pointer shrink-0"
+          aria-label="Đóng"
+          onclick="toggleApiModal(false)"
+          class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-rose-500/25 border border-slate-700 text-slate-200 hover:text-white text-base font-bold flex items-center justify-center cursor-pointer shrink-0"
         >
           ✕
         </button>
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        Hỗ trợ cả hai định dạng mã miễn phí từ <strong>Google AI Studio</strong> (<code>AIza...</code>) và <strong>Vertex AI Express</strong> (<code>AQ....</code>). Hệ thống tự động chọn cổng kết nối tối ưu cho <strong>AI Vision OCR</strong> và <strong>Gia sư AI Toán</strong>.
+        Hỗ trợ cả hai định dạng mã từ <strong>Google AI Studio</strong> (<code>AIza...</code>) và <strong>Vertex AI Express</strong> (<code>AQ....</code>). Hệ thống tự động định tuyến cổng kết nối tối ưu cho <strong>AI Vision OCR</strong> và <strong>Gia sư AI Toán</strong>.
       </p>
 
       <div class="space-y-2">
@@ -867,13 +868,13 @@
           autocapitalize="off"
           spellcheck="false"
           placeholder="Dán mã AIza... hoặc AQ.... tại đây"
-          class="w-full min-h-[44px] rounded-xl bg-[#060b14] border border-slate-700 focus:border-sky-400 focus:outline-none px-3 py-2 font-mono-tech text-white"
+          class="w-full min-h-[42px] rounded-xl bg-[#060b14] border border-slate-700 focus:border-sky-400 focus:outline-none px-3 py-2 font-mono-tech text-white"
         />
         <div id="api-test-status" class="rounded-xl bg-[#060b14] border border-slate-800 px-3 py-2.5 text-[11px] font-mono-tech text-slate-400 leading-relaxed">
           Trạng thái: Chưa kiểm tra kết nối.
         </div>
         <div id="api-aq-help-box" style="display: none;" class="rounded-xl bg-amber-950/60 border border-amber-400/60 px-3 py-2.5 text-[11px] text-amber-200 leading-relaxed">
-          ⚠️ <strong>Lưu ý về khóa AQ.:</strong> Nếu khóa <code>AQ.</code> báo lỗi xác thực, hãy vào <strong>Google Cloud Console</strong> → <em>Credentials</em> → mở khóa <code>AQ.</code> → mục <strong>API restrictions</strong> → chọn <em>"Don't restrict key"</em> hoặc tích cả <strong>Vertex AI API</strong> &amp; <strong>Generative Language API</strong>.
+          ⚠️ <strong>Chẩn đoán khóa AQ. (401 / 403):</strong> Hãy mở <strong>Google Cloud Console</strong> → <em>APIs &amp; Services</em> → <em>Credentials</em> → chọn khóa <code>AQ.</code> → tại mục <strong>API restrictions</strong> chọn <em>"Don't restrict key"</em> hoặc tích chọn cả <strong>Vertex AI API</strong> và <strong>Generative Language API</strong>.
         </div>
       </div>
 
@@ -881,7 +882,7 @@
         <button
           type="button"
           onclick="clearApiKey()"
-          class="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-xs font-mono-tech text-rose-300 cursor-pointer"
+          class="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-xs font-mono-tech text-rose-300 cursor-pointer"
         >
           Xoá Key
         </button>
@@ -889,7 +890,7 @@
           type="button"
           id="btn-save-test-key"
           onclick="testAndSaveApiKey()"
-          class="min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-slate-950 font-extrabold text-xs font-mono-tech cursor-pointer shadow-lg"
+          class="min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-slate-950 font-extrabold text-xs font-mono-tech cursor-pointer shadow-lg"
         >
           Lưu &amp; Kiểm tra kết nối
         </button>
@@ -900,14 +901,14 @@
   <!-- JAVASCRIPT APPLICATION ENGINE -->
   <script>
     // =========================================================================
-    // 1. QUICK PRESET PROBLEMS (INCLUDING VÍ DỤ 2 & VÍ DỤ 7)
+    // 1. QUICK PRESET PROBLEMS (VÍ DỤ 2, VÍ DỤ 7 & 2D/3D CLASSICS)
     // =========================================================================
     const PRESET_PROBLEMS = [
       {
         id: '3d-parallelogram-midpoints-mne',
         type: '3D',
-        badge: '3D • VÍ DỤ 2 • CHÓP ĐÁY HÌNH BÌNH HÀNH & (MNE)',
-        title: 'Chóp S.ABCD đáy hình bình hành, M, N trung điểm AB, CD, E trung điểm SA',
+        badge: '3D • VÍ DỤ 2 • HÌNH CHÓP ĐÁY HÌNH BÌNH HÀNH & 3 TRUNG ĐIỂM',
+        title: 'Ví dụ 2 (3D - Hình chóp đáy hình bình hành & 3 trung điểm)',
         text: `Ví dụ 2. Cho hình chóp S.ABCD có đáy ABCD là hình bình hành. Gọi M, N lần lượt là trung điểm của các cạnh AB và CD.
 a) Chứng minh MN // (SBC) và MN // (SAD).
 b) Gọi E là trung điểm của SA. Chứng minh SB // (MNE) và SC // (MNE).`
@@ -916,7 +917,7 @@ b) Gọi E là trung điểm của SA. Chứng minh SB // (MNE) và SC // (MNE).
         id: '3d-trapezoid-intersection',
         type: '3D',
         badge: '3D • VÍ DỤ 7 • HÌNH CHÓP ĐÁY HÌNH THANG & GIAO TUYẾN',
-        title: 'Chóp S.ABCD đáy hình thang (đáy lớn AD), AB cắt CD tại K',
+        title: 'Ví dụ 7 (3D - Hình chóp đáy hình thang, giao tuyến & giao điểm)',
         text: `Ví dụ 7. Cho hình chóp S.ABCD. Mặt đáy là hình thang có cạnh đáy lớn AD, AB cắt CD tại K, điểm M thuộc cạnh SD.
 a) Xác định giao tuyến (d) của (SAD) và (SBC).
 b) Tìm giao điểm N của KM và (SBC).`
@@ -924,58 +925,33 @@ b) Tìm giao điểm N của KM và (SBC).`
       {
         id: '2d-midpoints-parallelogram',
         type: '2D',
-        badge: '2D • TRUNG ĐIỂM & HÌNH BÌNH HÀNH',
-        title: 'Tam giác ABC có M, N, P là trung điểm BC, CA, AB',
-        text: `Tam giác ABC có M, N, P lần lượt là trung điểm của các cạnh BC, CA, AB.
-a) Chứng minh tứ giác AMPN là hình bình hành.
-b) Gọi I là giao điểm của AM và NP, chứng minh I là trung điểm của AM.`
+        badge: '2D • TAM GIÁC & 3 TRUNG ĐIỂM',
+        title: '2D - Tam giác & 3 Trung điểm',
+        text: `Cho tam giác ABC có M, N, P lần lượt là trung điểm của các cạnh BC, CA, AB. Chứng minh tứ giác AMPN là hình bình hành.`
       },
       {
         id: '2d-varignon-quad',
         type: '2D',
-        badge: '2D • TỨ GIÁC & 4 TRUNG ĐIỂM',
-        title: 'Tứ giác lồi ABCD có M, N, P, Q là trung điểm 4 cạnh',
-        text: `Cho tứ giác lồi ABCD. Gọi M, N, P, Q lần lượt là trung điểm của AB, BC, CD, DA. Chứng minh tứ giác MNPQ là hình bình hành.`
-      },
-      {
-        id: '3d-tetrahedron-centroid',
-        type: '3D',
-        badge: '3D • TỨ DIỆN & TRỌNG TÂM',
-        title: 'Tứ diện ABCD, M, N trung điểm AB, CD, trọng tâm G',
-        text: `Cho tứ diện ABCD. Gọi M, N lần lượt là trung điểm của AB và CD, G là trọng tâm tam giác BCD. Tìm giao điểm của đường thẳng AG và mặt phẳng (MCD).`
+        badge: '2D • TỨ GIÁC & 4 TRUNG ĐIỂM (VARIGNON)',
+        title: '2D - Tứ giác & 4 Trung điểm (Varignon)',
+        text: `Cho tứ giác ABCD có M, N, P, Q lần lượt là trung điểm của AB, BC, CD, DA. Chứng minh tứ giác MNPQ là hình bình hành.`
       },
       {
         id: '2d-trapezoid-midsegment',
         type: '2D',
         badge: '2D • HÌNH THANG & ĐƯỜNG TRUNG BÌNH',
-        title: 'Hình thang ABCD (AB // CD) có đáy nhỏ 4, đáy lớn 10',
-        text: `Cho hình thang ABCD (AB // CD) có đáy nhỏ AB = 4, đáy lớn CD = 10. Gọi M là trung điểm của cạnh bên AD, N là trung điểm của cạnh bên BC.
-a) Chứng minh MN // AB // CD và tính độ dài đường trung bình MN.
-b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD. Tính độ dài EF.`
+        title: '2D - Hình thang & Đường trung bình',
+        text: `Cho hình thang ABCD (AB // CD, AB < CD). Gọi M, N lần lượt là trung điểm của AD và BC. Chứng minh MN // AB // CD và MN = (AB + CD)/2.`
       }
     ];
 
     const STORAGE_KEY_GEMINI = 'cyber_geo_gemini_key';
     const STORAGE_KEY_ACTIVE_MODEL = 'CYBER_GEO_ACTIVE_MODEL';
     const STORAGE_KEY_ACTIVE_GATEWAY = 'CYBER_GEO_ACTIVE_GATEWAY';
-    const PREFERRED_GEMINI_MODELS = [
+
+    const DUAL_GATEWAY_MODELS = [
       'gemini-2.5-flash',
       'gemini-2.5-flash-lite',
-      'gemini-3.5-flash-lite',
-      'gemini-3.7-flash',
-      'gemini-3.6-flash',
-      'gemini-2.0-flash',
-      'gemini-2.5-pro'
-    ];
-    const VERTEX_EXPRESS_MODELS = [
-      'gemini-2.5-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-2.0-flash'
-    ];
-    const FALLBACK_2026_CANDIDATES = [
-      'gemini-2.5-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-3.5-flash-lite',
       'gemini-2.0-flash'
     ];
 
@@ -1039,9 +1015,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         }
         const shell = document.getElementById('app-shell');
         if (shell) shell.scrollLeft = 0;
-      } catch (e) {
-        // Ignore non-critical scroll errors
-      }
+      } catch (_) {}
     }
 
     function scrollMobileSection(panelId) {
@@ -1095,7 +1069,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
     }
 
     // =========================================================================
-    // 3. INITIALIZATION & API KEY MULTI-MODEL AUTO-FALLBACK
+    // 3. INITIALIZATION & DUAL-GATEWAY GEMINI API ROUTER (AQ. & AIza...)
     // =========================================================================
     window.onload = function () {
       initViewportLockGuard();
@@ -1147,13 +1121,12 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       const badge = document.getElementById('ai-connection-badge');
       const modelPill = document.getElementById('active-model-pill');
       const key = getStoredGeminiKey();
-      const activeM = connectedModel || getCachedActiveModel();
+      const activeM = connectedModel || AppState.activeModelName || localStorage.getItem(STORAGE_KEY_ACTIVE_MODEL) || '';
 
       if (modelPill) {
         if (key && activeM) {
           modelPill.classList.remove('hidden');
-          const gwTag = AppState.activeGateway === 'vertex' ? 'Vertex' : 'Studio';
-          modelPill.textContent = `${gwTag}: ${activeM}`;
+          modelPill.textContent = `Model: ${activeM}`;
         } else {
           modelPill.classList.add('hidden');
         }
@@ -1162,34 +1135,14 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       if (!badge) return;
       if (!key) {
         badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400';
-        badge.textContent = '⚪ CHƯA GẮN KEY';
+        badge.textContent = '⚪ CHƯA CÓ KEY';
       } else if (activeM) {
         badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 font-bold';
         badge.textContent = '🟢 AI ĐÃ KẾT NỐI';
       } else {
         badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-400/40 text-sky-200 font-semibold';
-        badge.textContent = '🟢 AI SẴN SÀNG';
+        badge.textContent = '🟢 AI ĐÃ KẾT NỐI';
       }
-    }
-
-    let _lastApiModalToggleTime = 0;
-
-    function openApiKeyModalSafe(event) {
-      if (event) {
-        if (typeof event.preventDefault === 'function') event.preventDefault();
-        if (typeof event.stopPropagation === 'function') event.stopPropagation();
-      }
-      const now = Date.now();
-      if (now - _lastApiModalToggleTime < 220) return;
-      _lastApiModalToggleTime = now;
-      toggleApiModal(true);
-    }
-
-    function closeApiKeyModalSafe() {
-      const now = Date.now();
-      if (now - _lastApiModalToggleTime < 180) return;
-      _lastApiModalToggleTime = now;
-      toggleApiModal(false);
     }
 
     function toggleApiModal(show) {
@@ -1209,80 +1162,48 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
           if (existingKey) {
             statusBox.className = 'rounded-xl bg-[#060b14] border border-sky-400/40 px-3 py-2.5 text-[11px] font-mono-tech text-sky-300 leading-relaxed';
             statusBox.textContent = cachedModel
-              ? `Đã lưu Key (${existingKey.slice(0, 6)}...${existingKey.slice(-4)}) • Model đang dùng: ${cachedModel}.`
-              : `Đã lưu Key (${existingKey.slice(0, 6)}...${existingKey.slice(-4)}). Bấm "Lưu & Kiểm tra kết nối" để dò tìm mô hình hoạt động.`;
+              ? `Đã lưu Key (${existingKey.slice(0, 6)}...${existingKey.slice(-4)}) • Model: ${cachedModel}.`
+              : `Đã lưu Key (${existingKey.slice(0, 6)}...${existingKey.slice(-4)}). Bấm "Lưu & Kiểm tra kết nối" để xác thực.`;
           } else {
             statusBox.className = 'rounded-xl bg-[#060b14] border border-slate-800 px-3 py-2.5 text-[11px] font-mono-tech text-slate-400 leading-relaxed';
             statusBox.textContent = 'Trạng thái: Chưa có API Key.';
           }
         }
-        modal.classList.remove('hidden');
         modal.style.display = 'flex';
-        modal.style.position = 'fixed';
-        modal.style.inset = '0';
-        modal.style.zIndex = '99999';
-        modal.style.pointerEvents = 'auto';
       } else {
         modal.style.display = 'none';
-        modal.classList.add('hidden');
         resetViewportScrollLock();
       }
     }
 
-    /**
-     * DYNAMICALLY DISCOVER AVAILABLE GEMINI MODELS VIA ListModels (FOR AIza KEYS)
-     */
-    async function discoverAndSelectGeminiModel(apiKey) {
-      const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
-      let response = null;
-      let data = {};
-
+    async function discoverStudioModelsWithHeader(apiKey) {
       try {
-        response = await fetch(listUrl, { method: 'GET' });
-        data = await response.json().catch(() => ({}));
-      } catch (netErr) {
-        return {
-          candidates: [...FALLBACK_2026_CANDIDATES],
-          listError: { status: 0, message: 'Không thể kết nối mạng tới máy chủ Google AI.' }
-        };
+        const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          method: 'GET',
+          headers: { 'x-goog-api-key': apiKey }
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          return {
+            models: [...DUAL_GATEWAY_MODELS],
+            listError: { status: resp.status, message: data?.error?.message || `HTTP ${resp.status}` }
+          };
+        }
+        const ids = (Array.isArray(data.models) ? data.models : [])
+          .filter(m =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            typeof m.name === 'string' &&
+            m.name.toLowerCase().includes('gemini') &&
+            !/embedding|imagen|veo|tts|audio|live|aqa/i.test(m.name)
+          )
+          .map(m => m.name.replace(/^models\//, ''));
+
+        const prioritized = [...new Set([...DUAL_GATEWAY_MODELS.filter(m => ids.includes(m)), ...ids, ...DUAL_GATEWAY_MODELS])];
+        return { models: prioritized, listError: null };
+      } catch (_) {
+        return { models: [...DUAL_GATEWAY_MODELS], listError: null };
       }
-
-      if (!response.ok) {
-        const rawMsg = data?.error?.message || `HTTP ${response.status}`;
-        const isAuthBlock = response.status === 401 || response.status === 403 || /ACCESS_TOKEN_TYPE_UNSUPPORTED|unauthenticated|permission/i.test(rawMsg);
-        return {
-          candidates: [...FALLBACK_2026_CANDIDATES],
-          listError: {
-            status: response.status,
-            isAuthBlock,
-            message: rawMsg
-          }
-        };
-      }
-
-      const rawModels = Array.isArray(data.models) ? data.models : [];
-      const validIds = rawModels
-        .filter(m =>
-          Array.isArray(m.supportedGenerationMethods) &&
-          m.supportedGenerationMethods.includes('generateContent') &&
-          typeof m.name === 'string' &&
-          m.name.toLowerCase().includes('gemini') &&
-          !/embedding|imagen|veo|tts|audio|live|aqa/i.test(m.name)
-        )
-        .map(m => m.name.replace(/^models\//, ''));
-
-      const uniqueValid = [...new Set(validIds)];
-      const sorted = uniqueValid.sort((a, b) => {
-        const idxA = PREFERRED_GEMINI_MODELS.findIndex(p => a === p || a.startsWith(p));
-        const idxB = PREFERRED_GEMINI_MODELS.findIndex(p => b === p || b.startsWith(p));
-        const rankA = idxA === -1 ? 999 : idxA;
-        const rankB = idxB === -1 ? 999 : idxB;
-        if (rankA !== rankB) return rankA - rankB;
-        return a.localeCompare(b);
-      });
-
-      const merged = [...new Set([...sorted, ...FALLBACK_2026_CANDIDATES])];
-      return { candidates: merged, listError: null };
     }
 
     function classifyGeminiHttpError(status, rawMsg, modelId, gateway = 'studio') {
@@ -1296,28 +1217,28 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         return {
           priority: 100,
           isAq401: true,
-          userMessage: `Lỗi xác thực 401 từ cổng ${gateway === 'vertex' ? 'Vertex AI Express' : 'Generative Language'}: ${rawMsg}. Hãy kiểm tra quyền API restrictions của khóa AQ. trong Google Cloud Console.`
+          userMessage: `Lỗi xác thực 401 (${gateway === 'vertex' ? 'Vertex AI Express' : 'AI Studio'}): ${rawMsg}. Hãy kiểm tra mục API restrictions của khóa AQ. trong Google Cloud Console.`
         };
       }
       if (isBadKey) {
         return {
           priority: 95,
           isAq401: false,
-          userMessage: 'Mã API Key không hợp lệ hoặc bị thiếu/thừa ký tự. Vui lòng sao chép lại toàn bộ mã từ Google AI Studio / Vertex AI.'
+          userMessage: 'Mã API Key không hợp lệ hoặc bị thiếu/thừa ký tự. Vui lòng sao chép lại toàn bộ mã.'
         };
       }
       if (isPerm403) {
         return {
           priority: 90,
           isAq401: true,
-          userMessage: `Lỗi phân quyền 403 từ Google API: ${rawMsg}. Hãy kiểm tra mục API restrictions của Key trong Google Cloud Console.`
+          userMessage: `Lỗi phân quyền 403: ${rawMsg}. Hãy kiểm tra API restrictions của Key trong Google Cloud Console.`
         };
       }
       if (isQuota429) {
         return {
           priority: 70,
           isAq401: false,
-          userMessage: `Mô hình ${modelId} tạm chạm giới hạn lượt gọi miễn phí (429). Vui lòng đợi vài giây rồi thử lại.`
+          userMessage: `Mô hình ${modelId} tạm chạm giới hạn lượt gọi miễn phí (429). Vui lòng thử lại sau ít giây.`
         };
       }
       if (isNotFound404) {
@@ -1334,83 +1255,12 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       };
     }
 
-    async function testAndSaveApiKey() {
-      const inputEl = document.getElementById('api-key-input');
-      const statusBox = document.getElementById('api-test-status');
-      const aqHelpBox = document.getElementById('api-aq-help-box');
-      const btn = document.getElementById('btn-save-test-key');
-      const cleanKey = sanitizeApiKeyInput(inputEl.value);
-
-      if (aqHelpBox) aqHelpBox.style.display = 'none';
-
-      if (!cleanKey) {
-        statusBox.className = 'rounded-xl bg-rose-950/50 border border-rose-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-rose-300 leading-relaxed';
-        statusBox.textContent = '⚠ Vui lòng dán mã Gemini API Key (AIza... hoặc AQ....) trước khi lưu.';
-        return;
-      }
-
-      inputEl.value = cleanKey;
-      localStorage.setItem(STORAGE_KEY_GEMINI, cleanKey);
-      setCachedActiveModel('');
-      btn.disabled = true;
-      btn.textContent = '⏳ Đang kiểm tra cổng kết nối...';
-      statusBox.className = 'rounded-xl bg-[#060b14] border border-amber-500/40 px-3 py-2.5 text-[11px] font-mono-tech text-amber-300 leading-relaxed';
-      statusBox.textContent = cleanKey.startsWith('AQ.')
-        ? '⏳ Nhận diện khóa Vertex Express (AQ.). Đang kiểm thử cổng aiplatform.googleapis.com...'
-        : '⏳ Nhận diện khóa AI Studio (AIza). Đang quét danh sách mô hình khả dụng...';
-
-      try {
-        const res = await callGeminiWithFallback({
-          parts: [{ text: 'Trả lời đúng 2 từ: OK.' }],
-          generationConfig: { maxOutputTokens: 12, temperature: 0 },
-          forceRediscover: true,
-          onProgress: (msg) => {
-            statusBox.textContent = msg;
-          }
-        });
-
-        setCachedActiveModel(res.model, res.gateway);
-        const gwName = res.gateway === 'vertex' ? 'Vertex AI Express' : 'Google AI Studio';
-        statusBox.className = 'rounded-xl bg-emerald-950/50 border border-emerald-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-emerald-300 leading-relaxed';
-        statusBox.textContent = `✅ Đã kết nối ${gwName} thành công (Model: ${res.model})`;
-        showCanvasToast(`✅ Kết nối ${gwName} thành công (${res.model})!`);
-
-        setTimeout(() => {
-          closeApiKeyModalSafe();
-          if (AppState.attachment.rawImageDataUrl) {
-            runVisionOCR(true);
-          }
-        }, 850);
-      } catch (err) {
-        setCachedActiveModel('');
-        statusBox.className = 'rounded-xl bg-rose-950/50 border border-rose-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-rose-300 leading-relaxed';
-        statusBox.textContent = `❌ ${err.message}`;
-        if (err.isAq401 && aqHelpBox) {
-          aqHelpBox.style.display = 'block';
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Lưu & Kiểm tra kết nối';
-      }
-    }
-
-    function clearApiKey() {
-      localStorage.removeItem(STORAGE_KEY_GEMINI);
-      localStorage.removeItem('cyber_geo_api_key');
-      setCachedActiveModel('');
-      document.getElementById('api-key-input').value = '';
-      const aqHelpBox = document.getElementById('api-aq-help-box');
-      if (aqHelpBox) aqHelpBox.style.display = 'none';
-      closeApiKeyModalSafe();
-      showCanvasToast('Đã xoá API Key. Ứng dụng sử dụng chế độ giải tích & OCR ngoại tuyến.');
-    }
-
     /**
-     * DUAL-ENDPOINT GEMINI ROUTER:
-     * - AQ. keys: Vertex AI Express (aiplatform.googleapis.com) -> fallback generativelanguage.googleapis.com
-     * - AIza keys: ListModels discovery -> generativelanguage.googleapis.com
+     * DUAL-GATEWAY GEMINI CALLER:
+     * - AQ. keys -> https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:generateContent?key={apiKey}
+     * - AIza keys -> https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent (with x-goog-api-key header)
      */
-    async function callGeminiWithFallback({ parts, systemInstruction = '', generationConfig = {}, forceRediscover = false, onProgress = null }) {
+    async function callGeminiDualGateway({ parts, systemInstruction = '', generationConfig = {}, forceRediscover = false, onProgress = null }) {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) {
         throw new Error('Chưa nhập Gemini API Key. Hãy bấm nút "⚙ AI KEY" ở góc trên để dán mã.');
@@ -1436,10 +1286,10 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       if (cachedModel) {
         attemptPlan.push({ gateway: cachedGw, model: cachedModel });
       } else if (isAqKey) {
-        VERTEX_EXPRESS_MODELS.forEach(m => attemptPlan.push({ gateway: 'vertex', model: m }));
-        VERTEX_EXPRESS_MODELS.forEach(m => attemptPlan.push({ gateway: 'studio', model: m }));
+        DUAL_GATEWAY_MODELS.forEach(m => attemptPlan.push({ gateway: 'vertex', model: m }));
+        DUAL_GATEWAY_MODELS.forEach(m => attemptPlan.push({ gateway: 'studio', model: m }));
       } else {
-        const discovered = await discoverAndSelectGeminiModel(apiKey);
+        const discovered = await discoverStudioModelsWithHeader(apiKey);
         if (discovered.listError) {
           const classifiedListErr = classifyGeminiHttpError(
             discovered.listError.status,
@@ -1454,7 +1304,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
             throw fastErr;
           }
         }
-        discovered.candidates.forEach(m => attemptPlan.push({ gateway: 'studio', model: m }));
+        discovered.models.forEach(m => attemptPlan.push({ gateway: 'studio', model: m }));
       }
 
       const body = {
@@ -1471,20 +1321,24 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       for (let i = 0; i < attemptPlan.length; i++) {
         const { gateway, model } = attemptPlan[i];
         if (onProgress) {
-          const gwLabel = gateway === 'vertex' ? 'Vertex Express' : 'AI Studio';
+          const gwLabel = gateway === 'vertex' ? 'Vertex AI Express' : 'Google AI Studio';
           onProgress(`⏳ Đang thử ${gwLabel} • ${model} (${i + 1}/${attemptPlan.length})...`);
         }
 
-        const endpoint = gateway === 'vertex'
+        const isVertex = gateway === 'vertex';
+        const endpoint = isVertex
           ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
-          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+        const headers = { 'Content-Type': 'application/json' };
+        if (!isVertex) {
+          headers['x-goog-api-key'] = apiKey;
+        }
 
         try {
           const response = await fetch(endpoint, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json'
-            },
+            headers,
             body: JSON.stringify(body)
           });
 
@@ -1495,13 +1349,12 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
             const classified = classifyGeminiHttpError(response.status, rawMsg, model, gateway);
             recordError(classified);
 
-            // For non-AQ keys, stop immediately on 401/403; for AQ keys, allow trying second gateway if first fails
             if (!isAqKey && classified.priority >= 90) {
               break;
             }
             if (cachedModel && i === attemptPlan.length - 1) {
               setCachedActiveModel('');
-              return callGeminiWithFallback({ parts, systemInstruction, generationConfig, forceRediscover: true, onProgress });
+              return callGeminiDualGateway({ parts, systemInstruction, generationConfig, forceRediscover: true, onProgress });
             }
             continue;
           }
@@ -1514,7 +1367,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
 
           setCachedActiveModel(model, gateway);
           return { text, model, gateway };
-        } catch (netErr) {
+        } catch (_) {
           recordError({
             priority: 40,
             isAq401: false,
@@ -1526,6 +1379,77 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       const finalErr = new Error(bestError.message);
       finalErr.isAq401 = bestError.isAq401;
       throw finalErr;
+    }
+
+    async function testAndSaveApiKey() {
+      const inputEl = document.getElementById('api-key-input');
+      const statusBox = document.getElementById('api-test-status');
+      const aqHelpBox = document.getElementById('api-aq-help-box');
+      const btn = document.getElementById('btn-save-test-key');
+      const cleanKey = sanitizeApiKeyInput(inputEl.value);
+
+      if (aqHelpBox) aqHelpBox.style.display = 'none';
+
+      if (!cleanKey) {
+        statusBox.className = 'rounded-xl bg-rose-950/50 border border-rose-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-rose-300 leading-relaxed';
+        statusBox.textContent = '⚠ Vui lòng dán mã Gemini API Key (AIza... hoặc AQ....) trước khi lưu.';
+        return;
+      }
+
+      inputEl.value = cleanKey;
+      localStorage.setItem(STORAGE_KEY_GEMINI, cleanKey);
+      setCachedActiveModel('');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang kiểm tra kết nối...';
+      statusBox.className = 'rounded-xl bg-[#060b14] border border-amber-500/40 px-3 py-2.5 text-[11px] font-mono-tech text-amber-300 leading-relaxed';
+      statusBox.textContent = cleanKey.startsWith('AQ.')
+        ? '⏳ Nhận diện khóa Vertex AI Express (AQ.). Đang kiểm thử...'
+        : '⏳ Nhận diện khóa Google AI Studio (AIza). Đang kiểm thử...';
+
+      try {
+        const res = await callGeminiDualGateway({
+          parts: [{ text: 'Trả lời đúng 2 từ: OK.' }],
+          generationConfig: { maxOutputTokens: 12, temperature: 0 },
+          forceRediscover: true,
+          onProgress: (msg) => {
+            statusBox.textContent = msg;
+          }
+        });
+
+        setCachedActiveModel(res.model, res.gateway);
+        const gwName = res.gateway === 'vertex' ? 'Vertex AI Express' : 'Google AI Studio';
+        statusBox.className = 'rounded-xl bg-emerald-950/50 border border-emerald-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-emerald-300 leading-relaxed';
+        statusBox.textContent = `✅ Kết nối ${gwName} thành công (Model: ${res.model})`;
+        showCanvasToast(`✅ Đã kết nối ${gwName} (${res.model})!`);
+
+        setTimeout(() => {
+          toggleApiModal(false);
+          if (AppState.attachment.rawImageDataUrl) {
+            runVisionOCR(true);
+          }
+        }, 800);
+      } catch (err) {
+        setCachedActiveModel('');
+        statusBox.className = 'rounded-xl bg-rose-950/50 border border-rose-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-rose-300 leading-relaxed';
+        statusBox.textContent = `❌ ${err.message}`;
+        if (err.isAq401 && aqHelpBox) {
+          aqHelpBox.style.display = 'block';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Lưu & Kiểm tra kết nối';
+      }
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(STORAGE_KEY_GEMINI);
+      localStorage.removeItem('cyber_geo_api_key');
+      setCachedActiveModel('');
+      document.getElementById('api-key-input').value = '';
+      const aqHelpBox = document.getElementById('api-aq-help-box');
+      if (aqHelpBox) aqHelpBox.style.display = 'none';
+      toggleApiModal(false);
+      showCanvasToast('Đã xoá API Key. Đang dùng chế độ giải tích & OCR ngoại tuyến.');
     }
 
     // =========================================================================
@@ -1545,6 +1469,128 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
     }
 
     function renderPresetList(filterType) {
+      const listEl = document.getElementById('preset-list');
+      const items = filterType === 'ALL'
+        ? PRESET_PROBLEMS
+        : PRESET_PROBLEMS.filter(p => p.type === filterType);
+
+      listEl.innerHTML = items.map(p => `
+        <button
+          type="button"
+          onclick="loadPreset('${p.id}')"
+          class="text-left p-2 rounded-xl bg-[#13182B]/85 hover:bg-[#19213B] border border-slate-800 hover:border-cyan-400/45 transition group cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[9px] font-mono-tech font-bold ${p.type === '3D' ? 'text-amber-300' : 'text-cyan-300'} truncate">${p.badge}</span>
+            <span class="text-[10px] text-slate-500 group-hover:text-cyan-300 shrink-0">Chọn ▸</span>
+          </div>
+          <div class="text-[11px] text-slate-200 font-medium truncate mt-0.5">${p.title}</div>
+        </button>
+      `).join('');
+    }
+
+    function loadPreset(presetId) {
+      const found = PRESET_PROBLEMS.find(p => p.id === presetId);
+      if (!found) return;
+      clearAttachedFile();
+      document.getElementById('problem-input').value = found.text;
+      AppState.chatHistory = [];
+      initDefaultTutorWelcome();
+      handleAnalyzeProblem();
+    }
+
+    function resetWorkspaceData(clearInput = false) {
+      AppState.points = {};
+      AppState.segments = [];
+      AppState.midpoints = [];
+      AppState.rightAngles = [];
+      AppState.polygons = [];
+      AppState.parallelLines = [];
+      AppState.circle2D = null;
+      AppState.userConstructions = [];
+      AppState.pendingToolPoints = [];
+      AppState.clauses = [];
+      AppState.verificationSummary = [];
+      AppState.currentStep = 0;
+      AppState.maxStep = 0;
+      AppState.zoom2D = 1.0;
+      AppState.pan2D = { x: 0, y: 0 };
+      AppState.camera3D = { yaw: 0.56, pitch: 0.34, zoom: 0.92 };
+
+      if (clearInput) {
+        clearAttachedFile();
+        document.getElementById('problem-input').value = '';
+        document.getElementById('ai-thinking-log').innerHTML = '<div class="text-slate-500 italic">Đã làm mới toàn bộ bộ nhớ hình học &amp; tệp đính kèm...</div>';
+        document.getElementById('ai-progress-bar').style.width = '0%';
+        document.getElementById('ai-progress-pct').textContent = '0%';
+        document.getElementById('ai-stage-label').textContent = 'Sẵn sàng phân tích giả thiết...';
+        document.getElementById('solution-board').innerHTML = '<div class="text-slate-500 italic">Bảng giấy trắng đã sẵn sàng. Nhập đề bài, chụp ảnh hoặc chọn đề mẫu...</div>';
+        document.getElementById('step-pills').innerHTML = '';
+        AppState.chatHistory = [];
+        initDefaultTutorWelcome();
+        renderScene();
+        resetViewportScrollLock();
+        showCanvasToast('Đã làm mới toàn bộ dữ liệu!');
+      }
+    }
+
+    let toastTimeout = null;
+    function showCanvasToast(msg) {
+      const el = document.getElementById('canvas-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.style.opacity = '0';
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 5. CAMERA, MULTI-PAGE PDF, CROP BOX & SAFE OFFLINE OCR (v4.2)
+    // =========================================================================
+    function initFileDragDropAndPaste() {
+      const dropzone = document.getElementById('problem-dropzone');
+      if (!dropzone) return;
+
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add('drop-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove('drop-active');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer?.files;
+        if (files && files.length > 0) {
+          processUploadedProblemFile(files[0]);
+        }
+      });
+
+      document.addEventListener('paste', (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) {
+              processUploadedProblemFile(file);
+              break;
+            }
+          }
+        }
+      });
+    }
+
     async function handleProblemFileSelect(event) {
       const inputEl = event?.target;
       const file = inputEl?.files?.[0];
@@ -1552,7 +1598,6 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       try {
         await processUploadedProblemFile(file);
       } finally {
-        // Only clear input.value AFTER file reading finishes so iOS PHPicker temp file access is never invalidated
         try {
           if (inputEl) inputEl.value = '';
         } catch (_) {}
@@ -1560,20 +1605,17 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
     }
 
     /**
-     * 3-TIER ROBUST IMAGE DECODER FOR iOS WKWEBVIEW (12MP / HEIC / PHPICKER):
-     * Tier 1: FileReader.readAsDataURL -> Image -> Canvas resize (max 1800px) -> JPEG/PNG
-     * Tier 2: URL.createObjectURL(file) -> Image -> Canvas resize
-     * Tier 3: createImageBitmap(file) -> Canvas resize
+     * 3-TIER IMAGE DECODER FOR iOS/ANDROID WEBVIEW (FileReader -> ObjectURL -> ImageBitmap)
      */
     async function readImageFileRobustly(file) {
       if (!file) {
         throw new Error('Không nhận được đối tượng tệp từ hệ thống.');
       }
       if (typeof file.size === 'number' && file.size === 0) {
-        throw new Error('Tệp ảnh từ iOS có kích thước 0 byte (thiếu quyền NSPhotoLibraryUsageDescription / NSCameraUsageDescription trong Info.plist của bản .ipa).');
+        throw new Error('Tệp ảnh có kích thước 0 byte. Vui lòng kiểm tra quyền truy cập Ảnh/Camera.');
       }
 
-      const drawBitmapOrImgToDataUrl = (source, width, height) => {
+      const drawToCanvasDataUrl = (source, width, height) => {
         const maxDim = 1800;
         const ratio = Math.min(1, maxDim / Math.max(1, width, height));
         const targetW = Math.max(1, Math.round(width * ratio));
@@ -1600,7 +1642,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
           try {
             const img = await loadHtmlImage(rawDataUrl);
             if (img.width > 0 && img.height > 0) {
-              return drawBitmapOrImgToDataUrl(img, img.width, img.height);
+              return drawToCanvasDataUrl(img, img.width, img.height);
             }
           } catch (_) {
             if (rawDataUrl.startsWith('data:image/')) {
@@ -1608,21 +1650,18 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
             }
           }
         }
-      } catch (_) {
-        // Continue to Tier 2
-      }
+      } catch (_) {}
 
-      // Tier 2: URL.createObjectURL(file) -> Image -> Canvas
+      // Tier 2: URL.createObjectURL -> Image -> Canvas
       if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
         let objUrl = '';
         try {
           objUrl = URL.createObjectURL(file);
           const img = await loadHtmlImage(objUrl);
           if (img.width > 0 && img.height > 0) {
-            return drawBitmapOrImgToDataUrl(img, img.width, img.height);
+            return drawToCanvasDataUrl(img, img.width, img.height);
           }
         } catch (_) {
-          // Continue to Tier 3
         } finally {
           if (objUrl) {
             try { URL.revokeObjectURL(objUrl); } catch (_) {}
@@ -1630,19 +1669,17 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         }
       }
 
-      // Tier 3: createImageBitmap(file) -> Canvas
+      // Tier 3: createImageBitmap -> Canvas
       if (typeof createImageBitmap === 'function') {
         try {
           const bitmap = await createImageBitmap(file);
-          const outUrl = drawBitmapOrImgToDataUrl(bitmap, bitmap.width, bitmap.height);
+          const outUrl = drawToCanvasDataUrl(bitmap, bitmap.width, bitmap.height);
           if (typeof bitmap.close === 'function') bitmap.close();
           return outUrl;
-        } catch (_) {
-          // Exhausted all 3 tiers
-        }
+        } catch (_) {}
       }
 
-      throw new Error('Không thể giải mã định dạng ảnh này trên WKWebView. Hãy thử chụp màn hình ảnh đề bài rồi chọn lại từ thư viện.');
+      throw new Error('Không thể giải mã định dạng ảnh này trên WebView.');
     }
 
     async function processUploadedProblemFile(file) {
@@ -1654,7 +1691,6 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       const loadingPlaceholder = document.getElementById('attachment-loading-placeholder');
       const thumbImg = document.getElementById('attachment-thumb-img');
 
-      // Show preview box immediately on iOS when user taps "Done"
       panel.classList.remove('hidden');
       panel.style.display = 'block';
       nameEl.textContent = file.name || 'anh-chup-de.jpg';
@@ -1685,7 +1721,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
           return;
         }
         badge.textContent = 'PDF';
-        statusEl.textContent = '⏳ Đang nạp tệp PDF độ phân giải cao...';
+        statusEl.textContent = '⏳ Đang nạp tệp PDF...';
         try {
           const arrayBuffer = await file.arrayBuffer();
           const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -1726,13 +1762,13 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
             thumbImg.src = safeDataUrl;
             thumbImg.style.display = 'block';
           }
-          statusEl.textContent = '✅ Đã nạp ảnh thành công! Đang chuẩn bị quét chữ...';
+          statusEl.textContent = '✅ Đã nạp ảnh! Đang quét nội dung...';
           updateAiTutorContextBadge();
           await autoRunBestOCR();
         } catch (err) {
           if (loadingPlaceholder) loadingPlaceholder.classList.add('hidden');
           statusEl.textContent = '⚠ ' + formatSafeErrorMessage(err);
-          showCanvasToast('Không thể hiển thị ảnh từ thư viện iOS.');
+          showCanvasToast('Không thể hiển thị ảnh từ thư viện.');
         }
       } else {
         if (loadingPlaceholder) loadingPlaceholder.classList.add('hidden');
@@ -1803,11 +1839,11 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
 
       if (cropBtn && overlay) {
         if (att.cropEnabled) {
-          cropBtn.className = 'px-2 py-1 rounded bg-cyan-500/25 border border-cyan-400 text-[10px] font-mono-tech text-cyan-200 font-bold cursor-pointer';
+          cropBtn.className = 'min-h-[30px] px-2 py-1 rounded bg-cyan-500/25 border border-cyan-400 text-[10px] font-mono-tech text-cyan-200 font-bold cursor-pointer';
           overlay.classList.remove('hidden');
           updateCropBoxDom();
         } else {
-          cropBtn.className = 'px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-cyan-300 cursor-pointer';
+          cropBtn.className = 'min-h-[30px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-sky-300 cursor-pointer';
           overlay.classList.add('hidden');
         }
       }
@@ -1964,11 +2000,10 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
     }
 
     /**
-     * DOCUMENT IMAGE PRE-PROCESSOR:
-     * 1. Upscale to ~1800px width with high-quality smoothing
-     * 2. Add 44px pure white quiet-zone border around image (prevents edge character clipping)
-     * 3. Local illumination normalization (removes gray camera shadows)
-     * 4. Adaptive contrast + unsharp-mask text sharpening
+     * DOCUMENT PRE-PROCESSOR:
+     * 1. Upscale to ~1800px width
+     * 2. Add 44px pure white quiet-zone padding around edges
+     * 3. Local shadow removal & binarization/contrast enhancement + unsharp mask
      */
     async function preprocessDocumentImageForOCR(dataUrl, cropRect = null) {
       const img = await loadHtmlImage(dataUrl);
@@ -1989,7 +2024,6 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       canvas.height = h;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-      // Pure white quiet zone around cropped document
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, w, h);
 
@@ -2006,7 +2040,6 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         gray[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
       }
 
-      // Integral image for fast local background estimation
       const integral = new Float64Array((w + 1) * (h + 1));
       for (let y = 0; y < h; y++) {
         let rowSum = 0;
@@ -2046,7 +2079,6 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         }
       }
 
-      // Unsharp-mask text sharpening for crisp italic math symbols (S.ABCD, MN, SBC)
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           const p = y * w + x;
@@ -2102,13 +2134,11 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
 
       let text = lines.join('\n');
 
-      // Repair pyramid & polygon names
       text = text.replace(/\b[S5]\s*[\.,]\s*[A4][B8][C0O][D0O]\b/g, 'S.ABCD');
       text = text.replace(/\b[S5]\s*[\.,]\s*[A4][B8][C0O]\b/g, 'S.ABC');
       text = text.replace(/\b[A4][B8][C0O][D0O]\b/g, 'ABCD');
       text = text.replace(/\b[A4][B8][C0O]\b/g, 'ABC');
 
-      // Repair plane names in parentheses
       text = text.replace(/\(\s*([S5])([A4])([D0O])\s*\)/g, '(SAD)');
       text = text.replace(/\(\s*([S5])([B8])([C0O])\s*\)/g, '(SBC)');
       text = text.replace(/\(\s*([S5])([A4])([B8])\s*\)/g, '(SAB)');
@@ -2118,10 +2148,8 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       text = text.replace(/\(\s*([M])([N])([E])\s*\)/g, '(MNE)');
       text = text.replace(/\(\s*([A4])([B8])([C0O])([D0O])\s*\)/g, '(ABCD)');
 
-      // Repair parallel symbol variations (ll, ||, / /) between geometric entities
       text = text.replace(/\b([A-Z]{2})\s*(?:ll|\|\||\/\s*\/)\s*(\([A-Z]{3,4}\)|[A-Z]{2})\b/g, '$1 // $2');
 
-      // Context-aware vertex pair repair (4B -> AB, 4D -> AD, 8C -> BC, 2 B -> AB)
       const geoContextWords = '(?:cạnh|đáy|đáy lớn|đáy nhỏ|cắt|tại|song song|vuông góc|tam giác|hình thang|hình bình hành|trung điểm|đoạn|đoạn thẳng|đường thẳng|đường chéo|điểm|thuộc|nằm trên|của|và|chứng minh)';
       const fixVertexPair = (tok) => {
         return tok
@@ -2140,7 +2168,6 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       const beforeContextRegex = new RegExp(`\\b(2\\s*B|[485][A-Z]|[A-Z][480])\\s+(${geoContextWords})`, 'gi');
       text = text.replace(beforeContextRegex, (_, seg, kw) => `${fixVertexPair(seg)} ${kw}`);
 
-      // Vietnamese geometry vocabulary repair
       const vnDictFixes = [
         [/\bVi\s+dụ\b/gi, 'Ví dụ'],
         [/\bhinh\s+chóp\b/gi, 'hình chóp'],
@@ -2174,11 +2201,8 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       return mergedLines.join('\n').trim();
     }
 
-    /**
-     * HUMAN-READABLE ERROR FORMATTER (PREVENTS "{}" OR "[object Object]" IN WKWEBVIEW)
-     */
     function formatSafeErrorMessage(err) {
-      if (!err) return 'Lỗi không xác định từ trình duyệt WebView.';
+      if (!err) return 'Lỗi không xác định.';
       if (typeof err === 'string') return err.trim() || 'Lỗi chuỗi rỗng.';
       if (typeof err.message === 'string' && err.message.trim() && err.message.trim() !== '{}') {
         return err.message.trim();
@@ -2189,17 +2213,14 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       try {
         const keys = Object.keys(err);
         if (keys.length === 0) {
-          return 'Trình duyệt WKWebView chặn bộ nhớ đệm IndexedDB/Worker của bộ đọc Offline. Vui lòng bật mạng nhẹ để nạp gói ngôn ngữ hoặc bấm nút "✨ AI Vision" (kèm API Key) để đọc chính xác 100%.';
+          return 'WebView chặn bộ nhớ đệm IndexedDB/Worker của bộ đọc Offline. Hãy bật mạng nhẹ hoặc dùng nút "✨ AI Vision".';
         }
         return JSON.stringify(err);
-      } catch (e) {
-        return 'Lỗi bộ nhớ WebView khi chạy OCR ngoại tuyến. Hãy dùng nút "✨ AI Vision" để quét nhanh.';
+      } catch (_) {
+        return 'Lỗi bộ nhớ WebView khi chạy OCR ngoại tuyến. Hãy dùng nút "✨ AI Vision".';
       }
     }
 
-    /**
-     * AI VISION OCR PIPELINE (SUPPORTS BOTH AQ. VERTEX EXPRESS & AIza STUDIO KEYS)
-     */
     async function runVisionOCR(autoSolveAfter = true) {
       const att = AppState.attachment;
       if (!att.rawImageDataUrl) {
@@ -2226,13 +2247,13 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         const base64Data = croppedUrl.split(',')[1];
 
         const ocrPrompt = `Bạn là hệ thống OCR toán học chuyên sâu tại Việt Nam. Hãy trích xuất CHÍNH XÁC 100% nội dung đề bài hình học trong hình ảnh này sang văn bản tiếng Việt chuẩn mực.
-Yêu cầu nghiêm ngặt:
+Yêu cầu:
 1. Chép chính xác từng chữ tiếng Việt có dấu, tất cả ký hiệu điểm in hoa (A, B, C, D, S, M, N, E, K, I, O, H, G...), tên hình chóp (S.ABCD), tên mặt phẳng trong ngoặc tròn như (SAD), (SBC), (MNE), (ABCD).
 2. Đánh số rõ ràng các ý a), b), c), d) xuống dòng riêng biệt.
 3. Chuyển các ký hiệu đặc biệt thành dạng chuẩn: // (song song), ⊥ (vuông góc).
-4. Chỉ xuất ra đúng nội dung đề bài, tuyệt đối KHÔNG thêm lời chào, giải thích hay lời giải.`;
+4. Chỉ xuất ra đúng nội dung đề bài, tuyệt đối KHÔNG thêm lời chào hay lời giải.`;
 
-        const res = await callGeminiWithFallback({
+        const res = await callGeminiDualGateway({
           parts: [
             { text: ocrPrompt },
             { inlineData: { mimeType, data: base64Data } }
@@ -2261,17 +2282,15 @@ Yêu cầu nghiêm ngặt:
     }
 
     /**
-     * MULTI-STRATEGY TESSERACT v4.1.1 RECOGNIZER (CRASH-PROOF IN iOS/ANDROID WKWEBVIEW)
-     * Bypasses IndexedDB caching (`cacheMethod: 'none'`) and falls back across worker & language modes.
+     * 3-STRATEGY SAFE TESSERACT v4.1.1 RECOGNIZER (cacheMethod: 'none' to prevent "{} is not iterable")
      */
     async function safeTesseractRecognize(imageDataUrl, onProgressStatus) {
       if (!window.Tesseract || typeof window.Tesseract.createWorker !== 'function') {
-        throw new Error('Thư viện Tesseract OCR chưa sẵn sàng (cần kết nối mạng lần đầu để tải bộ giải mã).');
+        throw new Error('Thư viện Tesseract OCR chưa sẵn sàng.');
       }
 
       const strategies = [
         {
-          name: 'Chiến lược A (VIE+ENG, Non-Blob Worker, No IndexedDB)',
           lang: 'vie+eng',
           options: {
             cacheMethod: 'none',
@@ -2282,7 +2301,6 @@ Yêu cầu nghiêm ngặt:
           }
         },
         {
-          name: 'Chiến lược B (VIE+ENG, Blob Worker, No IndexedDB)',
           lang: 'vie+eng',
           options: {
             cacheMethod: 'none',
@@ -2292,7 +2310,6 @@ Yêu cầu nghiêm ngặt:
           }
         },
         {
-          name: 'Chiến lược C (ENG Dự phòng, No IndexedDB)',
           lang: 'eng',
           options: {
             cacheMethod: 'none',
@@ -2330,12 +2347,6 @@ Yêu cầu nghiêm ngặt:
       throw new Error(formatSafeErrorMessage(lastErr));
     }
 
-    /**
-     * MULTI-TIER CRASH-PROOF OFFLINE DOCUMENT OCR PIPELINE:
-     * Tier 0: Native PDF text layer (for digital PDFs)
-     * Tier 1: Native Browser/WebView `window.TextDetector` API
-     * Tier 2: Pre-processed Image + Multi-Strategy Tesseract v4.1.1 + Geometry Repair
-     */
     async function runOfflineDocumentOCR(autoSolveAfter = true) {
       const att = AppState.attachment;
       if (!att.rawImageDataUrl) {
@@ -2352,7 +2363,6 @@ Yêu cầu nghiêm ngặt:
       let usedLabel = '';
 
       try {
-        // Tier 0: Native PDF.js text layer
         if (att.type === 'pdf' && att.pdfDoc) {
           try {
             const page = await att.pdfDoc.getPage(att.pdfPage);
@@ -2362,9 +2372,7 @@ Yêu cầu nghiêm ngặt:
               extractedText = repairVietnameseGeometryOCR(rawPdfText);
               usedLabel = '✅ Đã trích xuất trực tiếp từ lớp chữ PDF!';
             }
-          } catch (_) {
-            // Fall through to image pre-processing + OCR
-          }
+          } catch (_) {}
         }
 
         if (!extractedText) {
@@ -2377,10 +2385,9 @@ Yêu cầu nghiêm ngặt:
             document.getElementById('attachment-thumb-img').src = enhancedUrl;
           }
 
-          // Tier 1: Native WebView TextDetector API (if supported by OS WebView)
           if (typeof window.TextDetector === 'function') {
             try {
-              statusEl.textContent = '⏳ Đang thử bộ nhận diện văn bản gốc của thiết bị...';
+              statusEl.textContent = '⏳ Đang thử bộ nhận diện văn bản gốc...';
               const detector = new window.TextDetector();
               const imgEl = await loadHtmlImage(enhancedUrl);
               const blocks = await detector.detect(imgEl);
@@ -2391,19 +2398,16 @@ Yêu cầu nghiêm ngặt:
                   usedLabel = '✅ Đã quét bằng bộ nhận diện văn bản thiết bị!';
                 }
               }
-            } catch (_) {
-              // Fall through to Tier 2 Tesseract v4.1.1
-            }
+            } catch (_) {}
           }
 
-          // Tier 2: Multi-Strategy Tesseract v4.1.1 (no IndexedDB, 3 fallback strategies)
           if (!extractedText) {
             const rawOcr = await safeTesseractRecognize(enhancedUrl, (msg) => {
               statusEl.textContent = msg;
             });
             if (rawOcr) {
               extractedText = repairVietnameseGeometryOCR(rawOcr);
-              usedLabel = '✅ Đã quét Offline (Khử bóng + Viền trắng + Sửa lỗi hình học)!';
+              usedLabel = '✅ Đã quét Offline & chuẩn hoá ký hiệu hình học!';
             }
           }
         }
@@ -2472,22 +2476,18 @@ Yêu cầu nghiêm ngặt:
         stageLabel.textContent = 'Giai đoạn 1/5: Phân tách giả thiết & các câu hỏi a, b, c, d...';
         const clauses = splitProblemClauses(rawText);
         appendThinkingLog('[1/5]', `Đã tách đề thành giả thiết gốc và ${Math.max(0, clauses.length - 1)} câu hỏi thành phần.`, 'text-cyan-400');
-        await wait(240);
+        await wait(200);
 
         bar.style.width = '40%';
         pct.textContent = '40%';
         stageLabel.textContent = 'Giai đoạn 2/5: Nhận diện hình gốc 2D/3D & tính toạ độ...';
         const baseInfo = detectAndBuildBaseShape(rawText);
         appendThinkingLog('[2/5]', `Không gian ${AppState.mode}: Dựng "${baseInfo.label}" [${Object.keys(AppState.points).join(', ')}].`, 'text-emerald-400');
-        if (Object.keys(AppState.givenMetrics).length > 0) {
-          const metricStr = Object.entries(AppState.givenMetrics).map(([k, v]) => `${k}=${v}`).join(', ');
-          appendThinkingLog('[ĐO]', `Kích thước giả thiết: ${metricStr}.`, 'text-amber-300');
-        }
-        await wait(240);
+        await wait(200);
 
         bar.style.width = '65%';
         pct.textContent = '65%';
-        stageLabel.textContent = 'Giai đoạn 3/5: Dựng trung điểm, giao điểm kéo dài, điểm trên cạnh & giao tuyến...';
+        stageLabel.textContent = 'Giai đoạn 3/5: Dựng trung điểm, giao điểm kéo dài & giao tuyến...';
         extractAllAuxiliaryConstructions(clauses);
         if (AppState.midpoints.length > 0) {
           AppState.midpoints.forEach(m => {
@@ -2499,7 +2499,7 @@ Yêu cầu nghiêm ngặt:
             appendThinkingLog('[GIAO TUYẾN]', `Dựng giao tuyến (${pl.label}) qua ${pl.through} song song ${pl.dirFrom}${pl.dirTo}.`, 'text-amber-300');
           });
         }
-        await wait(240);
+        await wait(200);
 
         bar.style.width = '85%';
         pct.textContent = '85%';
@@ -2509,7 +2509,7 @@ Yêu cầu nghiêm ngặt:
         AppState.verificationSummary.forEach(v => {
           appendThinkingLog('[KIỂM CHỨNG]', v.short, 'text-emerald-300');
         });
-        await wait(240);
+        await wait(200);
 
         bar.style.width = '100%';
         pct.textContent = '100%';
@@ -2521,7 +2521,6 @@ Yêu cầu nghiêm ngặt:
         renderScene();
         appendThinkingLog('[5/5]', 'Hoàn tất đồng bộ hình vẽ và lời giải chi tiết!', 'text-cyan-300');
       } catch (err) {
-        console.error(err);
         appendThinkingLog('[LỖI]', `Đã xử lý ngoại lệ: ${err.message}`, 'text-rose-400');
       } finally {
         indicator.classList.remove('pulse-dot', 'bg-amber-400');
@@ -2575,17 +2574,7 @@ Yêu cầu nghiêm ngặt:
       while ((m = lenRegex.exec(text)) !== null) {
         const key = m[1];
         const val = parseFloat(m[2].replace(',', '.'));
-        if (!isNaN(val) && val > 0) {
-          metrics[key] = val;
-        }
-      }
-      const angRegex = /(?:góc\s+|∠)([A-Z]{1,3})\s*=\s*(\d+(?:[\.,]\d+)?)/gi;
-      while ((m = angRegex.exec(text)) !== null) {
-        const key = '∠' + m[1].toUpperCase();
-        const val = parseFloat(m[2].replace(',', '.'));
-        if (!isNaN(val) && val > 0 && val < 180) {
-          metrics[key] = val;
-        }
+        if (!isNaN(val) && val > 0) metrics[key] = val;
       }
       return metrics;
     }
@@ -2709,63 +2698,11 @@ Yêu cầu nghiêm ngặt:
       const [A, B, C] = triMatch ? triMatch[1].toUpperCase().split('') : ['A', 'B', 'C'];
       AppState.baseShapeType = 'triangle';
 
-      const rightMatch = rawText.match(/vuông\s+(?:cân\s+)?tại\s+([A-Z])/i);
-      const isoMatch = rawText.match(/cân\s+tại\s+([A-Z])/i);
-      const isEquilateral = /tam giác\s+[A-Z]{3}\s+đều|tam giác đều/i.test(lower);
-
-      const getSide = (X, Y) => metrics[X + Y] || metrics[Y + X] || null;
-      let lenBC = getSide(B, C);
-      let lenAB = getSide(A, B);
-      let lenAC = getSide(A, C);
-
-      if (rightMatch) {
-        const v = rightMatch[1].toUpperCase();
-        const isIsoRight = /vuông\s+cân/i.test(lower);
-        if (v === A) {
-          const ab = lenAB || 6;
-          const ac = isIsoRight ? ab : (lenAC || 8);
-          const scale = 270 / Math.max(ab, ac);
-          setPt2D(A, 255, 410, 0);
-          setPt2D(B, 255, 410 - ab * scale, 0);
-          setPt2D(C, 255 + ac * scale, 410, 0);
-          addTriEdges(A, B, C, 0);
-          addRightAngle(A, B, C, 0);
-          AppState.scaleUnitsPerPx = 1 / scale;
-          return { label: `Tam giác ${A}${B}${C} ${isIsoRight ? 'vuông cân' : 'vuông'} tại ${A}`, vertices: [A, B, C] };
-        }
-      }
-
-      if (isEquilateral) {
-        const side = lenBC || lenAB || lenAC || 6;
-        const pxSide = 310;
-        const h = pxSide * Math.sqrt(3) / 2;
-        setPt2D(A, 400, 155, 0);
-        setPt2D(B, 400 - pxSide / 2, 155 + h, 0);
-        setPt2D(C, 400 + pxSide / 2, 155 + h, 0);
-        addTriEdges(A, B, C, 0);
-        AppState.scaleUnitsPerPx = side / pxSide;
-        return { label: `Tam giác đều ${A}${B}${C}`, vertices: [A, B, C] };
-      }
-
-      if (isoMatch && isoMatch[1].toUpperCase() === A) {
-        const base = lenBC || 6;
-        const leg = lenAB || lenAC || 7;
-        const scale = 310 / Math.max(base, leg);
-        const halfBasePx = (base * scale) / 2;
-        const hPx = Math.sqrt(Math.max(40, Math.pow(leg * scale, 2) - halfBasePx * halfBasePx));
-        setPt2D(B, 400 - halfBasePx, 425, 0);
-        setPt2D(C, 400 + halfBasePx, 425, 0);
-        setPt2D(A, 400, 425 - hPx, 0);
-        addTriEdges(A, B, C, 0);
-        AppState.scaleUnitsPerPx = 1 / scale;
-        return { label: `Tam giác ${A}${B}${C} cân tại ${A}`, vertices: [A, B, C] };
-      }
-
       setPt2D(A, 345, 150, 0);
       setPt2D(B, 210, 425, 0);
       setPt2D(C, 585, 425, 0);
       addTriEdges(A, B, C, 0);
-      AppState.scaleUnitsPerPx = (lenBC || 8) / 375;
+      AppState.scaleUnitsPerPx = (metrics[B + C] || 8) / 375;
 
       if (hasCircle) {
         const circum = computeCircumcircle2D(AppState.points[A], AppState.points[B], AppState.points[C]);
@@ -2783,47 +2720,15 @@ Yêu cầu nghiêm ngặt:
     function buildBase3DShape(rawText, lower, metrics) {
       AppState.circle2D = null;
 
-      if (/lăng trụ/i.test(lower)) {
-        AppState.baseShapeType = 'prism3';
-        const h = 3.2;
-        setPt3D('A', -1.8, 0, -1.2, 0);
-        setPt3D('B', 0.4, 0, 1.6, 0);
-        setPt3D('C', 2.2, 0, -0.9, 0);
-        setPt3D("A'", -1.8, h, -1.2, 0);
-        setPt3D("B'", 0.4, h, 1.6, 0);
-        setPt3D("C'", 2.2, h, -0.9, 0);
-
-        addSeg('A', 'B', 0, false);
-        addSeg('B', 'C', 0, false);
-        addSeg('A', 'C', 0, true);
-        addSeg("A'", "B'", 0, false);
-        addSeg("B'", "C'", 0, false);
-        addSeg("A'", "C'", 0, false);
-        addSeg('A', "A'", 0, false);
-        addSeg('B', "B'", 0, false);
-        addSeg('C', "C'", 0, false);
-
-        AppState.scaleUnitsPerPx = (metrics['AB'] || metrics["AA'"] || 4) / 3.2;
-        return { label: "Hình lăng trụ đứng ABC.A'B'C'", vertices: ['A', 'B', 'C', "A'", "B'", "C'"] };
-      }
-
       if (/tứ diện/i.test(lower) || /chóp\s+s\.abc\b/i.test(lower)) {
         const apex = /tứ diện/i.test(lower) ? 'A' : 'S';
         const [P1, P2, P3] = apex === 'A' ? ['B', 'C', 'D'] : ['A', 'B', 'C'];
         AppState.baseShapeType = 'pyramid3';
 
-        const saPerp = /sa\s*(?:⊥|vuông góc)/i.test(lower);
         setPt3D(P1, -2.0, 0, -1.1, 0);
         setPt3D(P2, -0.2, 0, 1.8, 0);
         setPt3D(P3, 2.3, 0, -0.7, 0);
-
-        if (saPerp && apex === 'S') {
-          setPt3D(apex, -2.0, 3.3, -1.1, 0);
-          addRightAngle(P1, apex, P2, 0);
-          addRightAngle(P1, apex, P3, 0);
-        } else {
-          setPt3D(apex, -0.1, 3.3, 0.1, 0);
-        }
+        setPt3D(apex, -0.1, 3.3, 0.1, 0);
 
         addSeg(P1, P2, 0, false);
         addSeg(P2, P3, 0, false);
@@ -2837,12 +2742,10 @@ Yêu cầu nghiêm ngặt:
       }
 
       AppState.baseShapeType = 'pyramid4';
-      const saPerp = /sa\s*(?:⊥|vuông góc)/i.test(lower);
-      const isRegular = /chóp đều|so\s*(?:⊥|vuông góc)/i.test(lower);
       const isTrapezoidBase = /hình thang/i.test(lower);
+      const isParallelogramBase = /hình bình hành/i.test(lower);
 
       if (isTrapezoidBase) {
-        // Đáy ABCD là hình thang có đáy lớn AD ở phía sau, đáy nhỏ BC ở phía trước
         setPt3D('A', -2.7, 0, -1.35, 0);
         setPt3D('D', 2.7, 0, -1.35, 0);
         setPt3D('B', -1.85, 0, 1.25, 0);
@@ -2854,15 +2757,7 @@ Yêu cầu nghiêm ngặt:
         setPt3D('D', 2.4, 0, -1.3, 0);
       }
 
-      if (saPerp) {
-        setPt3D('S', -2.1, 3.5, -1.3, 0);
-        addRightAngle('A', 'S', 'B', 0);
-        addRightAngle('A', 'S', 'D', 0);
-      } else if (isRegular) {
-        setPt3D('S', -0.15, 3.5, 0, 0);
-      } else {
-        setPt3D('S', -1.0, 3.45, -0.45, 0);
-      }
+      setPt3D('S', -0.9, 3.45, -0.4, 0);
 
       addSeg('A', 'B', 0, true);
       addSeg('A', 'D', 0, true);
@@ -2873,20 +2768,11 @@ Yêu cầu nghiêm ngặt:
       addSeg('S', 'C', 0, false);
       addSeg('S', 'D', 0, false);
 
-      if (/tâm\s+o\b/i.test(lower)) {
-        const oPt = midPt(AppState.points['A'], AppState.points['C']);
-        setPt3D('O', oPt.x, oPt.y, oPt.z, 0);
-        addSeg('A', 'C', 0, true);
-        addSeg('B', 'D', 0, true);
-        if (isRegular) {
-          addSeg('S', 'O', 0, true);
-          addRightAngle('O', 'S', 'C', 0);
-        }
-      }
-
       AppState.scaleUnitsPerPx = (metrics['a'] || metrics['AB'] || 4) / 4.5;
       return {
-        label: isTrapezoidBase ? 'Hình chóp S.ABCD (đáy hình thang)' : 'Hình chóp S.ABCD',
+        label: isTrapezoidBase
+          ? 'Hình chóp S.ABCD (đáy hình thang)'
+          : (isParallelogramBase ? 'Hình chóp S.ABCD (đáy hình bình hành)' : 'Hình chóp S.ABCD'),
         vertices: ['S', 'A', 'B', 'C', 'D']
       };
     }
@@ -2925,7 +2811,7 @@ Yêu cầu nghiêm ngặt:
           });
         };
 
-        // 1. Multi-midpoints ("M, N, P lần lượt là trung điểm của các cạnh BC, CA, AB")
+        // 1. Multi-midpoints
         const multiMidRegex = /(?:gọi|lấy|với|có|cho|đặt)?\s*([A-Z][0-9']?(?:\s*(?:,|và)\s*[A-Z][0-9']?)+)\s+lần\s+lượt\s+là\s+trung\s+điểm\s+(?:của\s+)?(?:các\s+|hai\s+|ba\s+|bốn\s+)?(?:cạnh|đoạn\s+thẳng|đoạn|dây\s+cung|đường\s+chéo|đáy)?\s*([A-Z][0-9']?[A-Z][0-9']?(?:\s*(?:,|và)\s*[A-Z][0-9']?[A-Z][0-9']?)+)/gi;
         let mm;
         while ((mm = multiMidRegex.exec(text)) !== null) {
@@ -2937,7 +2823,7 @@ Yêu cầu nghiêm ngặt:
           }
         }
 
-        // 2. Pair midpoints ("M và N là trung điểm của AB và CD")
+        // 2. Pair midpoints
         const pairMidRegex = /([A-Z][0-9']?)\s+và\s+([A-Z][0-9']?)\s+là\s+trung\s+điểm\s+(?:của\s+)?(?:các\s+|hai\s+)?(?:cạnh|đoạn\s+thẳng|đoạn|dây\s+cung)?\s*([A-Z][0-9']?[A-Z][0-9']?)\s+(?:và|,)\s*([A-Z][0-9']?[A-Z][0-9']?)/gi;
         while ((mm = pairMidRegex.exec(text)) !== null) {
           registerMidpoint(mm[1], mm[3], mm[0].trim());
@@ -2950,7 +2836,7 @@ Yêu cầu nghiêm ngặt:
           registerMidpoint(mm[1], mm[2], mm[0].trim());
         }
 
-        // 4. Point on edge ("điểm M thuộc cạnh SD", "lấy M trên cạnh AB")
+        // 4. Point on edge ("điểm M thuộc cạnh SD")
         const onSegRegex = /(?:điểm\s+|lấy\s+)?\b([A-Z][0-9']?)\s+(?:thuộc|nằm\s+trên)\s+(?:cạnh|đoạn\s+thẳng|đoạn)?\s*\b([A-Z][0-9']?[A-Z][0-9']?)\b/gi;
         while ((mm = onSegRegex.exec(text)) !== null) {
           const ptName = mm[1];
@@ -2967,40 +2853,7 @@ Yêu cầu nghiêm ngặt:
           }
         }
 
-        // 5. Centroid ("G là trọng tâm tam giác BCD")
-        const centroidRegex = /\b([A-Z][0-9']?)\s+là\s+trọng\s+tâm\s+(?:của\s+)?(?:tam\s+giác|△)?\s*([A-Z]{3})\b/gi;
-        while ((mm = centroidRegex.exec(text)) !== null) {
-          const gName = mm[1];
-          const [P1, P2, P3] = mm[2].split('');
-          if (!AppState.points[gName] && AppState.points[P1] && AppState.points[P2] && AppState.points[P3]) {
-            const pA = AppState.points[P1], pB = AppState.points[P2], pC = AppState.points[P3];
-            if (AppState.mode === '3D') {
-              setPt3D(gName, (pA.x + pB.x + pC.x) / 3, (pA.y + pB.y + pC.y) / 3, (pA.z + pB.z + pC.z) / 3, step);
-            } else {
-              setPt2D(gName, (pA.x + pB.x + pC.x) / 3, (pA.y + pB.y + pC.y) / 3, step);
-            }
-            // Vẽ thêm đường trung tuyến nối đỉnh tới trung điểm đối diện nếu đã có
-            const oppMid = AppState.midpoints.find(md => [P1, P2, P3].includes(md.p1) && [P1, P2, P3].includes(md.p2));
-            if (oppMid) {
-              const apexV = [P1, P2, P3].find(v => v !== oppMid.p1 && v !== oppMid.p2);
-              if (apexV) addSeg(apexV, oppMid.mid, step, AppState.mode === '3D');
-            }
-          }
-        }
-
-        // 6. Altitude / Projection
-        const altRegex = /(?:kẻ|hạ|vẽ)?\s*đường\s+cao\s+\b([A-Z])([A-Z])\b/gi;
-        while ((mm = altRegex.exec(text)) !== null) {
-          const topPt = mm[1], footPt = mm[2];
-          if (AppState.points[topPt] && !AppState.points[footPt]) {
-            const baseVerts = Object.keys(AppState.points).filter(k => AppState.points[k].step === 0 && k !== topPt);
-            if (baseVerts.length >= 2) {
-              projectAndRegisterAltitude(topPt, footPt, baseVerts[0], baseVerts[1], step);
-            }
-          }
-        }
-
-        // 7. Extended Line-Line Intersection ("AB cắt CD tại K", "I là giao điểm của AM và NP")
+        // 5. Extended Line-Line Intersection ("AB cắt CD tại K")
         const interRegex1 = /\b([A-Z][0-9']?)\s+là\s+giao\s+điểm\s+(?:của\s+)?(?:hai\s+đường\s+thẳng\s+)?\b([A-Z][0-9']?[A-Z][0-9']?)\s+và\s+\b([A-Z][0-9']?[A-Z][0-9']?)\b/gi;
         const interRegex2 = /\b([A-Z][0-9']?[A-Z][0-9']?)\s+cắt\s+\b([A-Z][0-9']?[A-Z][0-9']?)\s+tại\s+\b([A-Z][0-9']?)\b/gi;
 
@@ -3044,7 +2897,7 @@ Yêu cầu nghiêm ngặt:
           handleLineIntersection(mm[3], mm[1], mm[2]);
         }
 
-        // 8. Parallel Intersection Line ("giao tuyến (d) của (SAD) và (SBC)")
+        // 6. Parallel Intersection Line ("giao tuyến (d) của (SAD) và (SBC)")
         const interPlaneMatch = text.match(/giao\s+tuyến\s+(?:\(([a-z])\)\s+)?(?:của\s+)?(?:hai\s+mặt\s+phẳng\s+)?\(([A-Z]{3,4})\)\s+và\s+\(([A-Z]{3,4})\)/i);
         if (interPlaneMatch && AppState.mode === '3D') {
           const lineLabel = interPlaneMatch[1] || 'd';
@@ -3053,8 +2906,7 @@ Yêu cầu nghiêm ngặt:
           const commonVerts = p1.split('').filter(ch => p2.includes(ch));
           const apex = commonVerts[0] || 'S';
 
-          if (AppState.points[apex] && AppState.points['A'] && AppState.points['D'] && AppState.points['B'] && AppState.points['C']) {
-            // Giao tuyến (d) đi qua S và song song với AD, BC
+          if (AppState.points[apex] && AppState.points['A'] && AppState.points['D']) {
             const S = AppState.points[apex];
             const A = AppState.points['A'], D = AppState.points['D'];
             const ux = D.x - A.x, uy = D.y - A.y, uz = (D.z || 0) - (A.z || 0);
@@ -3077,7 +2929,7 @@ Yêu cầu nghiêm ngặt:
           }
         }
 
-        // 9. Line-Plane Intersection ("giao điểm N của KM và (SBC)", "giao điểm của AG và (MCD)")
+        // 7. Line-Plane Intersection ("giao điểm N của KM và (SBC)")
         const linePlaneRegex1 = /giao\s+điểm\s+\b([A-Z][0-9']?)\s+(?:của\s+)?(?:đường\s+thẳng\s+)?\b([A-Z]{2})\s+và\s+(?:mặt\s+phẳng\s+)?\(([A-Z]{3,4})\)/i;
         const linePlaneRegex2 = /giao\s+điểm\s+(?:của\s+)?(?:đường\s+thẳng\s+)?\b([A-Z]{2})\s+và\s+(?:mặt\s+phẳng\s+)?\(([A-Z]{3,4})\)/i;
 
@@ -3098,7 +2950,6 @@ Yêu cầu nghiêm ngặt:
                 setPt3D(newPt, inter.x, inter.y, inter.z, step);
                 ensureSegmentExists(lineSeg[0], lineSeg[1], step);
                 addSeg(lineSeg[1], newPt, step, false);
-                // Nối thêm giao tuyến phụ trong mặt phẳng (ví dụ SK và SC) nếu có điểm K
                 if (AppState.points['K'] && AppState.points['S']) {
                   ensureSegmentExists('S', 'K', step);
                 }
@@ -3107,7 +2958,23 @@ Yêu cầu nghiêm ngặt:
           }
         }
 
-        // 10. Explicitly mentioned segments & polygons
+        // 8. Shaded Auxiliary Plane mentioned in parentheses like (MNE)
+        const planeTokenMatches = [...text.matchAll(/\(([A-Z]{3,4})\)/g)];
+        planeTokenMatches.forEach(pm => {
+          const verts = pm[1].toUpperCase().split('');
+          const isBaseOrFace = ['ABCD', 'SAB', 'SBC', 'SCD', 'SAD'].includes(pm[1].toUpperCase());
+          if (!isBaseOrFace && verts.every(v => AppState.points[v])) {
+            const exists = AppState.polygons.some(p => p.vertices.join('') === verts.join(''));
+            if (!exists) {
+              AppState.polygons.push({ vertices: verts, step, label: pm[1].toUpperCase() });
+              for (let i = 0; i < verts.length; i++) {
+                ensureSegmentExists(verts[i], verts[(i + 1) % verts.length], step);
+              }
+            }
+          }
+        });
+
+        // 9. Explicitly mentioned segments & polygons
         const segTokens = text.match(/\b[A-Z][0-9']?[A-Z][0-9']?\b/g) || [];
         segTokens.forEach(tok => {
           const pts = parseSegmentEndpoints(tok);
@@ -3122,11 +2989,7 @@ Yêu cầu nghiêm ngặt:
           if (verts.every(v => AppState.points[v])) {
             const exists = AppState.polygons.some(p => p.vertices.join('') === verts.join(''));
             if (!exists) {
-              AppState.polygons.push({
-                vertices: verts,
-                step,
-                label: mm[1].toUpperCase()
-              });
+              AppState.polygons.push({ vertices: verts, step, label: mm[1].toUpperCase() });
               for (let i = 0; i < verts.length; i++) {
                 ensureSegmentExists(verts[i], verts[(i + 1) % verts.length], step);
               }
@@ -3194,7 +3057,7 @@ Yêu cầu nghiêm ngặt:
       `;
     }
 
-    function solveSingleClauseAnalytically(clause, baseInfo) {
+    function solveSingleClauseAnalytically(clause) {
       const text = clause.text;
       const lower = text.toLowerCase();
       const blocks = [];
@@ -3225,20 +3088,10 @@ Yêu cầu nghiêm ngặt:
           blocks.push(`
             <p><strong>• Tìm giao điểm $${ptN}$ của đường thẳng $KM$ và mặt phẳng $(SBC)$:</strong></p>
             <p class="pl-2">
-              – Chọn mặt phẳng phụ $(SKD)$ chứa đường thẳng $KM$ (vì $K \\in CD \\subset (SCD)$ và $M \\in SD \\subset (SCD)$ nên $KM \\subset (SCD)$).<br/>
-              – Tìm giao tuyến của $(SCD)$ và $(SBC)$: Ta có $S$ là điểm chung thứ nhất và $C$ là điểm chung thứ hai $\\Rightarrow (SCD) \\cap (SBC) = SC$.<br/>
+              – Chọn mặt phẳng phụ $(SCD)$ chứa đường thẳng $KM$ (vì $K \\in CD \\subset (SCD)$ và $M \\in SD \\subset (SCD)$ nên $KM \\subset (SCD)$).<br/>
+              – Ta có $(SCD) \\cap (SBC) = SC$.<br/>
               – Trong mặt phẳng $(SCD)$, kéo dài <strong>$KM$</strong> cắt đường thẳng <strong>$SC$</strong> tại <strong>$${ptN}$</strong>.<br/>
               – Vì $${ptN} \\in SC \\subset (SBC)$ và $${ptN} \\in KM \\Rightarrow$ <strong>$${ptN} = KM \\cap (SBC)$</strong>.
-            </p>
-          `);
-        } else if (seg === 'AG' && pl === 'MCD') {
-          blocks.push(`
-            <p><strong>• Tìm giao điểm của đường thẳng $AG$ và mặt phẳng $(MCD)$:</strong></p>
-            <p class="pl-2">
-              – Gọi $N$ là trung điểm của $CD$. Vì $G$ là trọng tâm $\\triangle BCD$ nên $G \\in BN$ (với $BG = \\frac{2}{3}BN$).<br/>
-              – Chọn mặt phẳng phụ $(ABN)$ chứa đường thẳng $AG$.<br/>
-              – Trong $(ABN)$, có $M \\in AB \\subset (MCD)$ và $N \\in CD \\subset (MCD) \\Rightarrow (ABN) \\cap (MCD) = MN$.<br/>
-              – Trong mặt phẳng $(ABN)$, gọi $I = AG \\cap MN \\Rightarrow I \\in MN \\subset (MCD) \\Rightarrow$ <strong>$I = AG \\cap (MCD)$</strong>.
             </p>
           `);
         } else {
@@ -3266,6 +3119,8 @@ Yêu cầu nghiêm ngặt:
         if (s1 && s2 && AppState.points[s1[0]] && AppState.points[s1[1]] && AppState.points[s2[0]] && AppState.points[s2[1]]) {
           blocks.push(proveParallelAnalytic(s1, s2));
         }
+      });
+
       // 3b. Đường thẳng song song mặt phẳng (ví dụ: MN // (SBC), SB // (MNE))
       const linePlaneParMatches = [...text.matchAll(/\b([A-Z]{2})\s*(?:\/\/|song\s+song\s+(?:với\s+)?)\s*\(([A-Z]{3,4})\)/gi)];
       linePlaneParMatches.forEach(lp => {
@@ -3279,13 +3134,7 @@ Yêu cầu nghiêm ngặt:
         });
       });
 
-      // 4. Vuông góc đường - mặt hoặc đường - đường
-      const perpLinePlane = text.match(/\b([A-Z]{2})\s*(?:⊥|vuông\s+góc\s+(?:với\s+)?)\s*\(([A-Z]{3,4})\)/i);
-      if (perpLinePlane) {
-        blocks.push(proveLinePerpPlane3D(perpLinePlane[1].toUpperCase().split(''), perpLinePlane[2].toUpperCase().split('')));
-      }
-
-      // 5. Tứ giác đặc biệt (Hình bình hành, chữ nhật, thoi, vuông)
+      // 4. Tứ giác đặc biệt
       const quadQuery = text.match(/(?:tứ\s+giác|chứng\s+minh)\s+\b([A-Z]{4})\b\s+là\s+(hình\s+[a-zà-ỹ\s]+?)(?:[\.,;\n]|và|$)/i);
       if (quadQuery) {
         const qVerts = quadQuery[1].toUpperCase().split('');
@@ -3300,23 +3149,15 @@ Yêu cầu nghiêm ngặt:
         }
       }
 
-      // 6. Chứng minh trung điểm giao điểm đường chéo (ví dụ: I là trung điểm AM)
-      const midProveMatch = text.match(/chứng\s+minh\s+\b([A-Z])\s+là\s+trung\s+điểm\s+(?:của\s+)?\b([A-Z]{2})\b/i);
-      if (midProveMatch) {
-        const ptI = midProveMatch[1].toUpperCase();
-        const segAM = midProveMatch[2].toUpperCase();
+      // 5. Công thức đường trung bình hình thang MN = (AB + CD)/2
+      if (/mn\s*=\s*\(ab\s*\+\s*cd\)\s*\/\s*2/i.test(lower)) {
         blocks.push(`
-          <p><strong>• Chứng minh $${ptI}$ là trung điểm của $${segAM}$:</strong></p>
+          <p><strong>• Chứng minh $MN = \\frac{AB + CD}{2}$:</strong></p>
           <p class="pl-2">
-            Vì tứ giác $AMPN$ là <strong>hình bình hành</strong> (chứng minh trên) nên hai đường chéo <strong>$${segAM}$</strong> và <strong>$NP$</strong> cắt nhau tại trung điểm của mỗi đường.<br/>
-            Mà $${ptI} = ${segAM} \\cap NP \\Rightarrow$ <strong>$${ptI}$ là trung điểm của $${segAM}$</strong> (đpcm).
+            Vì $M, N$ lần lượt là trung điểm của hai cạnh bên $AD, BC$ của hình thang $ABCD$ ($AB \\parallel CD$) nên $MN$ là đường trung bình của hình thang.<br/>
+            $\\Rightarrow MN \\parallel AB \\parallel CD$ và $MN = \\frac{AB + CD}{2}$ (đpcm).
           </p>
         `);
-      }
-
-      // 7. Tính toán độ dài, diện tích, thể tích
-      if (/(tính|độ dài|diện tích|thể tích|chu vi)/i.test(lower)) {
-        blocks.push(computeNumericalAnswersForClause(text, lower));
       }
 
       if (blocks.length === 0) {
@@ -3343,19 +3184,18 @@ Yêu cầu nghiêm ngặt:
       if ((seg === 'SB' || seg === 'SC') && pl === 'MNE') {
         const baseEdge = seg === 'SB' ? 'AB' : 'CD';
         const midPtName = seg === 'SB' ? 'M' : 'N';
-        const oppMid = seg === 'SB' ? 'N' : 'M';
         return `
           <p><strong>• Chứng minh $${seg} \\parallel (${pl})$:</strong></p>
           <p class="pl-2">
-            – Xét $\\triangle S${baseEdge}$ có $E$ là trung điểm $SA$ và $${midPtName}$ là trung điểm $${baseEdge}$ (hoặc $E${oppMid} \\parallel SC$ do $MN \\parallel AD$ và $E$ là trung điểm $SA$).<br/>
-            – Suy ra đường trung bình trong mặt phẳng phụ song song với <strong>$${seg}$</strong> và nằm trong mặt phẳng <strong>$(${pl})$</strong>.<br/>
-            – Vì $${seg} \\not\\subset (${pl}) \\Rightarrow$ <strong>$${seg} \\parallel (${pl})$</strong> (đpcm).
+            – Xét $\\triangle S${baseEdge}$ có $E$ là trung điểm $SA$ và $${midPtName}$ là trung điểm $${baseEdge}$ (kết hợp tính chất đường trung bình hình bình hành $MN \\parallel AD \\parallel BC$).<br/>
+            – Tồn tại đường thẳng trong mặt phẳng <strong>$(${pl})$</strong> song song với <strong>$${seg}$</strong>, mà $${seg} \\not\\subset (${pl})$.<br/>
+            $\\Rightarrow$ <strong>$${seg} \\parallel (${pl})$</strong> (đpcm).
           </p>
         `;
       }
       return `
         <p><strong>• Chứng minh $${seg} \\parallel (${pl})$:</strong></p>
-        <p class="pl-2">Ta có $${seg} \\not\\subset (${pl})$, đồng thời tồn tại đường thẳng $d \\subset (${pl})$ sao cho $${seg} \\parallel d$ (theo tính chất đường trung bình / hình bình hành) $\\Rightarrow$ <strong>$${seg} \\parallel (${pl})$</strong> (đpcm).</p>
+        <p class="pl-2">Ta có $${seg} \\not\\subset (${pl})$ và tồn tại đường thẳng $d \\subset (${pl})$ sao cho $${seg} \\parallel d \\Rightarrow$ <strong>$${seg} \\parallel (${pl})$</strong> (đpcm).</p>
       `;
     }
 
@@ -3368,7 +3208,7 @@ Yêu cầu nghiêm ngặt:
           – Điểm chung thứ nhất: <strong>$${apex} \\in (${p1}) \\cap (${p2})$</strong>.<br/>
           – Mặt đáy $ABCD$ là hình thang có đáy lớn $AD \\Rightarrow$ <strong>$AD \\parallel BC$</strong>.<br/>
           – Ta có: $AD \\subset (${p1})$, $BC \\subset (${p2})$ và $AD \\parallel BC$.<br/>
-          $\\Rightarrow$ Giao tuyến <strong>$(${lineLabel})$</strong> của hai mặt phẳng $(${p1})$ và $(${p2})$ là <strong>đường thẳng đi qua $${apex}$ và song song với $AD$ và $BC$</strong>.
+          $\\Rightarrow$ Giao tuyến <strong>$(${lineLabel})$</strong> là <strong>đường thẳng đi qua $${apex}$ và song song với $AD$ và $BC$</strong>.
         </p>
       `;
     }
@@ -3402,80 +3242,14 @@ Yêu cầu nghiêm ngặt:
         <p><strong>• Chứng minh tứ giác $${P1}${P2}${P3}${P4}$ là ${targetType}:</strong></p>
         <p class="pl-2">
           Áp dụng tính chất đường trung bình của tam giác:<br/>
-          – Ta có <strong>$${P1}${P2} \\parallel ${P4}${P3}$</strong> và <strong>$${P1}${P2} = ${P4}${P3}$</strong> (cùng song song và bằng một nửa cạnh tương ứng).<br/>
+          – Ta có <strong>$${P1}${P2} \\parallel ${P4}${P3}$</strong> và <strong>$${P1}${P2} = ${P4}${P3}$</strong>.<br/>
           $\\Rightarrow$ Tứ giác <strong>$${P1}${P2}${P3}${P4}$ là ${targetType}</strong> (dấu hiệu nhận biết: tứ giác có một cặp cạnh đối song song và bằng nhau).
         </p>
       `;
     }
 
-    function proveLinePerpPlane3D(linePts, planePts) {
-      const [X, Y] = linePts;
-      return `
-        <p><strong>• Chứng minh $${X}${Y} \\perp (${planePts.join('')})$:</strong></p>
-        <p class="pl-2">Ta có <strong>$${X}${Y}$</strong> vuông góc với hai đường thẳng cắt nhau cùng nằm trong mặt phẳng $(${planePts.join('')}) \\Rightarrow$ <strong>$${X}${Y} \\perp (${planePts.join('')})$</strong> (đpcm).</p>
-      `;
-    }
-
-    function computeNumericalAnswersForClause(text, lower) {
-      const lines = [];
-      const scale = AppState.scaleUnitsPerPx || 1;
-      const segTokens = [...new Set(text.match(/\b[A-Z][0-9']?[A-Z][0-9']?\b/g) || [])];
-      const computedSegs = [];
-
-      segTokens.forEach(tok => {
-        const pts = parseSegmentEndpoints(tok);
-        if (!pts || pts[0] === pts[1]) return;
-        const pA = AppState.points[pts[0]];
-        const pB = AppState.points[pts[1]];
-        if (!pA || !pB) return;
-
-        const direct = AppState.givenMetrics[tok] || AppState.givenMetrics[pts[1] + pts[0]];
-        let realLen;
-        if (direct) {
-          realLen = direct;
-        } else if (AppState.mode === '3D') {
-          realLen = Math.hypot(pB.x - pA.x, pB.y - pA.y, (pB.z || 0) - (pA.z || 0)) * scale;
-        } else {
-          realLen = Math.hypot(pB.x - pA.x, pB.y - pA.y) * scale;
-        }
-
-        const m1 = AppState.midpoints.find(m => m.mid === pts[0]);
-        const m2 = AppState.midpoints.find(m => m.mid === pts[1]);
-        if (m1 && m2) {
-          const s1 = [m1.p1, m1.p2], s2 = [m2.p1, m2.p2];
-          const apex = s1.find(v => s2.includes(v));
-          if (apex) {
-            const b1 = s1.find(v => v !== apex);
-            const b2 = s2.find(v => v !== apex);
-            const baseLen = AppState.givenMetrics[b1 + b2] || AppState.givenMetrics[b2 + b1];
-            if (baseLen) realLen = baseLen / 2;
-          }
-        }
-        computedSegs.push({ name: tok, val: realLen });
-      });
-
-      if (computedSegs.length > 0 && /(tính|độ dài|cạnh|đường trung bình)/i.test(lower)) {
-        lines.push(`<p><strong>• Kết quả tính toán độ dài đoạn thẳng:</strong></p>`);
-        computedSegs.forEach(item => {
-          lines.push(`<p class="pl-2">– Độ dài <strong>$${item.name} = ${formatExactMath(item.val)}$</strong> (đvđd).</p>`);
-        });
-      }
-
-      if (/thể tích/i.test(lower)) {
-        const aVal = AppState.givenMetrics['a'] || AppState.givenMetrics['AB'] || 4;
-        const hVal = AppState.givenMetrics['SA'] || aVal;
-        const sBase = aVal * aVal;
-        const vol = (sBase * hVal) / 3;
-        lines.push(`<p><strong>• Tính thể tích khối chóp:</strong></p>
-          <p class="pl-2">– Diện tích đáy hình vuông: $S_{\\text{đáy}} = ${aVal}^2 = \\mathbf{${formatExactMath(sBase)}}$.<br/>
-          – Thể tích khối chóp: $V = \\frac{1}{3} S_{\\text{đáy}} \\cdot SA = \\frac{1}{3} \\cdot ${formatExactMath(sBase)} \\cdot ${hVal} = \\mathbf{${formatExactMath(vol)}}$ (đvtt).</p>`);
-      }
-
-      return lines.join('');
-    }
-
     // =========================================================================
-    // 9. WHITE RULED PAPER SOLUTION BOARD RENDERER (NO PAGE SCROLL/ZOOM SHIFT)
+    // 9. WHITE RULED PAPER SOLUTION BOARD RENDERER
     // =========================================================================
     function renderSolutionPaper(baseInfo, solvedClauses) {
       const container = document.getElementById('solution-board');
@@ -3579,7 +3353,7 @@ Yêu cầu nghiêm ngặt:
     }
 
     // =========================================================================
-    // 10. INTERACTIVE 2D / 3D SVG RENDERER + PARALLEL INTERSECTION LINES
+    // 10. INTERACTIVE 2D / 3D SVG RENDERER
     // =========================================================================
     function renderStepPills() {
       const container = document.getElementById('step-pills');
@@ -3688,12 +3462,6 @@ Yêu cầu nghiêm ngặt:
       const avgDepth = corePts.reduce((a, b) => a + b, 0) / Math.max(1, corePts.length);
       const segDepth = (p1.depth + p2.depth) / 2;
 
-      if ((seg.from === 'A' && seg.to === 'C') || (seg.from === 'C' && seg.to === 'A') ||
-          (seg.from === 'B' && seg.to === 'D') || (seg.from === 'D' && seg.to === 'B') ||
-          seg.from === 'O' || seg.to === 'O') {
-        return true;
-      }
-
       return segDepth < avgDepth - 0.32;
     }
 
@@ -3729,8 +3497,8 @@ Yêu cầu nghiêm ngặt:
         if (coords.length < 3) return;
         const ptsAttr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
         const fillCol = isExportWhite
-          ? 'rgba(14, 165, 233, 0.10)'
-          : (poly.step === AppState.currentStep ? 'rgba(255, 0, 127, 0.14)' : 'rgba(251, 191, 36, 0.10)');
+          ? 'rgba(14, 165, 233, 0.12)'
+          : (poly.step === AppState.currentStep ? 'rgba(255, 0, 127, 0.16)' : 'rgba(251, 191, 36, 0.12)');
         svgContent += `<polygon points="${ptsAttr}" fill="${fillCol}" stroke="none" />`;
       });
 
@@ -3755,7 +3523,6 @@ Yêu cầu nghiêm ngặt:
         svgContent += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${color}" stroke-width="${width}" ${dash} stroke-linecap="round" />`;
       });
 
-      // Render Parallel Intersection Line (d)
       AppState.parallelLines.forEach(pl => {
         if (pl.step > maxVisibleStep) return;
         const pL = screenPts[pl.pLeft];
@@ -3881,11 +3648,7 @@ Yêu cầu nghiêm ngặt:
       const u2x = ((B.x - V.x) / d2) * sz;
       const u2y = ((B.y - V.y) / d2) * sz;
 
-      const p1x = V.x + u1x, p1y = V.y + u1y;
-      const p2x = V.x + u1x + u2x, p2y = V.y + u1y + u2y;
-      const p3x = V.x + u2x, p3y = V.y + u2y;
-
-      return `<polyline points="${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)} ${p3x.toFixed(1)},${p3y.toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.5" />`;
+      return `<polyline points="${(V.x + u1x).toFixed(1)},${(V.y + u1y).toFixed(1)} ${(V.x + u1x + u2x).toFixed(1)},${(V.y + u1y + u2y).toFixed(1)} ${(V.x + u2x).toFixed(1)},${(V.y + u2y).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.5" />`;
     }
 
     // =========================================================================
@@ -3905,10 +3668,10 @@ Yêu cầu nghiêm ngặt:
 
       const hints = {
         move: 'Chế độ Kéo: Kéo đỉnh (2D), xoay góc nhìn không gian (3D) hoặc dùng cụm nút (+ / −) để thu phóng hình vẽ.',
-        midpoint: 'Công cụ Trung điểm: Nhấp chọn lần lượt 2 điểm đầu mút (ví dụ A rồi B) để dựng trung điểm kèm ký hiệu đoạn bằng nhau.',
+        midpoint: 'Công cụ Trung điểm: Nhấp chọn lần lượt 2 điểm đầu mút (ví dụ A rồi B) để dựng trung điểm.',
         segment: 'Công cụ Nối đoạn: Nhấp chọn 2 điểm bất kỳ để nối đoạn thẳng bổ trợ màu xanh neon.',
-        perp: 'Công cụ Hạ vuông góc: Nhấp chọn điểm xuất phát P, sau đó chọn 2 điểm A, B của đường thẳng đáy để hạ đường vuông góc.',
-        polygon: 'Công cụ Tô đa giác: Nhấp chọn lần lượt 3 hoặc 4 đỉnh (nhấp lại đỉnh đầu để hoàn tất) để tô màu mặt phẳng/thiết diện.'
+        perp: 'Công cụ Hạ vuông góc: Nhấp chọn điểm xuất phát P, sau đó chọn 2 điểm A, B của đường thẳng đáy.',
+        polygon: 'Công cụ Tô đa giác: Nhấp chọn lần lượt 3 hoặc 4 đỉnh (nhấp lại đỉnh đầu để hoàn tất).'
       };
       document.getElementById('tool-hint-text').textContent = hints[tool] || '';
       renderScene();
@@ -4359,19 +4122,6 @@ Yêu cầu nghiêm ngặt:
       return { x: ux, y: uy, r: Math.hypot(ux - A.x, uy - A.y) };
     }
 
-    function formatExactMath(num) {
-      if (Math.abs(num - Math.round(num)) < 1e-3) {
-        return String(Math.round(num));
-      }
-      if (Math.abs(num * 2 - Math.round(num * 2)) < 1e-3) {
-        return `\\frac{${Math.round(num * 2)}}{2} = ${num.toFixed(1)}`;
-      }
-      if (Math.abs(num * 3 - Math.round(num * 3)) < 1e-3) {
-        return `\\frac{${Math.round(num * 3)}}{3} \\approx ${num.toFixed(2)}`;
-      }
-      return num.toFixed(2);
-    }
-
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -4391,9 +4141,7 @@ Yêu cầu nghiêm ngặt:
           ],
           throwOnError: false
         });
-      } catch (e) {
-        // Ignore non-critical KaTeX parse edge cases
-      }
+      } catch (_) {}
     }
 
     // =========================================================================
@@ -4436,10 +4184,14 @@ Yêu cầu nghiêm ngặt:
       const box = document.getElementById('tutor-messages');
       if (!box) return;
       box.innerHTML = '';
-      appendTutorBubble('ai', `Xin chào! Tôi là **Gia sư AI Toán** của **CYBER-GEO v4.0**. Tôi đã đồng bộ trực tiếp với **đề bài**, **ảnh/PDF đính kèm** và **hình vẽ ${AppState.mode}** đang hiển thị.\n\nBạn có thể bấm các nút gợi ý nhanh bên dưới hoặc đặt câu hỏi bất kỳ (ví dụ: *"Giải thích cách tìm giao tuyến (d) của (SAD) và (SBC)"* hoặc *"Tại sao K, C, D thẳng hàng?"*).`);
+      appendTutorBubble('ai', `Xin chào! Tôi là **Gia sư AI Toán** của **CYBER-GEO v4.2**. Tôi đã đồng bộ trực tiếp với **đề bài**, **ảnh/PDF đính kèm** và **hình vẽ ${AppState.mode}** đang hiển thị.\n\nBạn có thể bấm các nút gợi ý nhanh bên dưới hoặc đặt câu hỏi bất kỳ (ví dụ: *"Giải thích cách chứng minh MN // (SBC)"* hoặc *"Tại sao (d) song song với AD và BC?"*).`);
     }
 
     function clearAiChatHistory() {
+      AppState.chatHistory = [];
+      initDefaultTutorWelcome();
+    }
+
     async function handleChatImageSelect(event) {
       const inputEl = event?.target;
       const file = inputEl?.files?.[0];
@@ -4503,8 +4255,8 @@ Yêu cầu nghiêm ngặt:
       btnSend.disabled = true;
 
       const contextSnapshot = buildGeometryContextSnapshot();
-      const systemInstruction = `Bạn là Gia sư AI Toán học chuyên sâu về Hình học phẳng 2D (THCS/THPT), Hình học không gian 3D và Đại số tại Việt Nam.
-Hãy trả lời chậm rãi, sư phạm, chia từng ý gạch đầu dòng rõ ràng, dễ hiểu.
+      const systemInstruction = `Bạn là Gia sư AI Toán học chuyên sâu về Hình học phẳng 2D, Hình học không gian 3D và Đại số tại Việt Nam.
+Hãy trả lời sư phạm, chia từng ý gạch đầu dòng rõ ràng, dễ hiểu.
 Luôn dùng định dạng LaTeX chuẩn trong cặp dấu $...$ (ví dụ: $\\triangle ABC$, $MN \\parallel BC$, $(SAD) \\cap (SBC) = d$, $\\frac{1}{2}$) để giao diện hiển thị công thức toán sắc nét.
 Ngữ cảnh bài toán và hình vẽ hiện tại của học sinh:\n${contextSnapshot}`;
 
@@ -4528,7 +4280,7 @@ Ngữ cảnh bài toán và hình vẽ hiện tại của học sinh:\n${context
       AppState.chatHistory.push({ role: 'user', text: userText || '[Ảnh đính kèm]' });
 
       try {
-        const res = await callGeminiWithFallback({
+        const res = await callGeminiDualGateway({
           parts,
           systemInstruction,
           generationConfig: { temperature: 0.3 }
@@ -4557,11 +4309,11 @@ Ngữ cảnh bài toán và hình vẽ hiện tại của học sinh:\n${context
       }
 
       if (AppState.mode === '3D' || /chóp|tứ diện|mặt phẳng|giao tuyến|giao điểm/i.test(combined)) {
-        tips.push(`2. **Phương pháp Hình học không gian 3D:**\n   - **Giao tuyến hai mặt phẳng chứa hai đường song song:** Nếu $(P)$ và $(Q)$ có điểm chung $S$ và lần lượt chứa hai đường thẳng song song $d_1 \\parallel d_2$ thì giao tuyến $(P) \\cap (Q)$ là đường thẳng $d$ đi qua $S$ và $d \\parallel d_1 \\parallel d_2$.\n   - **Giao điểm đường thẳng $d$ và mặt phẳng $(P)$:** Chọn mặt phẳng phụ $(R) \\supset d$, tìm giao tuyến $\\Delta = (R) \\cap (P)$, khi đó giao điểm cần tìm là $d \\cap \\Delta$.`);
+        tips.push(`2. **Phương pháp Hình học không gian 3D:**\n   - **Đường thẳng song song mặt phẳng:** Nếu $d \\not\\subset (P)$ và $d \\parallel d' \\subset (P)$ thì $d \\parallel (P)$.\n   - **Giao tuyến hai mặt phẳng chứa hai đường song song:** Nếu $(P)$ và $(Q)$ có điểm chung $S$ và lần lượt chứa $d_1 \\parallel d_2$ thì $(P) \\cap (Q)$ là đường thẳng đi qua $S$ và song song với $d_1, d_2$.`);
       }
 
       if (/hình bình hành|hình chữ nhật|hình thoi|hình vuông/i.test(combined)) {
-        tips.push(`3. **Dấu hiệu nhận biết tứ giác đặc biệt:**\n   - Tứ giác có một cặp cạnh đối vừa song song vừa bằng nhau $\\Rightarrow$ **Hình bình hành**.\n   - Hình bình hành có $1$ góc vuông $\\Rightarrow$ **Hình chữ nhật**; có $2$ cạnh kề bằng nhau $\\Rightarrow$ **Hình thoi**.`);
+        tips.push(`3. **Dấu hiệu nhận biết tứ giác đặc biệt:**\n   - Tứ giác có một cặp cạnh đối vừa song song vừa bằng nhau $\\Rightarrow$ **Hình bình hành**.`);
       }
 
       if (errorHint) {
