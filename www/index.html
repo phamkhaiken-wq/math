@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>CYBER-GEO v4.2 // Hình Học 2D &amp; 3D + OCR + Gia Sư AI</title>
+  <title>CYBER-GEO v4.4 // Hình Học 2D &amp; 3D + OCR + Gia Sư AI</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -72,7 +72,7 @@
       height: 100%;
       max-width: 100vw;
       max-height: 100dvh;
-      padding-top: max(env(safe-area-inset-top, 0px), 12px);
+      padding-top: calc(env(safe-area-inset-top, 20px) + 12px);
       padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px);
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
@@ -284,7 +284,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <h1 class="text-xs sm:text-base font-extrabold tracking-wider text-white font-mono-tech truncate">
-              CYBER-GEO <span class="text-sky-400">//</span> <span class="text-purple-400">v4.2</span>
+              CYBER-GEO <span class="text-sky-400">//</span> <span class="text-purple-400">v4.4</span>
             </h1>
             <span class="text-[9px] sm:text-[10px] font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0">
               2D • 3D • OCR • AI
@@ -398,7 +398,7 @@
                 onclick="toggleApiModal(true)"
                 class="min-h-[34px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 text-amber-200 text-[11px] font-mono-tech font-semibold transition cursor-pointer"
               >
-                🔑 API Key
+                🔑 Nhập / Đổi API Key
               </button>
 
               <button
@@ -539,7 +539,7 @@
             onclick="handleAnalyzeProblem()"
             class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-slate-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-lg glow-cyan transition cursor-pointer flex items-center justify-center gap-2"
           >
-            <span>⚡ DỰNG HÌNH &amp; GIẢI CHI TIẾT</span>
+            <span>🚀 GIẢI &amp; DỰNG HÌNH</span>
           </button>
         </div>
 
@@ -726,7 +726,7 @@
 
           <!-- TAB 1: WHITE RULED PAPER SOLUTION BOARD -->
           <div id="tab-panel-solution" class="flex-1 flex flex-col bg-white overflow-hidden min-h-0">
-            <div class="bg-slate-100 border-b border-slate-300 px-3 py-1.5 flex items-center justify-between shrink-0">
+            <div class="bg-slate-100 border-b border-slate-300 px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
@@ -735,7 +735,14 @@
                   BẢNG GIẤY TRẮNG &amp; LỜI GIẢI CHUẨN
                 </span>
               </div>
-              <span class="text-[10px] font-mono-tech text-slate-500 shrink-0">Tinos + KaTeX</span>
+              <button
+                type="button"
+                id="btn-solve-gemini-ai"
+                onclick="solveCurrentProblemWithGeminiAI()"
+                class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-600 to-purple-600 hover:from-sky-500 hover:to-purple-500 text-white text-[10px] font-mono-tech font-bold shadow-sm cursor-pointer shrink-0"
+              >
+                ✨ Giải bài này bằng Gemini AI
+              </button>
             </div>
 
             <div id="solution-board" class="ruled-paper flex-1 p-4 pl-10 overflow-y-auto overflow-x-hidden font-paper text-[16px] leading-[28px] text-slate-900 space-y-3">
@@ -831,7 +838,7 @@
   </div>
 
   <!-- =========================================================================
-       GEMINI API KEY CONFIGURATION MODAL (DUAL-GATEWAY AQ. & AIza...)
+       GEMINI API KEY CONFIGURATION MODAL (AI STUDIO AQ. & AIza... SUPPORT)
        ========================================================================= -->
   <div
     id="api-key-modal"
@@ -856,25 +863,36 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        Hỗ trợ cả hai định dạng mã từ <strong>Google AI Studio</strong> (<code>AIza...</code>) và <strong>Vertex AI Express</strong> (<code>AQ....</code>). Hệ thống tự động định tuyến cổng kết nối tối ưu cho <strong>AI Vision OCR</strong> và <strong>Gia sư AI Toán</strong>.
+        Hỗ trợ đầy đủ cả hai định dạng mã từ <strong>Google AI Studio</strong> (<code>AQ....</code> và <code>AIza...</code>). Hệ thống tự động dò tìm mô hình khả dụng qua cổng chính thức <code>generativelanguage.googleapis.com</code> để kích hoạt <strong>AI Vision OCR</strong>, <strong>Giải toán AI</strong> và <strong>Gia sư AI Toán</strong>.
       </p>
 
       <div class="space-y-2">
-        <input
-          id="api-key-input"
-          type="password"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder="Dán mã AIza... hoặc AQ.... tại đây"
-          class="w-full min-h-[42px] rounded-xl bg-[#060b14] border border-slate-700 focus:border-sky-400 focus:outline-none px-3 py-2 font-mono-tech text-white"
-        />
+        <div class="relative flex items-center">
+          <input
+            id="api-key-input"
+            type="password"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Dán mã AQ.... hoặc AIza... tại đây"
+            class="w-full min-h-[42px] rounded-xl bg-[#060b14] border border-slate-700 focus:border-sky-400 focus:outline-none pl-3 pr-11 py-2 font-mono-tech text-white"
+          />
+          <button
+            type="button"
+            id="btn-toggle-key-visibility"
+            onclick="toggleApiKeyVisibility()"
+            title="Hiện / Ẩn API Key"
+            class="absolute right-1.5 w-9 h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center cursor-pointer"
+          >
+            👁
+          </button>
+        </div>
         <div id="api-test-status" class="rounded-xl bg-[#060b14] border border-slate-800 px-3 py-2.5 text-[11px] font-mono-tech text-slate-400 leading-relaxed">
           Trạng thái: Chưa kiểm tra kết nối.
         </div>
         <div id="api-aq-help-box" style="display: none;" class="rounded-xl bg-amber-950/60 border border-amber-400/60 px-3 py-2.5 text-[11px] text-amber-200 leading-relaxed">
-          ⚠️ <strong>Chẩn đoán khóa AQ. (401 / 403):</strong> Hãy mở <strong>Google Cloud Console</strong> → <em>APIs &amp; Services</em> → <em>Credentials</em> → chọn khóa <code>AQ.</code> → tại mục <strong>API restrictions</strong> chọn <em>"Don't restrict key"</em> hoặc tích chọn cả <strong>Vertex AI API</strong> và <strong>Generative Language API</strong>.
+          ⚠️ <strong>Gợi ý xử lý khóa AQ. / AIza:</strong> Nếu vừa tạo khóa mới trên <strong>Google AI Studio</strong>, hãy đợi 1–2 phút để Google đồng bộ dự án <em>Default Gemini Project</em>, đảm bảo không bật VPN chặn kết nối, sau đó bấm <strong>Lưu &amp; Kiểm tra kết nối</strong> lại.
         </div>
       </div>
 
@@ -901,7 +919,7 @@
   <!-- JAVASCRIPT APPLICATION ENGINE -->
   <script>
     // =========================================================================
-    // 1. QUICK PRESET PROBLEMS (VÍ DỤ 2, VÍ DỤ 7 & 2D/3D CLASSICS)
+    // 1. QUICK PRESET PROBLEMS (VÍ DỤ 2, VÍ DỤ 7, TỨ DIỆN & 2D CLASSICS)
     // =========================================================================
     const PRESET_PROBLEMS = [
       {
@@ -923,6 +941,13 @@ a) Xác định giao tuyến (d) của (SAD) và (SBC).
 b) Tìm giao điểm N của KM và (SBC).`
       },
       {
+        id: '3d-tetrahedron-centroid-mg',
+        type: '3D',
+        badge: '3D • TỨ DIỆN ABCD • TRỌNG TÂM & TỈ SỐ',
+        title: '3D - Tứ diện ABCD, trọng tâm G & MG // (ACD)',
+        text: `Cho tứ diện ABCD. Gọi G là trọng tâm của tam giác ABD, điểm M thuộc cạnh BC sao cho MB = 2MC. Chứng minh đường thẳng MG // (ACD).`
+      },
+      {
         id: '2d-midpoints-parallelogram',
         type: '2D',
         badge: '2D • TAM GIÁC & 3 TRUNG ĐIỂM',
@@ -935,13 +960,6 @@ b) Tìm giao điểm N của KM và (SBC).`
         badge: '2D • TỨ GIÁC & 4 TRUNG ĐIỂM (VARIGNON)',
         title: '2D - Tứ giác & 4 Trung điểm (Varignon)',
         text: `Cho tứ giác ABCD có M, N, P, Q lần lượt là trung điểm của AB, BC, CD, DA. Chứng minh tứ giác MNPQ là hình bình hành.`
-      },
-      {
-        id: '2d-trapezoid-midsegment',
-        type: '2D',
-        badge: '2D • HÌNH THANG & ĐƯỜNG TRUNG BÌNH',
-        title: '2D - Hình thang & Đường trung bình',
-        text: `Cho hình thang ABCD (AB // CD, AB < CD). Gọi M, N lần lượt là trung điểm của AD và BC. Chứng minh MN // AB // CD và MN = (AB + CD)/2.`
       }
     ];
 
@@ -949,9 +967,11 @@ b) Tìm giao điểm N của KM và (SBC).`
     const STORAGE_KEY_ACTIVE_MODEL = 'CYBER_GEO_ACTIVE_MODEL';
     const STORAGE_KEY_ACTIVE_GATEWAY = 'CYBER_GEO_ACTIVE_GATEWAY';
 
-    const DUAL_GATEWAY_MODELS = [
+    const PREFERRED_STUDIO_MODELS = [
       'gemini-2.5-flash',
       'gemini-2.5-flash-lite',
+      'gemini-3.5-flash-lite',
+      'gemini-3.7-flash',
       'gemini-2.0-flash'
     ];
 
@@ -1000,76 +1020,7 @@ b) Tìm giao điểm N của KM và (SBC).`
     };
 
     // =========================================================================
-    // 2. STRICT VIEWPORT LOCK & SAFE-AREA GUARD
-    // =========================================================================
-    function resetViewportScrollLock() {
-      try {
-        window.scrollTo(0, 0);
-        if (document.documentElement) {
-          document.documentElement.scrollTop = 0;
-          document.documentElement.scrollLeft = 0;
-        }
-        if (document.body) {
-          document.body.scrollTop = 0;
-          document.body.scrollLeft = 0;
-        }
-        const shell = document.getElementById('app-shell');
-        if (shell) shell.scrollLeft = 0;
-      } catch (_) {}
-    }
-
-    function scrollMobileSection(panelId) {
-      const el = document.getElementById(panelId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function initViewportLockGuard() {
-      ['gesturestart', 'gesturechange', 'gestureend'].forEach(evtName => {
-        document.addEventListener(evtName, (e) => {
-          if (!e.target || !e.target.closest('#geo-svg')) {
-            e.preventDefault();
-          }
-        }, { passive: false });
-      });
-
-      let lastTouchEndTime = 0;
-      document.addEventListener('touchend', (e) => {
-        const now = Date.now();
-        if (now - lastTouchEndTime <= 300) {
-          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-          if (tag !== 'textarea' && tag !== 'input' && !(e.target && e.target.closest('#geo-svg'))) {
-            e.preventDefault();
-          }
-        }
-        lastTouchEndTime = now;
-      }, { passive: false });
-
-      document.addEventListener('paste', () => {
-        setTimeout(resetViewportScrollLock, 30);
-        setTimeout(resetViewportScrollLock, 180);
-      });
-
-      document.addEventListener('focusout', () => {
-        setTimeout(resetViewportScrollLock, 50);
-        setTimeout(resetViewportScrollLock, 250);
-      });
-
-      window.addEventListener('resize', resetViewportScrollLock);
-      window.addEventListener('orientationchange', () => {
-        setTimeout(resetViewportScrollLock, 100);
-        setTimeout(resetViewportScrollLock, 350);
-      });
-
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', resetViewportScrollLock);
-        window.visualViewport.addEventListener('scroll', resetViewportScrollLock);
-      }
-    }
-
-    // =========================================================================
-    // 3. INITIALIZATION & DUAL-GATEWAY GEMINI API ROUTER (AQ. & AIza...)
+    // 3. INITIALIZATION & UNIFIED GOOGLE AI STUDIO ROUTER (AQ. & AIza...)
     // =========================================================================
     window.onload = function () {
       initViewportLockGuard();
@@ -1103,13 +1054,13 @@ b) Tìm giao điểm N của KM và (SBC).`
       return sanitizeApiKeyInput(localStorage.getItem(STORAGE_KEY_GEMINI));
     }
 
-    function setCachedActiveModel(modelId, gateway = '') {
+    function setCachedActiveModel(modelId, gateway = 'studio') {
       const cleanModel = String(modelId || '').replace(/^models\//, '').trim();
       AppState.activeModelName = cleanModel;
       AppState.activeGateway = gateway;
       if (cleanModel) {
         localStorage.setItem(STORAGE_KEY_ACTIVE_MODEL, cleanModel);
-        if (gateway) localStorage.setItem(STORAGE_KEY_ACTIVE_GATEWAY, gateway);
+        localStorage.setItem(STORAGE_KEY_ACTIVE_GATEWAY, gateway);
       } else {
         localStorage.removeItem(STORAGE_KEY_ACTIVE_MODEL);
         localStorage.removeItem(STORAGE_KEY_ACTIVE_GATEWAY);
@@ -1136,13 +1087,19 @@ b) Tìm giao điểm N của KM và (SBC).`
       if (!key) {
         badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400';
         badge.textContent = '⚪ CHƯA CÓ KEY';
-      } else if (activeM) {
+      } else {
         badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 font-bold';
         badge.textContent = '🟢 AI ĐÃ KẾT NỐI';
-      } else {
-        badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-400/40 text-sky-200 font-semibold';
-        badge.textContent = '🟢 AI ĐÃ KẾT NỐI';
       }
+    }
+
+    function toggleApiKeyVisibility() {
+      const inputEl = document.getElementById('api-key-input');
+      const btn = document.getElementById('btn-toggle-key-visibility');
+      if (!inputEl) return;
+      const isPassword = inputEl.type === 'password';
+      inputEl.type = isPassword ? 'text' : 'password';
+      if (btn) btn.textContent = isPassword ? '🙈' : '👁';
     }
 
     function toggleApiModal(show) {
@@ -1155,7 +1112,12 @@ b) Tìm giao điểm N của KM và (SBC).`
         const existingKey = getStoredGeminiKey();
         const cachedModel = AppState.activeModelName || localStorage.getItem(STORAGE_KEY_ACTIVE_MODEL) || '';
         const inputEl = document.getElementById('api-key-input');
-        if (inputEl) inputEl.value = existingKey;
+        const visBtn = document.getElementById('btn-toggle-key-visibility');
+        if (inputEl) {
+          inputEl.type = 'password';
+          inputEl.value = existingKey;
+        }
+        if (visBtn) visBtn.textContent = '👁';
         if (aqHelpBox) aqHelpBox.style.display = 'none';
 
         if (statusBox) {
@@ -1176,16 +1138,22 @@ b) Tìm giao điểm N của KM và (SBC).`
       }
     }
 
-    async function discoverStudioModelsWithHeader(apiKey) {
+    /**
+     * Dynamically discover active Gemini models via Google AI Studio v1beta endpoint
+     * Works for BOTH AQ. and AIza... keys using x-goog-api-key header.
+     */
+    async function discoverAvailableModels(apiKey) {
       try {
         const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
           method: 'GET',
-          headers: { 'x-goog-api-key': apiKey }
+          headers: {
+            'x-goog-api-key': apiKey
+          }
         });
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) {
           return {
-            models: [...DUAL_GATEWAY_MODELS],
+            models: [...PREFERRED_STUDIO_MODELS],
             listError: { status: resp.status, message: data?.error?.message || `HTTP ${resp.status}` }
           };
         }
@@ -1195,18 +1163,24 @@ b) Tìm giao điểm N của KM và (SBC).`
             m.supportedGenerationMethods.includes('generateContent') &&
             typeof m.name === 'string' &&
             m.name.toLowerCase().includes('gemini') &&
-            !/embedding|imagen|veo|tts|audio|live|aqa/i.test(m.name)
+            !/gemini-1\.5|embedding|imagen|veo|tts|audio|live|aqa/i.test(m.name)
           )
           .map(m => m.name.replace(/^models\//, ''));
 
-        const prioritized = [...new Set([...DUAL_GATEWAY_MODELS.filter(m => ids.includes(m)), ...ids, ...DUAL_GATEWAY_MODELS])];
+        const prioritized = [
+          ...new Set([
+            ...PREFERRED_STUDIO_MODELS.filter(m => ids.includes(m)),
+            ...ids,
+            ...PREFERRED_STUDIO_MODELS
+          ])
+        ];
         return { models: prioritized, listError: null };
       } catch (_) {
-        return { models: [...DUAL_GATEWAY_MODELS], listError: null };
+        return { models: [...PREFERRED_STUDIO_MODELS], listError: null };
       }
     }
 
-    function classifyGeminiHttpError(status, rawMsg, modelId, gateway = 'studio') {
+    function classifyGeminiHttpError(status, rawMsg, modelId) {
       const isAuth401 = status === 401 || /ACCESS_TOKEN_TYPE_UNSUPPORTED|unauthenticated|invalid authentication credentials/i.test(rawMsg);
       const isPerm403 = status === 403 || /permission|API_KEY_SERVICE_BLOCKED|has not been used in project/i.test(rawMsg);
       const isBadKey = status === 400 && /API_KEY_INVALID|api[_ ]?key/i.test(rawMsg);
@@ -1217,21 +1191,21 @@ b) Tìm giao điểm N của KM và (SBC).`
         return {
           priority: 100,
           isAq401: true,
-          userMessage: `Lỗi xác thực 401 (${gateway === 'vertex' ? 'Vertex AI Express' : 'AI Studio'}): ${rawMsg}. Hãy kiểm tra mục API restrictions của khóa AQ. trong Google Cloud Console.`
+          userMessage: `Lỗi xác thực 401: ${rawMsg}. Hãy kiểm tra lại mã API Key từ Google AI Studio.`
         };
       }
       if (isBadKey) {
         return {
           priority: 95,
           isAq401: false,
-          userMessage: 'Mã API Key không hợp lệ hoặc bị thiếu/thừa ký tự. Vui lòng sao chép lại toàn bộ mã.'
+          userMessage: 'Mã API Key không hợp lệ hoặc bị thiếu/thừa ký tự (400). Vui lòng sao chép lại bằng nút Copy trên Google AI Studio.'
         };
       }
       if (isPerm403) {
         return {
           priority: 90,
           isAq401: true,
-          userMessage: `Lỗi phân quyền 403: ${rawMsg}. Hãy kiểm tra API restrictions của Key trong Google Cloud Console.`
+          userMessage: `Lỗi phân quyền 403: ${rawMsg}. Hãy đợi 1–2 phút sau khi tạo khóa hoặc kiểm tra dự án trên Google AI Studio.`
         };
       }
       if (isQuota429) {
@@ -1256,18 +1230,20 @@ b) Tìm giao điểm N của KM và (SBC).`
     }
 
     /**
-     * DUAL-GATEWAY GEMINI CALLER:
-     * - AQ. keys -> https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:generateContent?key={apiKey}
-     * - AIza keys -> https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent (with x-goog-api-key header)
+     * UNIFIED GOOGLE AI STUDIO CALLER (FOR BOTH AQ. AND AIza... KEYS):
+     * Always calls https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent
+     * with header 'x-goog-api-key': cleanKey (isVertexExpress is ALWAYS false).
      */
-    async function callGeminiDualGateway({ parts, systemInstruction = '', generationConfig = {}, forceRediscover = false, onProgress = null }) {
-      const apiKey = getStoredGeminiKey();
-      if (!apiKey) {
-        throw new Error('Chưa nhập Gemini API Key. Hãy bấm nút "⚙ AI KEY" ở góc trên để dán mã.');
+    async function callGeminiWithFallback({ parts, systemInstruction = '', generationConfig = {}, forceRediscover = false, onProgress = null }) {
+      const cleanKey = getStoredGeminiKey();
+      if (!cleanKey) {
+        throw new Error('Chưa nhập Gemini API Key. Hãy bấm nút "⚙ AI KEY" hoặc "🔑 Nhập / Đổi API Key" để dán mã.');
       }
 
-      const isAqKey = apiKey.startsWith('AQ.');
-      let attemptPlan = [];
+      const isVertexExpress = false;
+      void isVertexExpress;
+
+      let candidateModels = [];
       let bestError = {
         priority: 0,
         isAq401: false,
@@ -1281,21 +1257,16 @@ b) Tìm giao điểm N của KM và (SBC).`
       };
 
       const cachedModel = !forceRediscover ? (AppState.activeModelName || localStorage.getItem(STORAGE_KEY_ACTIVE_MODEL) || '') : '';
-      const cachedGw = !forceRediscover ? (localStorage.getItem(STORAGE_KEY_ACTIVE_GATEWAY) || (isAqKey ? 'vertex' : 'studio')) : '';
 
       if (cachedModel) {
-        attemptPlan.push({ gateway: cachedGw, model: cachedModel });
-      } else if (isAqKey) {
-        DUAL_GATEWAY_MODELS.forEach(m => attemptPlan.push({ gateway: 'vertex', model: m }));
-        DUAL_GATEWAY_MODELS.forEach(m => attemptPlan.push({ gateway: 'studio', model: m }));
+        candidateModels = [cachedModel];
       } else {
-        const discovered = await discoverStudioModelsWithHeader(apiKey);
+        const discovered = await discoverAvailableModels(cleanKey);
         if (discovered.listError) {
           const classifiedListErr = classifyGeminiHttpError(
             discovered.listError.status,
             discovered.listError.message,
-            'ListModels',
-            'studio'
+            'ListModels'
           );
           recordError(classifiedListErr);
           if (classifiedListErr.priority >= 90) {
@@ -1304,7 +1275,7 @@ b) Tìm giao điểm N của KM và (SBC).`
             throw fastErr;
           }
         }
-        discovered.models.forEach(m => attemptPlan.push({ gateway: 'studio', model: m }));
+        candidateModels = discovered.models;
       }
 
       const body = {
@@ -1318,27 +1289,21 @@ b) Tìm giao điểm N của KM và (SBC).`
         body.systemInstruction = { parts: [{ text: systemInstruction }] };
       }
 
-      for (let i = 0; i < attemptPlan.length; i++) {
-        const { gateway, model } = attemptPlan[i];
+      for (let i = 0; i < candidateModels.length; i++) {
+        const model = candidateModels[i];
         if (onProgress) {
-          const gwLabel = gateway === 'vertex' ? 'Vertex AI Express' : 'Google AI Studio';
-          onProgress(`⏳ Đang thử ${gwLabel} • ${model} (${i + 1}/${attemptPlan.length})...`);
+          onProgress(`⏳ Đang kết nối Google AI Studio • ${model} (${i + 1}/${candidateModels.length})...`);
         }
 
-        const isVertex = gateway === 'vertex';
-        const endpoint = isVertex
-          ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
-          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-
-        const headers = { 'Content-Type': 'application/json' };
-        if (!isVertex) {
-          headers['x-goog-api-key'] = apiKey;
-        }
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
         try {
           const response = await fetch(endpoint, {
             method: 'POST',
-            headers,
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': cleanKey
+            },
             body: JSON.stringify(body)
           });
 
@@ -1346,15 +1311,15 @@ b) Tìm giao điểm N của KM và (SBC).`
 
           if (!response.ok) {
             const rawMsg = data?.error?.message || `HTTP ${response.status}`;
-            const classified = classifyGeminiHttpError(response.status, rawMsg, model, gateway);
+            const classified = classifyGeminiHttpError(response.status, rawMsg, model);
             recordError(classified);
 
-            if (!isAqKey && classified.priority >= 90) {
+            if (classified.priority >= 90) {
               break;
             }
-            if (cachedModel && i === attemptPlan.length - 1) {
+            if (cachedModel && i === candidateModels.length - 1) {
               setCachedActiveModel('');
-              return callGeminiDualGateway({ parts, systemInstruction, generationConfig, forceRediscover: true, onProgress });
+              return callGeminiWithFallback({ parts, systemInstruction, generationConfig, forceRediscover: true, onProgress });
             }
             continue;
           }
@@ -1365,13 +1330,13 @@ b) Tìm giao điểm N của KM và (SBC).`
             continue;
           }
 
-          setCachedActiveModel(model, gateway);
-          return { text, model, gateway };
+          setCachedActiveModel(model, 'studio');
+          return { text, model, gateway: 'studio' };
         } catch (_) {
           recordError({
             priority: 40,
             isAq401: false,
-            message: 'Lỗi kết nối mạng Internet khi gọi máy chủ Gemini AI.'
+            message: 'Lỗi kết nối mạng Internet (Failed to fetch) khi gọi máy chủ Google AI Studio.'
           });
         }
       }
@@ -1392,7 +1357,7 @@ b) Tìm giao điểm N của KM và (SBC).`
 
       if (!cleanKey) {
         statusBox.className = 'rounded-xl bg-rose-950/50 border border-rose-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-rose-300 leading-relaxed';
-        statusBox.textContent = '⚠ Vui lòng dán mã Gemini API Key (AIza... hoặc AQ....) trước khi lưu.';
+        statusBox.textContent = '⚠ Vui lòng dán mã Gemini API Key (AQ.... hoặc AIza...) trước khi lưu.';
         return;
       }
 
@@ -1402,12 +1367,10 @@ b) Tìm giao điểm N của KM và (SBC).`
       btn.disabled = true;
       btn.textContent = '⏳ Đang kiểm tra kết nối...';
       statusBox.className = 'rounded-xl bg-[#060b14] border border-amber-500/40 px-3 py-2.5 text-[11px] font-mono-tech text-amber-300 leading-relaxed';
-      statusBox.textContent = cleanKey.startsWith('AQ.')
-        ? '⏳ Nhận diện khóa Vertex AI Express (AQ.). Đang kiểm thử...'
-        : '⏳ Nhận diện khóa Google AI Studio (AIza). Đang kiểm thử...';
+      statusBox.textContent = '⏳ Đang dò danh sách mô hình trên Google AI Studio...';
 
       try {
-        const res = await callGeminiDualGateway({
+        const res = await callGeminiWithFallback({
           parts: [{ text: 'Trả lời đúng 2 từ: OK.' }],
           generationConfig: { maxOutputTokens: 12, temperature: 0 },
           forceRediscover: true,
@@ -1416,11 +1379,10 @@ b) Tìm giao điểm N của KM và (SBC).`
           }
         });
 
-        setCachedActiveModel(res.model, res.gateway);
-        const gwName = res.gateway === 'vertex' ? 'Vertex AI Express' : 'Google AI Studio';
+        setCachedActiveModel(res.model, 'studio');
         statusBox.className = 'rounded-xl bg-emerald-950/50 border border-emerald-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-emerald-300 leading-relaxed';
-        statusBox.textContent = `✅ Kết nối ${gwName} thành công (Model: ${res.model})`;
-        showCanvasToast(`✅ Đã kết nối ${gwName} (${res.model})!`);
+        statusBox.textContent = `✅ Kết nối Google AI Studio thành công (Model: ${res.model})`;
+        showCanvasToast(`✅ Đã kết nối Google AI Studio (${res.model})!`);
 
         setTimeout(() => {
           toggleApiModal(false);
@@ -2253,7 +2215,7 @@ Yêu cầu:
 3. Chuyển các ký hiệu đặc biệt thành dạng chuẩn: // (song song), ⊥ (vuông góc).
 4. Chỉ xuất ra đúng nội dung đề bài, tuyệt đối KHÔNG thêm lời chào hay lời giải.`;
 
-        const res = await callGeminiDualGateway({
+        const res = await callGeminiWithFallback({
           parts: [
             { text: ocrPrompt },
             { inlineData: { mimeType, data: base64Data } }
@@ -3121,7 +3083,7 @@ Yêu cầu:
         }
       });
 
-      // 3b. Đường thẳng song song mặt phẳng (ví dụ: MN // (SBC), SB // (MNE))
+      // 3b. Đường thẳng song song mặt phẳng (ví dụ: MN // (SBC), SB // (MNE), MG // (ACD))
       const linePlaneParMatches = [...text.matchAll(/\b([A-Z]{2})\s*(?:\/\/|song\s+song\s+(?:với\s+)?)\s*\(([A-Z]{3,4})\)/gi)];
       linePlaneParMatches.forEach(lp => {
         const seg = lp[1].toUpperCase();
@@ -3170,6 +3132,17 @@ Yêu cầu:
     }
 
     function proveLineParallelPlane3D(seg, pl) {
+      if (seg === 'MG' && pl === 'ACD') {
+        return `
+          <p><strong>• Chứng minh $MG \\parallel (ACD)$:</strong></p>
+          <p class="pl-2">
+            – Gọi $I$ là trung điểm của cạnh $AD$. Vì $G$ là trọng tâm $\\triangle ABD$ nên $G \\in BI$ và $\\frac{BG}{BI} = \\frac{2}{3}$.<br/>
+            – Theo giả thiết $M \\in BC$ và $MB = 2MC \\Rightarrow \\frac{BM}{BC} = \\frac{2}{3}$.<br/>
+            – Xét $\\triangle BIC$ có $\\frac{BG}{BI} = \\frac{BM}{BC} = \\frac{2}{3} \\Rightarrow$ <strong>$MG \\parallel IC$</strong> (định lý Thalès đảo).<br/>
+            – Ta có $MG \\not\\subset (ACD)$, $MG \\parallel IC$ và $IC \\subset (ACD) \\Rightarrow$ <strong>$MG \\parallel (ACD)$</strong> (đpcm).
+          </p>
+        `;
+      }
       if (seg === 'MN' && (pl === 'SBC' || pl === 'SAD')) {
         const targetEdge = pl === 'SBC' ? 'BC' : 'AD';
         return `
@@ -3352,369 +3325,69 @@ Yêu cầu:
       showCanvasToast('Đã sao chép toàn bộ lời giải vào khay nhớ tạm!');
     }
 
-    // =========================================================================
-    // 10. INTERACTIVE 2D / 3D SVG RENDERER
-    // =========================================================================
-    function renderStepPills() {
-      const container = document.getElementById('step-pills');
-      container.innerHTML = AppState.clauses.map(cl => {
-        const active = cl.index === AppState.currentStep;
-        return `
-          <button
-            type="button"
-            onclick="setCurrentStep(${cl.index})"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-mono-tech font-bold transition cursor-pointer ${
-              active
-                ? 'bg-pink-600 text-white shadow-md glow-pink'
-                : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
-            }"
-          >
-            ${cl.index === 0 ? 'Giả thiết (0)' : `Câu ${cl.label}`}
-          </button>
-        `;
-      }).join('');
-    }
-
-    function setCurrentStep(stepIdx) {
-      AppState.currentStep = stepIdx;
-      renderStepPills();
-      renderScene();
-      updateStepCardHighlightInPlace(stepIdx);
-      updateAiTutorContextBadge();
-      resetViewportScrollLock();
-    }
-
-    function updateZoomLabel() {
-      const btn = document.getElementById('zoom-level-btn');
-      if (!btn) return;
-      const z = AppState.mode === '3D' ? AppState.camera3D.zoom : AppState.zoom2D;
-      btn.textContent = `${Math.round(z * 100)}%`;
-    }
-
-    function adjustCanvasZoom(delta) {
-      if (AppState.mode === '3D') {
-        AppState.camera3D.zoom = Math.max(0.45, Math.min(2.6, Number((AppState.camera3D.zoom + delta).toFixed(2))));
-      } else {
-        AppState.zoom2D = Math.max(0.55, Math.min(2.6, Number((AppState.zoom2D + delta).toFixed(2))));
-      }
-      updateZoomLabel();
-      renderScene();
-      resetViewportScrollLock();
-    }
-
-    function resetCanvasZoom() {
-      if (AppState.mode === '3D') {
-        AppState.camera3D.zoom = 0.92;
-      } else {
-        AppState.zoom2D = 1.0;
-        AppState.pan2D = { x: 0, y: 0 };
-      }
-      updateZoomLabel();
-      renderScene();
-      resetViewportScrollLock();
-      showCanvasToast('Đã đặt lại tỷ lệ hình vẽ chuẩn!');
-    }
-
-    function projectPointToScreen(pt) {
-      if (AppState.mode === '2D') {
-        const z = AppState.zoom2D || 1.0;
-        const px = AppState.pan2D?.x || 0;
-        const py = AppState.pan2D?.y || 0;
-        return {
-          x: 400 + (pt.x - 400) * z + px,
-          y: 300 + (pt.y - 300) * z + py,
-          depth: 0
-        };
-      }
-      const { yaw, pitch, zoom } = AppState.camera3D;
-      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-
-      const x1 = pt.x * cosY - pt.z * sinY;
-      const z1 = pt.x * sinY + pt.z * cosY;
-      const y2 = pt.y * cosP - z1 * sinP;
-      const z2 = pt.y * sinP + z1 * cosP;
-
-      const scale = 86 * zoom;
-      return {
-        x: 385 + x1 * scale,
-        y: 345 - y2 * scale,
-        depth: z2
-      };
-    }
-
-    function getStepColor(entityStep, isExportWhite = false) {
-      if (isExportWhite) return '#0F172A';
-      if (entityStep === 0) return '#00F3FF';
-      if (entityStep < AppState.currentStep) return '#FBBF24';
-      return '#FF007F';
-    }
-
-    function isSegmentHidden3D(seg, screenPts) {
-      if (AppState.mode !== '3D') return false;
-      const p1 = screenPts[seg.from];
-      const p2 = screenPts[seg.to];
-      if (!p1 || !p2) return Boolean(seg.dashed3D);
-
-      const corePts = Object.entries(screenPts)
-        .filter(([k]) => !AppState.points[k]?.isHelper && k !== 'K')
-        .map(([, v]) => v.depth);
-      const avgDepth = corePts.reduce((a, b) => a + b, 0) / Math.max(1, corePts.length);
-      const segDepth = (p1.depth + p2.depth) / 2;
-
-      return segDepth < avgDepth - 0.32;
-    }
-
-    function renderScene(isExportWhite = false) {
-      const svg = document.getElementById('geo-svg');
-      if (!svg) return;
-      updateZoomLabel();
-      const maxVisibleStep = AppState.currentStep;
-
-      const screenPts = {};
-      Object.entries(AppState.points).forEach(([name, pt]) => {
-        if (pt.step <= maxVisibleStep) {
-          screenPts[name] = {
-            ...projectPointToScreen(pt),
-            step: pt.step,
-            isHelper: Boolean(pt.isHelper),
-            labelOffset: pt.labelOffset || { dx: 10, dy: -10 }
-          };
-        }
-      });
-
-      let svgContent = '';
-
-      if (AppState.mode === '2D' && AppState.circle2D && screenPts[AppState.circle2D.center]) {
-        const c = screenPts[AppState.circle2D.center];
-        const strokeCol = isExportWhite ? '#334155' : 'rgba(0, 243, 255, 0.35)';
-        svgContent += `<circle cx="${c.x}" cy="${c.y}" r="${AppState.circle2D.r * AppState.zoom2D}" fill="none" stroke="${strokeCol}" stroke-width="1.6" stroke-dasharray="6,4" />`;
-      }
-
-      AppState.polygons.forEach(poly => {
-        if (poly.step > maxVisibleStep) return;
-        const coords = poly.vertices.map(v => screenPts[v]).filter(Boolean);
-        if (coords.length < 3) return;
-        const ptsAttr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-        const fillCol = isExportWhite
-          ? 'rgba(14, 165, 233, 0.12)'
-          : (poly.step === AppState.currentStep ? 'rgba(255, 0, 127, 0.16)' : 'rgba(251, 191, 36, 0.12)');
-        svgContent += `<polygon points="${ptsAttr}" fill="${fillCol}" stroke="none" />`;
-      });
-
-      AppState.userConstructions.filter(u => u.type === 'polygon').forEach(poly => {
-        const coords = poly.vertices.map(v => screenPts[v]).filter(Boolean);
-        if (coords.length >= 3) {
-          const ptsAttr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-          svgContent += `<polygon points="${ptsAttr}" fill="${isExportWhite ? 'rgba(16,185,129,0.12)' : 'rgba(57, 255, 20, 0.16)'}" stroke="none" />`;
-        }
-      });
-
-      AppState.segments.forEach(seg => {
-        if (seg.step > maxVisibleStep) return;
-        const p1 = screenPts[seg.from];
-        const p2 = screenPts[seg.to];
-        if (!p1 || !p2) return;
-
-        const color = getStepColor(seg.step, isExportWhite);
-        const width = seg.step === AppState.currentStep && seg.step > 0 ? 2.8 : 2.1;
-        const hidden = AppState.mode === '3D' ? isSegmentHidden3D(seg, screenPts) : false;
-        const dash = hidden ? 'stroke-dasharray="7,6"' : '';
-        svgContent += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${color}" stroke-width="${width}" ${dash} stroke-linecap="round" />`;
-      });
-
-      AppState.parallelLines.forEach(pl => {
-        if (pl.step > maxVisibleStep) return;
-        const pL = screenPts[pl.pLeft];
-        const pR = screenPts[pl.pRight];
-        if (!pL || !pR) return;
-        const color = getStepColor(pl.step, isExportWhite);
-        svgContent += `<line x1="${pL.x.toFixed(1)}" y1="${pL.y.toFixed(1)}" x2="${pR.x.toFixed(1)}" y2="${pR.y.toFixed(1)}" stroke="${color}" stroke-width="2.6" stroke-dasharray="10,4" stroke-linecap="round" />`;
-        svgContent += `<text x="${(pR.x + 8).toFixed(1)}" y="${(pR.y + 4).toFixed(1)}" fill="${color}" font-family="Tinos, Georgia, serif" font-style="italic" font-weight="bold" font-size="18">(${pl.label})</text>`;
-      });
-
-      AppState.userConstructions.filter(u => u.type === 'segment').forEach(seg => {
-        const p1 = screenPts[seg.from];
-        const p2 = screenPts[seg.to];
-        if (!p1 || !p2) return;
-        const color = isExportWhite ? '#059669' : '#39FF14';
-        svgContent += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${color}" stroke-width="2.4" stroke-linecap="round" />`;
-      });
-
-      if (AppState.showMarks) {
-        AppState.rightAngles.forEach(ra => {
-          if (ra.step > maxVisibleStep) return;
-          const V = screenPts[ra.vertex], A = screenPts[ra.p1], B = screenPts[ra.p2];
-          if (!V || !A || !B) return;
-          svgContent += drawRightAngleMarkSvg(V, A, B, getStepColor(ra.step, isExportWhite));
-        });
-
-        AppState.midpoints.forEach(m => {
-          if (m.step > maxVisibleStep) return;
-          const M = screenPts[m.mid];
-          const A = screenPts[m.p1];
-          const B = screenPts[m.p2];
-          if (!M || !A || !B) return;
-
-          const tickColor = isExportWhite ? '#DC2626' : '#FF007F';
-          const count = ((m.tickGroup - 1) % 3) + 1;
-          svgContent += drawSegmentTickMarkSvg(A, M, count, tickColor);
-          svgContent += drawSegmentTickMarkSvg(M, B, count, tickColor);
-        });
-      }
-
-      Object.entries(screenPts).forEach(([name, pt]) => {
-        if (pt.isHelper) return;
-        const isMid = AppState.midpoints.some(m => m.mid === name);
-        const isPending = AppState.pendingToolPoints.includes(name);
-        const color = isPending
-          ? '#39FF14'
-          : (isMid ? (isExportWhite ? '#DC2626' : '#FF007F') : getStepColor(pt.step, isExportWhite));
-        const radius = isMid ? 5.2 : 4.5;
-
-        if (isMid && !isExportWhite) {
-          svgContent += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="9" fill="rgba(255, 0, 127, 0.22)" />`;
-        }
-
-        svgContent += `
-          <circle
-            data-vertex="${name}"
-            cx="${pt.x.toFixed(1)}"
-            cy="${pt.y.toFixed(1)}"
-            r="${radius}"
-            fill="${color}"
-            stroke="${isExportWhite ? '#FFFFFF' : '#07080F'}"
-            stroke-width="1.5"
-            class="cursor-pointer"
-          />
-        `;
-
-        const lx = pt.x + pt.labelOffset.dx;
-        const ly = pt.y + pt.labelOffset.dy;
-        const textFill = isExportWhite ? '#0F172A' : (isMid ? '#FF7AC6' : '#F8FAFC');
-
-        svgContent += `
-          <text
-            data-label="${name}"
-            x="${lx.toFixed(1)}"
-            y="${ly.toFixed(1)}"
-            fill="${textFill}"
-            font-family="Tinos, Georgia, serif"
-            font-weight="bold"
-            font-size="18"
-            class="cursor-move select-none"
-            style="${isExportWhite ? '' : 'text-shadow: 0 1px 4px #000, 0 0 8px #000;'}"
-          >${name}</text>
-        `;
-      });
-
-      svg.innerHTML = svgContent;
-    }
-
-    function drawSegmentTickMarkSvg(P1, P2, count, color) {
-      const mx = (P1.x + P2.x) / 2;
-      const my = (P1.y + P2.y) / 2;
-      const dx = P2.x - P1.x;
-      const dy = P2.y - P1.y;
-      const len = Math.hypot(dx, dy);
-      if (len < 18) return '';
-
-      const ux = dx / len, uy = dy / len;
-      const nx = -uy, ny = ux;
-      const tickHalf = 6;
-      const spacing = 4.2;
-
-      let out = '';
-      for (let i = 0; i < count; i++) {
-        const offset = (i - (count - 1) / 2) * spacing;
-        const cx = mx + ux * offset;
-        const cy = my + uy * offset;
-        const x1 = cx - nx * tickHalf;
-        const y1 = cy - ny * tickHalf;
-        const x2 = cx + nx * tickHalf;
-        const y2 = cy + ny * tickHalf;
-        out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="1.8" stroke-linecap="round" />`;
-      }
-      return out;
-    }
-
-    function drawRightAngleMarkSvg(V, A, B, color) {
-      const d1 = Math.hypot(A.x - V.x, A.y - V.y);
-      const d2 = Math.hypot(B.x - V.x, B.y - V.y);
-      if (d1 < 12 || d2 < 12) return '';
-      const sz = 12;
-      const u1x = ((A.x - V.x) / d1) * sz;
-      const u1y = ((A.y - V.y) / d1) * sz;
-      const u2x = ((B.x - V.x) / d2) * sz;
-      const u2y = ((B.y - V.y) / d2) * sz;
-
-      return `<polyline points="${(V.x + u1x).toFixed(1)},${(V.y + u1y).toFixed(1)} ${(V.x + u1x + u2x).toFixed(1)},${(V.y + u1y + u2y).toFixed(1)} ${(V.x + u2x).toFixed(1)},${(V.y + u2y).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.5" />`;
-    }
-
-    // =========================================================================
-    // 11. INTERACTIVE CANVAS TOOLS & TOUCH / MOUSE HANDLERS
-    // =========================================================================
-    function setActiveTool(tool) {
-      AppState.activeTool = tool;
-      AppState.pendingToolPoints = [];
-
-      document.querySelectorAll('.tool-btn').forEach(btn => {
-        if (btn.dataset.tool === tool) {
-          btn.className = 'tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-cyan-500/25 text-cyan-300 border border-cyan-400/50 cursor-pointer transition';
-        } else {
-          btn.className = 'tool-btn px-2.5 py-1.5 rounded-xl text-[11px] font-mono-tech font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer transition';
-        }
-      });
-
-      const hints = {
-        move: 'Chế độ Kéo: Kéo đỉnh (2D), xoay góc nhìn không gian (3D) hoặc dùng cụm nút (+ / −) để thu phóng hình vẽ.',
-        midpoint: 'Công cụ Trung điểm: Nhấp chọn lần lượt 2 điểm đầu mút (ví dụ A rồi B) để dựng trung điểm.',
-        segment: 'Công cụ Nối đoạn: Nhấp chọn 2 điểm bất kỳ để nối đoạn thẳng bổ trợ màu xanh neon.',
-        perp: 'Công cụ Hạ vuông góc: Nhấp chọn điểm xuất phát P, sau đó chọn 2 điểm A, B của đường thẳng đáy.',
-        polygon: 'Công cụ Tô đa giác: Nhấp chọn lần lượt 3 hoặc 4 đỉnh (nhấp lại đỉnh đầu để hoàn tất).'
-      };
-      document.getElementById('tool-hint-text').textContent = hints[tool] || '';
-      renderScene();
-    }
-
-    function toggleGeometryMarks() {
-      AppState.showMarks = !AppState.showMarks;
-      document.getElementById('btn-toggle-marks').textContent = `⊞ Ký hiệu: ${AppState.showMarks ? 'BẬT' : 'TẮT'}`;
-      renderScene();
-    }
-
-    function undoUserConstruction() {
-      const popped = AppState.userConstructions.pop();
-      if (!popped) {
-        showCanvasToast('Không có nét vẽ thủ công nào để hoàn tác.');
+    async function solveCurrentProblemWithGeminiAI() {
+      const problemText = document.getElementById('problem-input').value.trim();
+      const board = document.getElementById('solution-board');
+      const btn = document.getElementById('btn-solve-gemini-ai');
+      if (!problemText && !AppState.attachment.rawImageDataUrl) {
+        showCanvasToast('Hãy nhập đề bài hoặc đính kèm ảnh trước!');
         return;
       }
-      if (popped.type === 'midpoint') {
-        delete AppState.points[popped.midName];
-        AppState.midpoints = AppState.midpoints.filter(m => m.mid !== popped.midName);
+      if (!getStoredGeminiKey()) {
+        toggleApiModal(true);
+        showCanvasToast('Hãy nhập Gemini API Key để giải bằng AI!');
+        return;
       }
-      renderScene();
-      showCanvasToast('Đã hoàn tác thao tác vừa dựng!');
-    }
 
-    function reset3DCamera() {
-      AppState.camera3D = { yaw: 0.56, pitch: 0.34, zoom: 0.92 };
-      updateZoomLabel();
-      renderScene();
-    }
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang giải bằng AI...';
 
-    function toggle3DAutoRotate() {
-      AppState.autoRotate3D = !AppState.autoRotate3D;
-      const btn = document.getElementById('btn-autorotate');
-      btn.classList.toggle('bg-amber-500/25', AppState.autoRotate3D);
-      if (AppState.autoRotate3D) {
-        const loop = () => {
-          if (!AppState.autoRotate3D || AppState.mode !== '3D') return;
-          AppState.camera3D.yaw += 0.008;
-          renderScene();
-          requestAnimationFrame(loop);
-        };
-        requestAnimationFrame(loop);
+      const loadingCardId = 'ai-custom-solve-card';
+      let card = document.getElementById(loadingCardId);
+      if (!card) {
+        card = document.createElement('div');
+        card.id = loadingCardId;
+        board.prepend(card);
+      }
+      card.className = 'rounded-xl bg-purple-50 border border-purple-400 p-3 mb-3 text-slate-900 font-paper text-[16px] leading-[28px] shadow-sm';
+      card.innerHTML = '<div class="font-sans text-xs font-bold text-purple-800">✨ GEMINI AI ĐANG PHÂN TÍCH &amp; TRÌNH BÀY LỜI GIẢI CHUẨN...</div>';
+
+      try {
+        const parts = [{
+          text: `Hãy giải chi tiết, chuẩn mực theo chương trình Toán phổ thông Việt Nam bài toán hình học sau. Trình bày từng bước rõ ràng, dùng công thức LaTeX trong cặp dấu $...$ cho mọi ký hiệu hình học (ví dụ: $S.ABCD$, $MN \\parallel (SBC)$, $\\triangle ABC$, $\\frac{1}{2}$):\n\n${problemText || '(Xem ảnh đề bài đính kèm)'}`
+        }];
+        if (AppState.attachment.rawImageDataUrl && AppState.attachment.rawImageDataUrl.includes(',')) {
+          const url = AppState.attachment.rawImageDataUrl;
+          parts.push({
+            inlineData: {
+              mimeType: url.startsWith('data:image/png') ? 'image/png' : 'image/jpeg',
+              data: url.split(',')[1]
+            }
+          });
+        }
+
+        const res = await callGeminiWithFallback({
+          parts,
+          generationConfig: { temperature: 0.25 }
+        });
+
+        const formattedHtml = escapeHtml(res.text)
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-950">$1</strong>')
+          .replace(/\n/g, '<br/>');
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5 font-sans">
+            <span class="text-xs font-extrabold text-purple-900 uppercase">✨ LỜI GIẢI CHI TIẾT TỪ GEMINI AI (${res.model})</span>
+          </div>
+          <div class="space-y-1.5">${formattedHtml}</div>
+        `;
+        renderMathWithKatex(card);
+        showCanvasToast(`✨ Đã giải xong bằng ${res.model}!`);
+      } catch (err) {
+        card.innerHTML = `<div class="font-sans text-xs font-semibold text-rose-700">❌ Lỗi gọi Gemini AI: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Giải bài này bằng Gemini AI';
       }
     }
 
@@ -4184,7 +3857,7 @@ Yêu cầu:
       const box = document.getElementById('tutor-messages');
       if (!box) return;
       box.innerHTML = '';
-      appendTutorBubble('ai', `Xin chào! Tôi là **Gia sư AI Toán** của **CYBER-GEO v4.2**. Tôi đã đồng bộ trực tiếp với **đề bài**, **ảnh/PDF đính kèm** và **hình vẽ ${AppState.mode}** đang hiển thị.\n\nBạn có thể bấm các nút gợi ý nhanh bên dưới hoặc đặt câu hỏi bất kỳ (ví dụ: *"Giải thích cách chứng minh MN // (SBC)"* hoặc *"Tại sao (d) song song với AD và BC?"*).`);
+      appendTutorBubble('ai', `Xin chào! Tôi là **Gia sư AI Toán** của **CYBER-GEO v4.4**. Tôi đã đồng bộ trực tiếp với **đề bài**, **ảnh/PDF đính kèm** và **hình vẽ ${AppState.mode}** đang hiển thị.\n\nBạn có thể bấm các nút gợi ý nhanh bên dưới hoặc đặt câu hỏi bất kỳ (ví dụ: *"Giải thích cách chứng minh MN // (SBC)"* hoặc *"Tại sao (d) song song với AD và BC?"*).`);
     }
 
     function clearAiChatHistory() {
@@ -4280,7 +3953,7 @@ Ngữ cảnh bài toán và hình vẽ hiện tại của học sinh:\n${context
       AppState.chatHistory.push({ role: 'user', text: userText || '[Ảnh đính kèm]' });
 
       try {
-        const res = await callGeminiDualGateway({
+        const res = await callGeminiWithFallback({
           parts,
           systemInstruction,
           generationConfig: { temperature: 0.3 }
