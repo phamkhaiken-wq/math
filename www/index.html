@@ -6,33 +6,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>CYBER-GEO v4.2 // Minh Hoạ Hình Học 2D, 3D &amp; Gia Sư AI Toán</title>
+  <title>CYBER-GEO v4.3 // Minh Hoạ Hình Học 2D, 3D &amp; Gia Sư AI Toán</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter, JetBrains Mono & Tinos -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <!-- KaTeX for Math Rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <!-- PDF.js for Multi-Page PDF Preview & Offline Text Extraction -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- Tesseract.js v4.1.1 for Crash-Proof Offline Image OCR in WKWebView -->
-  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
-
-  <style>
-    :root {
-      --bg-void: #07080F;
+      --bg-void: #060b14;
       --bg-panel: #0D101D;
       --bg-card: #13182B;
-      --cyan-neon: #00F3FF;
+      --cyan-neon: #38bdf8;
+      --purple-neon: #a855f7;
+      --emerald-neon: #10b981;
       --amber-neon: #FBBF24;
       --pink-neon: #FF007F;
       --green-neon: #39FF14;
-      --border-dim: rgba(0, 243, 255, 0.2);
+      --border-dim: rgba(56, 189, 248, 0.24);
     }
 
     *, *::before, *::after {
@@ -56,7 +43,7 @@
       overscroll-behavior: none;
       -webkit-text-size-adjust: 100%;
       touch-action: manipulation;
-      background-color: #07080F;
+      background-color: #060b14;
       color: #E2E8F0;
       font-family: 'Inter', sans-serif;
     }
@@ -66,8 +53,8 @@
       height: 100%;
       max-width: 100vw;
       max-height: 100dvh;
-      padding-top: max(env(safe-area-inset-top, 0px), 12px);
-      padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+      padding-top: calc(env(safe-area-inset-top, 24px) + 14px);
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px);
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
       display: flex;
@@ -76,7 +63,20 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: none;
-      background-color: #07080F;
+      background-color: #060b14;
+    }
+
+    /* iOS WKWebView Safe Off-Screen File Input (NEVER use display:none) */
+    .ios-safe-file-input {
+      position: fixed !important;
+      left: -9999px !important;
+      top: 0 !important;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0.01 !important;
+      overflow: hidden !important;
+      z-index: -1 !important;
+      pointer-events: none !important;
     }
 
     /* Desktop 3-column HUD (>= 980px) */
@@ -177,7 +177,7 @@
     }
 
     .ruled-paper {
-      background-color: #FFFFFF;
+      background-color: #f8fafc;
       background-image: linear-gradient(to bottom, transparent 27px, #E2E8F0 28px);
       background-size: 100% 28px;
       color: #0F172A;
@@ -258,38 +258,38 @@
   <div id="app-shell">
 
     <!-- TOP HUD HEADER -->
-    <header class="w-full max-w-full shrink-0 border-b border-cyan-500/25 bg-[#0A0D18]/95 backdrop-blur-md px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 z-30">
+    <header class="w-full max-w-full shrink-0 border-b border-sky-400/25 bg-[#060b14]/95 backdrop-blur-md px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-mono-tech font-bold text-base sm:text-lg shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-400/45 flex items-center justify-center text-sky-300 font-mono-tech font-bold text-lg shrink-0">
           ◈
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <h1 class="text-xs sm:text-base font-extrabold tracking-wider text-white font-mono-tech truncate">
-              CYBER-GEO <span class="text-cyan-400">//</span> <span class="text-pink-500">v4.2</span>
+              CYBER-GEO <span class="text-sky-400">//</span> <span class="text-purple-400">v4.3</span>
             </h1>
-            <span class="text-[9px] sm:text-[10px] font-mono-tech px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">
-              2D &amp; 3D + OCR + AI TUTOR
+            <span class="text-[9px] sm:text-[10px] font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0">
+              iOS &amp; APK READY
             </span>
           </div>
           <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">
-            Hình Học Giải Tích Tương Tác • Quét Tài Liệu • Gia Sư AI
+            Hình Học 2D &amp; 3D • Quét Tài Liệu • Gia Sư AI
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <span id="active-model-pill" class="hidden sm:inline-block text-[10px] font-mono-tech px-2 py-1 rounded-lg bg-slate-900 border border-cyan-500/30 text-cyan-300">
+        <span id="active-model-pill" class="hidden sm:inline-block text-[10px] font-mono-tech px-2 py-1 rounded-lg bg-slate-900 border border-sky-400/35 text-sky-300">
           Model: Auto
         </span>
         <span id="ai-connection-badge" class="text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-300">
           ⚪ CHƯA GẮN KEY
         </span>
         <button
-          id="btn-api-key"
+          id="btn-api-key-header"
           type="button"
-          onclick="toggleApiModal(true)"
-          class="px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 text-[11px] font-mono-tech font-bold text-cyan-200 transition flex items-center gap-1 cursor-pointer"
+          onclick="openApiKeyModalSafe(event)"
+          class="min-h-[40px] px-3 py-1.5 rounded-xl bg-sky-400/20 hover:bg-sky-400/30 active:bg-sky-400/40 border border-sky-400/55 text-xs font-mono-tech font-bold text-sky-200 transition flex items-center gap-1 cursor-pointer select-none"
         >
           <span>⚙ AI KEY</span>
         </button>
@@ -335,49 +335,50 @@
         </div>
 
         <!-- 02 // NHẬP ĐỀ BÀI & CAMERA / DOCUMENT SCANNER -->
-        <div id="problem-dropzone" class="rounded-2xl bg-[#0D101D] border border-cyan-500/20 p-2.5 sm:p-3 shadow-lg flex flex-col gap-2 shrink-0 transition">
+        <div id="problem-dropzone" class="rounded-2xl bg-[#0D101D] border border-sky-400/25 p-2.5 sm:p-3 shadow-lg flex flex-col gap-2 shrink-0 transition">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <label for="problem-input" class="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-400 font-semibold">
+            <label for="problem-input" class="text-[11px] font-mono-tech uppercase tracking-wider text-sky-400 font-semibold">
               02 // NHẬP ĐỀ BÀI
             </label>
             <div class="flex flex-wrap items-center gap-1.5">
-              <!-- Direct Environment Camera Capture -->
+              <!-- iOS WKWebView Safe Off-Screen File Inputs (NEVER display:none) -->
               <input
                 type="file"
                 id="camera-file-input"
-                accept="image/*"
+                accept="image/*,.png,.jpg,.jpeg,.webp,.heic,.heif"
                 capture="environment"
-                class="hidden"
+                class="ios-safe-file-input"
                 onchange="handleProblemFileSelect(event)"
               />
-              <button
-                type="button"
-                onclick="document.getElementById('camera-file-input').click()"
-                class="px-2.5 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/45 text-pink-300 text-[11px] font-mono-tech font-semibold transition cursor-pointer flex items-center gap-1"
+              <label
+                for="camera-file-input"
+                role="button"
+                tabindex="0"
+                class="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 active:bg-purple-500/40 border border-purple-400/50 text-purple-200 text-[11px] font-mono-tech font-semibold transition cursor-pointer inline-flex items-center gap-1 select-none"
               >
                 <span>📸 Chụp đề</span>
-              </button>
+              </label>
 
-              <!-- Gallery Image / Multi-page PDF Upload -->
               <input
                 type="file"
                 id="problem-file-input"
-                accept="image/png,image/jpeg,image/webp,application/pdf"
-                class="hidden"
+                accept="image/*,application/pdf,.pdf,.png,.jpg,.jpeg,.webp,.heic,.heif"
+                class="ios-safe-file-input"
                 onchange="handleProblemFileSelect(event)"
               />
-              <button
-                type="button"
-                onclick="document.getElementById('problem-file-input').click()"
-                class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 text-[11px] font-mono-tech font-semibold transition cursor-pointer flex items-center gap-1"
+              <label
+                for="problem-file-input"
+                role="button"
+                tabindex="0"
+                class="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 active:bg-sky-400/40 border border-sky-400/50 text-sky-200 text-[11px] font-mono-tech font-semibold transition cursor-pointer inline-flex items-center gap-1 select-none"
               >
                 <span>📎 Nhập ảnh / PDF</span>
-              </button>
+              </label>
 
               <button
                 type="button"
                 onclick="resetWorkspaceData(true)"
-                class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-mono-tech font-semibold transition cursor-pointer"
+                class="min-h-[36px] px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-mono-tech font-semibold transition cursor-pointer"
                 title="Xoá toàn bộ đề, ảnh và hình vẽ"
               >
                 ↻
@@ -385,42 +386,60 @@
             </div>
           </div>
 
+          <!-- Secondary Large API Key Button inside Section 02 -->
+          <div class="flex items-center justify-between gap-2 bg-[#060b14] border border-sky-400/25 rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] text-slate-300 truncate">
+              Quét ảnh chữ viết tay &amp; Gia sư AI:
+            </span>
+            <button
+              id="btn-api-key-inline"
+              type="button"
+              onclick="openApiKeyModalSafe(event)"
+              class="min-h-[36px] px-3 py-1.5 rounded-lg bg-gradient-to-r from-sky-500/25 to-purple-500/25 hover:from-sky-500/35 hover:to-purple-500/35 active:scale-[0.99] border border-sky-400/55 text-sky-200 text-[11px] font-mono-tech font-bold shrink-0 cursor-pointer select-none"
+            >
+              🔑 Nhập / Đổi API Key
+            </button>
+          </div>
+
           <!-- Attached Image / PDF Smart Scanner Box -->
-          <div id="attachment-preview-panel" class="hidden rounded-xl bg-[#070912] border border-cyan-500/40 p-2.5 space-y-2">
+          <div id="attachment-preview-box" class="hidden rounded-xl bg-[#060b14] border border-sky-400/45 p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span id="attachment-type-badge" class="px-1.5 py-0.5 rounded bg-pink-500/20 border border-pink-500/40 text-pink-300 text-[10px] font-mono-tech font-bold shrink-0">ẢNH</span>
+                <span id="attachment-type-badge" class="px-1.5 py-0.5 rounded bg-purple-500/25 border border-purple-400/45 text-purple-200 text-[10px] font-mono-tech font-bold shrink-0">ẢNH</span>
                 <span id="attachment-file-name" class="text-[11px] font-mono-tech text-slate-200 truncate">de-bai.png</span>
               </div>
               <button
                 type="button"
                 onclick="clearAttachedFile()"
-                class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-rose-500/25 text-slate-300 hover:text-rose-300 text-[10px] font-mono-tech cursor-pointer shrink-0"
+                class="min-h-[30px] px-2.5 py-1 rounded-md bg-slate-800 hover:bg-rose-500/25 text-slate-300 hover:text-rose-300 text-[10px] font-mono-tech cursor-pointer shrink-0"
               >
                 ✕ Xoá
               </button>
             </div>
 
             <!-- Interactive 4-Corner Crop & Document Preview Stage -->
-            <div class="relative rounded-lg overflow-hidden border border-slate-700 bg-slate-950 flex items-center justify-center">
+            <div class="relative rounded-lg overflow-hidden border border-slate-700 bg-slate-950 flex items-center justify-center min-h-[96px]">
+              <div id="attachment-loading-placeholder" class="hidden py-6 px-3 text-center text-xs font-mono-tech text-sky-300">
+                ⏳ Đang nạp ảnh từ thư viện...
+              </div>
               <div id="crop-stage" class="relative inline-block max-w-full">
                 <img
                   id="attachment-thumb-img"
                   src=""
                   alt="Xem trước đề bài"
-                  class="max-h-48 w-auto max-w-full block select-none pointer-events-none"
+                  class="max-h-52 w-auto max-w-full block select-none pointer-events-none"
                 />
                 <div id="crop-overlay" class="hidden absolute inset-0 pointer-events-none">
                   <div
                     id="crop-box"
-                    class="absolute border-2 border-cyan-400 bg-cyan-400/10 shadow-[0_0_0_9999px_rgba(7,8,15,0.65)] pointer-events-auto cursor-move"
+                    class="absolute border-2 border-sky-400 bg-sky-400/10 shadow-[0_0_0_9999px_rgba(6,11,20,0.68)] pointer-events-auto cursor-move"
                     style="left: 4%; top: 8%; width: 92%; height: 84%;"
                   >
                     <div data-handle="nw" class="crop-handle cursor-nwse-resize" style="left: 0%; top: 0%;"></div>
                     <div data-handle="ne" class="crop-handle cursor-nesw-resize" style="left: 100%; top: 0%;"></div>
                     <div data-handle="sw" class="crop-handle cursor-nesw-resize" style="left: 0%; top: 100%;"></div>
                     <div data-handle="se" class="crop-handle cursor-nwse-resize" style="left: 100%; top: 100%;"></div>
-                    <span class="absolute top-1 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/85 text-[9px] font-mono-tech text-cyan-300 pointer-events-none">
+                    <span class="absolute top-1 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/85 text-[9px] font-mono-tech text-sky-300 pointer-events-none">
                       Kéo 4 góc khoanh đề
                     </span>
                   </div>
@@ -435,14 +454,14 @@
                   type="button"
                   id="btn-toggle-crop"
                   onclick="toggleCropMode()"
-                  class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-cyan-300 cursor-pointer"
+                  class="min-h-[32px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-sky-300 cursor-pointer"
                 >
                   ✂ Cắt vùng đề
                 </button>
                 <button
                   type="button"
                   onclick="rotateAttachment90()"
-                  class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-slate-200 cursor-pointer"
+                  class="min-h-[32px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-slate-200 cursor-pointer"
                 >
                   ↻ Xoay 90°
                 </button>
@@ -450,7 +469,7 @@
                   type="button"
                   id="btn-toggle-enhanced-preview"
                   onclick="toggleEnhancedPreview()"
-                  class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-amber-300 cursor-pointer"
+                  class="min-h-[32px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono-tech text-amber-300 cursor-pointer"
                 >
                   ☀️ Lọc khử bóng
                 </button>
@@ -459,28 +478,35 @@
 
             <!-- Multi-Page PDF Navigation -->
             <div id="pdf-page-controls" class="hidden flex items-center justify-between bg-slate-900/90 px-2 py-1 rounded-lg border border-slate-700/70">
-              <button type="button" onclick="changePdfPage(-1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-mono-tech cursor-pointer">
+              <button type="button" onclick="changePdfPage(-1)" class="min-h-[32px] px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-mono-tech cursor-pointer">
                 ◀ Trước
               </button>
               <span id="pdf-page-indicator" class="text-[11px] font-mono-tech text-amber-300 font-semibold">
                 Trang 1 / 1
               </span>
-              <button type="button" onclick="changePdfPage(1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-mono-tech cursor-pointer">
+              <button type="button" onclick="changePdfPage(1)" class="min-h-[32px] px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-mono-tech cursor-pointer">
                 Sau ▶
               </button>
             </div>
 
-            <!-- Dual OCR Action Row -->
+            <!-- Dual OCR & API Key Action Row -->
             <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
               <span id="ocr-status-text" class="text-[10px] font-mono-tech text-emerald-300 leading-tight flex-1 min-w-[120px]">
                 Sẵn sàng quét văn bản...
               </span>
-              <div class="flex items-center gap-1 shrink-0">
+              <div class="flex flex-wrap items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="openApiKeyModalSafe(event)"
+                  class="min-h-[34px] px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-sky-400/45 text-sky-200 text-[10px] font-mono-tech font-bold cursor-pointer"
+                >
+                  🔑 Key
+                </button>
                 <button
                   type="button"
                   id="btn-scan-ai-vision"
                   onclick="runVisionOCR(true)"
-                  class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-purple-500/30 to-pink-500/30 hover:from-purple-500/45 hover:to-pink-500/45 border border-pink-400/55 text-pink-200 text-[10px] font-mono-tech font-bold cursor-pointer"
+                  class="min-h-[34px] px-2.5 py-1 rounded-lg bg-gradient-to-r from-purple-500/35 to-pink-500/35 hover:from-purple-500/50 hover:to-pink-500/50 border border-purple-400/60 text-purple-100 text-[10px] font-mono-tech font-bold cursor-pointer"
                 >
                   ✨ AI Vision
                 </button>
@@ -488,7 +514,7 @@
                   type="button"
                   id="btn-scan-offline-ocr"
                   onclick="runOfflineDocumentOCR(true)"
-                  class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[10px] font-mono-tech font-bold cursor-pointer"
+                  class="min-h-[34px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 text-[10px] font-mono-tech font-bold cursor-pointer"
                 >
                   🔍 Quét Offline
                 </button>
@@ -500,14 +526,14 @@
             id="problem-input"
             rows="4"
             placeholder="Nhập hoặc dán đề bài tại đây (hoặc bấm '📸 Chụp đề' / '📎 Nhập ảnh / PDF')...&#10;Ví dụ: Cho hình chóp S.ABCD. Mặt đáy là hình thang có cạnh đáy lớn AD, AB cắt CD tại K, điểm M thuộc cạnh SD."
-            class="w-full rounded-xl bg-[#070912] border border-slate-700/80 focus:border-cyan-400 focus:outline-none p-2.5 text-slate-100 resize-y"
+            class="w-full rounded-xl bg-[#060b14] border border-slate-700/80 focus:border-sky-400 focus:outline-none p-2.5 text-slate-100 resize-y"
           ></textarea>
 
           <button
             type="button"
             id="btn-analyze"
             onclick="handleAnalyzeProblem()"
-            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-lg glow-cyan transition cursor-pointer flex items-center justify-center gap-2"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-slate-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-lg glow-cyan transition cursor-pointer flex items-center justify-center gap-2"
           >
             <span>⚡ DỰNG HÌNH &amp; GIẢI CHI TIẾT</span>
           </button>
@@ -759,28 +785,35 @@
             </div>
 
             <!-- Chat Input Row -->
-            <div class="p-2 bg-[#090C16] border-t border-cyan-500/20 flex items-end gap-1.5 shrink-0">
-              <input type="file" id="chat-image-input" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleChatImageSelect(event)" />
-              <button
-                type="button"
-                onclick="document.getElementById('chat-image-input').click()"
+            <div class="p-2 bg-[#090C16] border-t border-sky-400/20 flex items-end gap-1.5 shrink-0">
+              <input
+                type="file"
+                id="chat-image-input"
+                accept="image/*,.png,.jpg,.jpeg,.webp,.heic,.heif"
+                class="ios-safe-file-input"
+                onchange="handleChatImageSelect(event)"
+              />
+              <label
+                for="chat-image-input"
+                role="button"
+                tabindex="0"
                 title="Đính kèm ảnh vào câu hỏi cho AI"
-                class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-sm cursor-pointer shrink-0"
+                class="min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-sm cursor-pointer inline-flex items-center justify-center shrink-0 select-none"
               >
                 📎
-              </button>
+              </label>
               <textarea
                 id="tutor-input"
                 rows="2"
                 placeholder="Hỏi Gia sư AI Toán..."
                 onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); handleSendTutorMessage(); }"
-                class="flex-1 rounded-xl bg-[#070912] border border-slate-700 focus:border-cyan-400 focus:outline-none px-2.5 py-1.5 text-slate-100 resize-none"
+                class="flex-1 rounded-xl bg-[#060b14] border border-slate-700 focus:border-sky-400 focus:outline-none px-2.5 py-1.5 text-slate-100 resize-none"
               ></textarea>
               <button
                 type="button"
                 id="btn-send-tutor"
                 onclick="handleSendTutorMessage()"
-                class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs font-mono-tech cursor-pointer shrink-0 shadow-md"
+                class="min-h-[40px] px-3 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-slate-950 font-extrabold text-xs font-mono-tech cursor-pointer shrink-0 shadow-md"
               >
                 ➤ Gửi
               </button>
@@ -795,12 +828,30 @@
 
   <!-- =========================================================================
        GEMINI API KEY CONFIGURATION & LIVE MULTI-MODEL TEST MODAL
+       Explicit display:none / display:flex + z-index:99999 for iOS WKWebView
        ========================================================================= -->
-  <div id="api-key-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-[#0D101D] border border-cyan-500/40 p-5 shadow-2xl space-y-3.5 max-h-[90dvh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-mono-tech font-bold text-cyan-300">⚙ CẤU HÌNH GEMINI API KEY</h3>
-        <button type="button" onclick="toggleApiModal(false)" class="text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
+  <div
+    id="api-key-modal"
+    style="display: none; position: fixed; inset: 0; z-index: 99999; pointer-events: auto;"
+    class="bg-black/85 backdrop-blur-sm items-center justify-center p-4"
+    onclick="if (event.target === this) closeApiKeyModalSafe();"
+  >
+    <div
+      style="position: relative; z-index: 100000; pointer-events: auto;"
+      class="w-full max-w-md rounded-2xl bg-[#0D101D] border border-sky-400/50 p-4 sm:p-5 shadow-2xl space-y-3.5 max-h-[88dvh] overflow-y-auto"
+      onclick="event.stopPropagation()"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-mono-tech font-bold text-sky-300">⚙ CẤU HÌNH GEMINI API KEY</h3>
+        <button
+          type="button"
+          aria-label="Đóng hộp thoại API Key"
+          onclick="closeApiKeyModalSafe()"
+          style="width: 44px; height: 44px;"
+          class="rounded-xl bg-slate-800/90 hover:bg-rose-500/25 active:bg-rose-500/35 border border-slate-700 text-slate-200 hover:text-white text-lg font-bold flex items-center justify-center cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
@@ -811,13 +862,17 @@
         <input
           id="api-key-input"
           type="password"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
           placeholder="Dán mã AIza... hoặc AQ.... tại đây"
-          class="w-full rounded-xl bg-[#070912] border border-slate-700 focus:border-cyan-400 focus:outline-none px-3 py-2 font-mono-tech text-white"
+          class="w-full min-h-[44px] rounded-xl bg-[#060b14] border border-slate-700 focus:border-sky-400 focus:outline-none px-3 py-2 font-mono-tech text-white"
         />
-        <div id="api-test-status" class="rounded-xl bg-[#070912] border border-slate-800 px-3 py-2.5 text-[11px] font-mono-tech text-slate-400 leading-relaxed">
+        <div id="api-test-status" class="rounded-xl bg-[#060b14] border border-slate-800 px-3 py-2.5 text-[11px] font-mono-tech text-slate-400 leading-relaxed">
           Trạng thái: Chưa kiểm tra kết nối.
         </div>
-        <div id="api-aq-help-box" class="hidden rounded-xl bg-amber-950/60 border border-amber-400/60 px-3 py-2.5 text-[11px] text-amber-200 leading-relaxed">
+        <div id="api-aq-help-box" style="display: none;" class="rounded-xl bg-amber-950/60 border border-amber-400/60 px-3 py-2.5 text-[11px] text-amber-200 leading-relaxed">
           ⚠️ <strong>Lưu ý về khóa AQ.:</strong> Nếu khóa <code>AQ.</code> báo lỗi xác thực, hãy vào <strong>Google Cloud Console</strong> → <em>Credentials</em> → mở khóa <code>AQ.</code> → mục <strong>API restrictions</strong> → chọn <em>"Don't restrict key"</em> hoặc tích cả <strong>Vertex AI API</strong> &amp; <strong>Generative Language API</strong>.
         </div>
       </div>
@@ -826,7 +881,7 @@
         <button
           type="button"
           onclick="clearApiKey()"
-          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-xs font-mono-tech text-rose-300 cursor-pointer"
+          class="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-xs font-mono-tech text-rose-300 cursor-pointer"
         >
           Xoá Key
         </button>
@@ -834,7 +889,7 @@
           type="button"
           id="btn-save-test-key"
           onclick="testAndSaveApiKey()"
-          class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs font-mono-tech cursor-pointer shadow-lg"
+          class="min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-slate-950 font-extrabold text-xs font-mono-tech cursor-pointer shadow-lg"
         >
           Lưu &amp; Kiểm tra kết nối
         </button>
@@ -1112,32 +1167,63 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 font-bold';
         badge.textContent = '🟢 AI ĐÃ KẾT NỐI';
       } else {
-        badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-semibold';
+        badge.className = 'text-[10px] font-mono-tech px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-400/40 text-sky-200 font-semibold';
         badge.textContent = '🟢 AI SẴN SÀNG';
       }
+    }
+
+    let _lastApiModalToggleTime = 0;
+
+    function openApiKeyModalSafe(event) {
+      if (event) {
+        if (typeof event.preventDefault === 'function') event.preventDefault();
+        if (typeof event.stopPropagation === 'function') event.stopPropagation();
+      }
+      const now = Date.now();
+      if (now - _lastApiModalToggleTime < 220) return;
+      _lastApiModalToggleTime = now;
+      toggleApiModal(true);
+    }
+
+    function closeApiKeyModalSafe() {
+      const now = Date.now();
+      if (now - _lastApiModalToggleTime < 180) return;
+      _lastApiModalToggleTime = now;
+      toggleApiModal(false);
     }
 
     function toggleApiModal(show) {
       const modal = document.getElementById('api-key-modal');
       const statusBox = document.getElementById('api-test-status');
       const aqHelpBox = document.getElementById('api-aq-help-box');
+      if (!modal) return;
+
       if (show) {
         const existingKey = getStoredGeminiKey();
-        const cachedModel = getCachedActiveModel();
-        document.getElementById('api-key-input').value = existingKey;
-        if (aqHelpBox) aqHelpBox.classList.add('hidden');
+        const cachedModel = AppState.activeModelName || localStorage.getItem(STORAGE_KEY_ACTIVE_MODEL) || '';
+        const inputEl = document.getElementById('api-key-input');
+        if (inputEl) inputEl.value = existingKey;
+        if (aqHelpBox) aqHelpBox.style.display = 'none';
 
-        if (existingKey) {
-          statusBox.className = 'rounded-xl bg-[#070912] border border-cyan-500/35 px-3 py-2.5 text-[11px] font-mono-tech text-cyan-300 leading-relaxed';
-          statusBox.textContent = cachedModel
-            ? `Đã lưu Key (${existingKey.slice(0, 6)}...${existingKey.slice(-4)}) • Model đang dùng: ${cachedModel}.`
-            : `Đã lưu Key (${existingKey.slice(0, 6)}...${existingKey.slice(-4)}). Bấm "Lưu & Kiểm tra kết nối" để dò tìm mô hình hoạt động.`;
-        } else {
-          statusBox.className = 'rounded-xl bg-[#070912] border border-slate-800 px-3 py-2.5 text-[11px] font-mono-tech text-slate-400 leading-relaxed';
-          statusBox.textContent = 'Trạng thái: Chưa có API Key.';
+        if (statusBox) {
+          if (existingKey) {
+            statusBox.className = 'rounded-xl bg-[#060b14] border border-sky-400/40 px-3 py-2.5 text-[11px] font-mono-tech text-sky-300 leading-relaxed';
+            statusBox.textContent = cachedModel
+              ? `Đã lưu Key (${existingKey.slice(0, 6)}...${existingKey.slice(-4)}) • Model đang dùng: ${cachedModel}.`
+              : `Đã lưu Key (${existingKey.slice(0, 6)}...${existingKey.slice(-4)}). Bấm "Lưu & Kiểm tra kết nối" để dò tìm mô hình hoạt động.`;
+          } else {
+            statusBox.className = 'rounded-xl bg-[#060b14] border border-slate-800 px-3 py-2.5 text-[11px] font-mono-tech text-slate-400 leading-relaxed';
+            statusBox.textContent = 'Trạng thái: Chưa có API Key.';
+          }
         }
         modal.classList.remove('hidden');
+        modal.style.display = 'flex';
+        modal.style.position = 'fixed';
+        modal.style.inset = '0';
+        modal.style.zIndex = '99999';
+        modal.style.pointerEvents = 'auto';
       } else {
+        modal.style.display = 'none';
         modal.classList.add('hidden');
         resetViewportScrollLock();
       }
@@ -1255,7 +1341,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       const btn = document.getElementById('btn-save-test-key');
       const cleanKey = sanitizeApiKeyInput(inputEl.value);
 
-      if (aqHelpBox) aqHelpBox.classList.add('hidden');
+      if (aqHelpBox) aqHelpBox.style.display = 'none';
 
       if (!cleanKey) {
         statusBox.className = 'rounded-xl bg-rose-950/50 border border-rose-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-rose-300 leading-relaxed';
@@ -1268,7 +1354,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       setCachedActiveModel('');
       btn.disabled = true;
       btn.textContent = '⏳ Đang kiểm tra cổng kết nối...';
-      statusBox.className = 'rounded-xl bg-[#070912] border border-amber-500/40 px-3 py-2.5 text-[11px] font-mono-tech text-amber-300 leading-relaxed';
+      statusBox.className = 'rounded-xl bg-[#060b14] border border-amber-500/40 px-3 py-2.5 text-[11px] font-mono-tech text-amber-300 leading-relaxed';
       statusBox.textContent = cleanKey.startsWith('AQ.')
         ? '⏳ Nhận diện khóa Vertex Express (AQ.). Đang kiểm thử cổng aiplatform.googleapis.com...'
         : '⏳ Nhận diện khóa AI Studio (AIza). Đang quét danh sách mô hình khả dụng...';
@@ -1290,7 +1376,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         showCanvasToast(`✅ Kết nối ${gwName} thành công (${res.model})!`);
 
         setTimeout(() => {
-          toggleApiModal(false);
+          closeApiKeyModalSafe();
           if (AppState.attachment.rawImageDataUrl) {
             runVisionOCR(true);
           }
@@ -1300,7 +1386,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         statusBox.className = 'rounded-xl bg-rose-950/50 border border-rose-500/50 px-3 py-2.5 text-[11px] font-mono-tech text-rose-300 leading-relaxed';
         statusBox.textContent = `❌ ${err.message}`;
         if (err.isAq401 && aqHelpBox) {
-          aqHelpBox.classList.remove('hidden');
+          aqHelpBox.style.display = 'block';
         }
       } finally {
         btn.disabled = false;
@@ -1314,8 +1400,8 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
       setCachedActiveModel('');
       document.getElementById('api-key-input').value = '';
       const aqHelpBox = document.getElementById('api-aq-help-box');
-      if (aqHelpBox) aqHelpBox.classList.add('hidden');
-      toggleApiModal(false);
+      if (aqHelpBox) aqHelpBox.style.display = 'none';
+      closeApiKeyModalSafe();
       showCanvasToast('Đã xoá API Key. Ứng dụng sử dụng chế độ giải tích & OCR ngoại tuyến.');
     }
 
@@ -1344,7 +1430,7 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         }
       };
 
-      const cachedModel = !forceRediscover ? getCachedActiveModel() : '';
+      const cachedModel = !forceRediscover ? (AppState.activeModelName || localStorage.getItem(STORAGE_KEY_ACTIVE_MODEL) || '') : '';
       const cachedGw = !forceRediscover ? (localStorage.getItem(STORAGE_KEY_ACTIVE_GATEWAY) || (isAqKey ? 'vertex' : 'studio')) : '';
 
       if (cachedModel) {
@@ -1459,139 +1545,123 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
     }
 
     function renderPresetList(filterType) {
-      const container = document.getElementById('preset-list');
-      const filtered = filterType === 'ALL'
-        ? PRESET_PROBLEMS
-        : PRESET_PROBLEMS.filter(p => p.type === filterType);
-
-      container.innerHTML = filtered.map(p => `
-        <button type="button" onclick="loadPreset('${p.id}')" class="w-full text-left p-2 rounded-xl bg-[#13182B]/85 hover:bg-cyan-950/45 border border-slate-700/70 hover:border-cyan-400/45 transition cursor-pointer group">
-          <div class="flex items-center justify-between gap-1 mb-0.5">
-            <span class="text-[9px] font-mono-tech font-bold ${p.type === '3D' ? 'text-pink-400' : 'text-cyan-400'}">${p.badge}</span>
-            <span class="text-[10px] text-slate-500 group-hover:text-cyan-300 shrink-0">Chọn ▸</span>
-          </div>
-          <div class="text-xs font-semibold text-slate-200 line-clamp-1">${p.title}</div>
-        </button>
-      `).join('');
-    }
-
-    function loadPreset(presetId) {
-      const found = PRESET_PROBLEMS.find(p => p.id === presetId);
-      if (!found) return;
-      document.getElementById('problem-input').value = found.text;
-      handleAnalyzeProblem();
-    }
-
-    function showCanvasToast(msg) {
-      const toast = document.getElementById('canvas-toast');
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.style.opacity = '1';
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.style.opacity = '0';
-      }, 2600);
-    }
-
-    function resetWorkspaceData(clearTextarea = false) {
-      AppState.points = {};
-      AppState.segments = [];
-      AppState.midpoints = [];
-      AppState.rightAngles = [];
-      AppState.polygons = [];
-      AppState.parallelLines = [];
-      AppState.circle2D = null;
-      AppState.userConstructions = [];
-      AppState.pendingToolPoints = [];
-      AppState.clauses = [];
-      AppState.verificationSummary = [];
-      AppState.currentStep = 0;
-      AppState.maxStep = 0;
-      AppState.givenMetrics = {};
-      AppState.zoom2D = 1.0;
-      AppState.pan2D = { x: 0, y: 0 };
-      AppState.camera3D.zoom = 0.92;
-      AppState.chatHistory = [];
-      updateZoomLabel();
-
-      if (clearTextarea) {
-        clearAttachedFile();
-        clearChatImageAttachment();
-        initDefaultTutorWelcome();
-        document.getElementById('problem-input').value = '';
-        document.getElementById('ai-thinking-log').innerHTML =
-          '<div class="text-slate-500 italic">Đã làm mới toàn bộ dữ liệu. Nhập đề bài hoặc chụp/tải ảnh/PDF mới và bấm "Dựng hình & Giải chi tiết".</div>';
-        document.getElementById('solution-board').innerHTML =
-          '<div class="text-slate-500 italic pt-4">Chưa có dữ liệu bài toán. Hãy nhập đề bài hoặc chụp ảnh/PDF ở cột bên trái để bắt đầu dựng hình và giải chi tiết.</div>';
-        document.getElementById('step-pills').innerHTML = '';
-        renderScene();
-        resetViewportScrollLock();
-        showCanvasToast('Đã làm mới toàn bộ hình vẽ, tệp đính kèm và chat AI!');
-      } else {
-        updateAiTutorContextBadge();
+    async function handleProblemFileSelect(event) {
+      const inputEl = event?.target;
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+      try {
+        await processUploadedProblemFile(file);
+      } finally {
+        // Only clear input.value AFTER file reading finishes so iOS PHPicker temp file access is never invalidated
+        try {
+          if (inputEl) inputEl.value = '';
+        } catch (_) {}
       }
     }
 
-    // =========================================================================
-    // 5. CAMERA & DOCUMENT SCANNER (CROP, ROTATE, SHADOW REMOVAL, DUAL OCR)
-    // =========================================================================
-    function initFileDragDropAndPaste() {
-      const zone = document.getElementById('problem-dropzone');
-      const textarea = document.getElementById('problem-input');
-      if (!zone || !textarea) return;
+    /**
+     * 3-TIER ROBUST IMAGE DECODER FOR iOS WKWEBVIEW (12MP / HEIC / PHPICKER):
+     * Tier 1: FileReader.readAsDataURL -> Image -> Canvas resize (max 1800px) -> JPEG/PNG
+     * Tier 2: URL.createObjectURL(file) -> Image -> Canvas resize
+     * Tier 3: createImageBitmap(file) -> Canvas resize
+     */
+    async function readImageFileRobustly(file) {
+      if (!file) {
+        throw new Error('Không nhận được đối tượng tệp từ hệ thống.');
+      }
+      if (typeof file.size === 'number' && file.size === 0) {
+        throw new Error('Tệp ảnh từ iOS có kích thước 0 byte (thiếu quyền NSPhotoLibraryUsageDescription / NSCameraUsageDescription trong Info.plist của bản .ipa).');
+      }
 
-      ['dragenter', 'dragover'].forEach(evtName => {
-        zone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          zone.classList.add('drop-active');
+      const drawBitmapOrImgToDataUrl = (source, width, height) => {
+        const maxDim = 1800;
+        const ratio = Math.min(1, maxDim / Math.max(1, width, height));
+        const targetW = Math.max(1, Math.round(width * ratio));
+        const targetH = Math.max(1, Math.round(height * ratio));
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, targetW, targetH);
+        ctx.drawImage(source, 0, 0, targetW, targetH);
+        return canvas.toDataURL('image/jpeg', 0.92);
+      };
+
+      // Tier 1: FileReader -> Image -> Canvas
+      try {
+        const rawDataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error || new Error('FileReader error'));
+          reader.readAsDataURL(file);
         });
-      });
-
-      ['dragleave', 'drop'].forEach(evtName => {
-        zone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          zone.classList.remove('drop-active');
-        });
-      });
-
-      zone.addEventListener('drop', (e) => {
-        const file = e.dataTransfer?.files?.[0];
-        if (file) processUploadedProblemFile(file);
-      });
-
-      textarea.addEventListener('paste', (e) => {
-        const items = e.clipboardData?.items || [];
-        for (const item of items) {
-          if (item.type.startsWith('image/')) {
-            const file = item.getAsFile();
-            if (file) {
-              e.preventDefault();
-              processUploadedProblemFile(file);
-              break;
+        if (typeof rawDataUrl === 'string' && rawDataUrl.startsWith('data:')) {
+          try {
+            const img = await loadHtmlImage(rawDataUrl);
+            if (img.width > 0 && img.height > 0) {
+              return drawBitmapOrImgToDataUrl(img, img.width, img.height);
+            }
+          } catch (_) {
+            if (rawDataUrl.startsWith('data:image/')) {
+              return rawDataUrl;
             }
           }
         }
-        setTimeout(resetViewportScrollLock, 40);
-      });
-    }
+      } catch (_) {
+        // Continue to Tier 2
+      }
 
-    function handleProblemFileSelect(event) {
-      const file = event.target?.files?.[0];
-      if (file) processUploadedProblemFile(file);
-      event.target.value = '';
+      // Tier 2: URL.createObjectURL(file) -> Image -> Canvas
+      if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        let objUrl = '';
+        try {
+          objUrl = URL.createObjectURL(file);
+          const img = await loadHtmlImage(objUrl);
+          if (img.width > 0 && img.height > 0) {
+            return drawBitmapOrImgToDataUrl(img, img.width, img.height);
+          }
+        } catch (_) {
+          // Continue to Tier 3
+        } finally {
+          if (objUrl) {
+            try { URL.revokeObjectURL(objUrl); } catch (_) {}
+          }
+        }
+      }
+
+      // Tier 3: createImageBitmap(file) -> Canvas
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bitmap = await createImageBitmap(file);
+          const outUrl = drawBitmapOrImgToDataUrl(bitmap, bitmap.width, bitmap.height);
+          if (typeof bitmap.close === 'function') bitmap.close();
+          return outUrl;
+        } catch (_) {
+          // Exhausted all 3 tiers
+        }
+      }
+
+      throw new Error('Không thể giải mã định dạng ảnh này trên WKWebView. Hãy thử chụp màn hình ảnh đề bài rồi chọn lại từ thư viện.');
     }
 
     async function processUploadedProblemFile(file) {
-      const panel = document.getElementById('attachment-preview-panel');
+      const panel = document.getElementById('attachment-preview-box');
       const badge = document.getElementById('attachment-type-badge');
       const nameEl = document.getElementById('attachment-file-name');
       const pdfControls = document.getElementById('pdf-page-controls');
       const statusEl = document.getElementById('ocr-status-text');
+      const loadingPlaceholder = document.getElementById('attachment-loading-placeholder');
+      const thumbImg = document.getElementById('attachment-thumb-img');
 
+      // Show preview box immediately on iOS when user taps "Done"
       panel.classList.remove('hidden');
-      nameEl.textContent = file.name || 'anh-chup-de.png';
+      panel.style.display = 'block';
+      nameEl.textContent = file.name || 'anh-chup-de.jpg';
+      statusEl.textContent = '⏳ Đang nạp ảnh từ thư viện...';
+      if (loadingPlaceholder) loadingPlaceholder.classList.remove('hidden');
+      if (thumbImg) thumbImg.style.display = 'none';
+
       AppState.attachment.cropRect = { x: 0.03, y: 0.05, w: 0.94, h: 0.90 };
       AppState.attachment.cropEnabled = false;
       AppState.attachment.showEnhancedPreview = false;
@@ -1605,8 +1675,12 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         }
       };
 
-      if (file.type === 'application/pdf' || file.name?.toLowerCase().endsWith('.pdf')) {
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+      const isImg = (file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|webp|heic|heif|bmp|gif)$/i.test(file.name || '');
+
+      if (isPdf) {
         if (!window.pdfjsLib) {
+          if (loadingPlaceholder) loadingPlaceholder.classList.add('hidden');
           statusEl.textContent = 'Không tải được thư viện PDF.js.';
           return;
         }
@@ -1618,40 +1692,52 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
           AppState.attachment = {
             ...AppState.attachment,
             type: 'pdf',
-            fileName: file.name,
+            fileName: file.name || 'tai-lieu.pdf',
             pdfDoc,
             pdfPage: 1,
             pdfTotalPages: pdfDoc.numPages
           };
           pdfControls.classList.toggle('hidden', pdfDoc.numPages <= 1);
           await renderCurrentPdfPageToPreview();
+          if (loadingPlaceholder) loadingPlaceholder.classList.add('hidden');
+          if (thumbImg) thumbImg.style.display = 'block';
           await autoRunBestOCR();
         } catch (err) {
-          statusEl.textContent = 'Lỗi đọc tệp PDF: ' + err.message;
+          if (loadingPlaceholder) loadingPlaceholder.classList.add('hidden');
+          statusEl.textContent = 'Lỗi đọc tệp PDF: ' + formatSafeErrorMessage(err);
         }
-      } else if (file.type.startsWith('image/')) {
+      } else if (isImg) {
         badge.textContent = 'ẢNH';
         pdfControls.classList.add('hidden');
-        const reader = new FileReader();
-        reader.onload = async (ev) => {
-          const dataUrl = ev.target.result;
+        try {
+          const safeDataUrl = await readImageFileRobustly(file);
           AppState.attachment = {
             ...AppState.attachment,
             type: 'image',
-            fileName: file.name || 'anh-chup-de.png',
-            rawImageDataUrl: dataUrl,
+            fileName: file.name || 'anh-chup-de.jpg',
+            rawImageDataUrl: safeDataUrl,
             enhancedImageDataUrl: '',
             pdfDoc: null,
             pdfPage: 1,
             pdfTotalPages: 1
           };
-          document.getElementById('attachment-thumb-img').src = dataUrl;
+          if (loadingPlaceholder) loadingPlaceholder.classList.add('hidden');
+          if (thumbImg) {
+            thumbImg.src = safeDataUrl;
+            thumbImg.style.display = 'block';
+          }
+          statusEl.textContent = '✅ Đã nạp ảnh thành công! Đang chuẩn bị quét chữ...';
           updateAiTutorContextBadge();
           await autoRunBestOCR();
-        };
-        reader.readAsDataURL(file);
+        } catch (err) {
+          if (loadingPlaceholder) loadingPlaceholder.classList.add('hidden');
+          statusEl.textContent = '⚠ ' + formatSafeErrorMessage(err);
+          showCanvasToast('Không thể hiển thị ảnh từ thư viện iOS.');
+        }
       } else {
-        showCanvasToast('Chỉ hỗ trợ tệp ảnh (PNG/JPG/WEBP) hoặc PDF!');
+        if (loadingPlaceholder) loadingPlaceholder.classList.add('hidden');
+        statusEl.textContent = '⚠ Chỉ hỗ trợ tệp ảnh (PNG/JPG/HEIC) hoặc PDF!';
+        showCanvasToast('Chỉ hỗ trợ tệp ảnh (PNG/JPG/WEBP/HEIC) hoặc PDF!');
       }
     }
 
@@ -1698,8 +1784,13 @@ b) Gọi E là giao điểm của MN và AC, F là giao điểm của MN và BD.
         pdfPage: 1,
         pdfTotalPages: 0
       };
-      document.getElementById('attachment-preview-panel').classList.add('hidden');
-      document.getElementById('attachment-thumb-img').src = '';
+      const panel = document.getElementById('attachment-preview-box');
+      if (panel) {
+        panel.style.display = 'none';
+        panel.classList.add('hidden');
+      }
+      const thumbImg = document.getElementById('attachment-thumb-img');
+      if (thumbImg) thumbImg.src = '';
       document.getElementById('crop-overlay').classList.add('hidden');
       updateAiTutorContextBadge();
     }
@@ -4349,23 +4440,23 @@ Yêu cầu nghiêm ngặt:
     }
 
     function clearAiChatHistory() {
-      AppState.chatHistory = [];
-      initDefaultTutorWelcome();
-      showCanvasToast('Đã làm mới lịch sử trò chuyện Gia sư AI!');
-    }
-
-    function handleChatImageSelect(event) {
-      const file = event.target?.files?.[0];
-      if (!file || !file.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        AppState.chatAttachmentDataUrl = ev.target.result;
-        document.getElementById('chat-attached-thumb').src = ev.target.result;
-        document.getElementById('chat-attached-name').textContent = file.name || 'anh-dinh-kem.png';
+    async function handleChatImageSelect(event) {
+      const inputEl = event?.target;
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+      try {
+        const safeDataUrl = await readImageFileRobustly(file);
+        AppState.chatAttachmentDataUrl = safeDataUrl;
+        document.getElementById('chat-attached-thumb').src = safeDataUrl;
+        document.getElementById('chat-attached-name').textContent = file.name || 'anh-dinh-kem.jpg';
         document.getElementById('chat-attached-bar').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
+      } catch (err) {
+        showCanvasToast(formatSafeErrorMessage(err));
+      } finally {
+        try {
+          if (inputEl) inputEl.value = '';
+        } catch (_) {}
+      }
     }
 
     function clearChatImageAttachment() {
